@@ -9,7 +9,7 @@ The finished pictures come from the Workshop item (see below), the clean ones an
 
 | Picture | How |
 |---|---|
-| Start and loading screen | `menus/start/full.sh`: SDXL makes a photograph from the drawn picture, in three sizes up to 5120 x 2160 (`refine.py`), SeedVR2 sharpens it (`sv.sh`); `parts.py` and `scatter.py` add the flying scrap |
+| Start and loading screen | `menus/start/full.sh`: SDXL makes a photograph from the drawn picture, in three sizes up to 5120 x 2160 (`refine.py`), SeedVR2 sharpens it (`sv.sh`); `parts.py` and `scatter.py` add the flying scrap. Second round (`menus/start/repair/repair.sh`): wheels rendered from real geometry in Blender, stands and cars painted again, one sharpness all over |
 | Next race, cup standings, multiplayer | the crash picture of 2006, widened to 21:9 (`orig_canvas.py`, `b2guide.py`) and painted part by part (`reg.py`, `b2build.sh`), then `b2post.py` and `b2fin.sh` |
 | The others | redrawn or enlarged by hand with AI image tools, no script |
 

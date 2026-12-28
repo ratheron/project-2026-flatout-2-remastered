@@ -12,6 +12,8 @@
     "shape to cover exactly that span: the loading bar track under the progress fill the game draws at",
     "70..571 (data/scripts/loadingscreens/default.bed: Position 70,423, Width 501; the fill is rows 424-432).",
     "Such a screen gets one large picture per shape (variants: picture).",
+    "fade_top [start, full]: the layer has no hard upper edge, it comes in between these rows of the canvas (the bar's",
+    "shade began in the middle of a wheel and showed as a line).",
     "variants: what the game shows without the plugin, data/menu/<name><suffix>.tga, cut from the middle. All stay",
     "under the game's 3.75 MiB read buffer. Only the names in zoom have wide versions (Zoom looks for them).",
     "sources: screens that use another screen's clean picture (the same scene in the original game).",
@@ -42,7 +44,7 @@
   "sources": { "loading_default": "generic6_bg", "menu_background": "next_race_bg", "canvas_bg": "next_race_bg", "career_race_rewards_background": "generic4_bg" },
   "layers": "data/menu/overlays/5120x2160/Components/{layer}.png",
   "screens": {
-    "loading_default": ["sky_chevrons", "title", "loading_shade", { "layer": "loading_bar", "ui_x": [70, 571] }],
+    "loading_default": ["sky_chevrons", "title", { "layer": "loading_shade", "fade_top": [1622, 1760] }, { "layer": "loading_bar", "ui_x": [70, 571] }],
     "generic6_bg": ["sky_chevrons", "title", "hazard_panel"],
     "next_race_bg": ["next_race_rows", "next_race_banner"],
     "cup_results_bg": [],

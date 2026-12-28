@@ -36,6 +36,8 @@ def strip(nm,pts,wd):      # bent chrome trim strip along a curve
     im=im.resize((900,900),Image.LANCZOS); im.crop(im.getchannel("A").getbbox()).save(C/f"{nm}.png")
 ALL=np.zeros((2160,5120),np.float32); TONE=None; TINT=None
 def put(o,nm,cx,cy,size,rot,mv=0,foc=0.,shade=1.,haze=0.,away=None,flip=False,al=1.,paint=None,squash=1.):
+    import os
+    if os.environ.get("SHARP"): mv,foc=min(mv*.3,2),min(foc*.5,.6)      # frozen motion, sharp
     im=Image.open(C/f"{nm}.png"); im=im.transpose(Image.FLIP_LEFT_RIGHT) if flip else im; a=np.asarray(im).astype(np.float32)/255; a=coat(a,paint) if paint else a; a[...,:3]=np.clip((a[...,:3]@L)[...,None]*np.array(TONE,np.float32),0,1) if TONE else a[...,:3]; a[...,:3]=np.clip(((a[...,:3]@L)[...,None]*(1-TINT[3])+a[...,:3]*TINT[3])*np.array(TINT[:3],np.float32),0,1) if TINT else a[...,:3]; a[...,:3]*=a[...,3:]; k=size/max(im.size); pad=int(size*.3+mv+foc*4+6); chans=[Image.fromarray(a[...,i]) for i in range(4)]; wd,ht=max(2,round(im.size[0]*k*squash)),max(2,round(im.size[1]*k)); r=[np.asarray(c.resize((wd,ht),Image.LANCZOS if k<1 else Image.BICUBIC).rotate(rot,Image.BICUBIC,expand=True)) for c in chans]; r=np.clip(np.dstack(r),0,1); r=np.pad(r,((pad,pad),(pad,pad),(0,0)))
     if away is not None: r=motion(r,mv,away)
     if foc: r=np.dstack([gf(r[...,i],foc) for i in range(4)])

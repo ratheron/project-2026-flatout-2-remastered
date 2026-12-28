@@ -38,6 +38,14 @@ def stretched(layer: Image.Image, left: int, right: int, x0: int, size: tuple) -
     return out
 
 
+def faded(layer: Image.Image, start: int, full: int) -> Image.Image:
+    """The layer without its hard upper edge: invisible down to row start, as drawn from row full on."""
+    a = np.asarray(layer.convert("RGBA")).copy()
+    t = np.clip((np.arange(a.shape[0]) - start) / (full - start), 0, 1)
+    a[..., 3] = np.round(a[..., 3] * (t * t * (3 - 2 * t))[:, None]).astype(np.uint8)
+    return Image.fromarray(a)
+
+
 def cut(canvas: tuple, aspect: float) -> tuple:
     w, h = canvas
     cw, ch = (round(h * aspect), h) if w / h >= aspect else (w, round(w / aspect))
@@ -80,8 +88,11 @@ def main():
         source, new = (cfg[k].replace("{name}", cfg["sources"].get(name, name)) for k in ("background", "instead"))
         source = new if (args.assets / new).exists() else source
         base = np.asarray(load(source).convert("RGB")).astype(np.uint32)
-        ids = [(x, None) if isinstance(x, str) else (x["layer"], x["ui_x"]) for x in layers]
-        art = [(load(cfg["layers"].replace("{layer}", i)).convert("RGBA"), span) for i, span in ids]
+        art = []
+        for x in layers:
+            x = {"layer": x} if isinstance(x, str) else x
+            layer = load(cfg["layers"].replace("{layer}", x["layer"])).convert("RGBA")
+            art.append((faded(layer, *x["fade_top"]) if "fade_top" in x else layer, x.get("ui_x")))
         fixed = all(span is None for _, span in art)
 
         def picture(aspect):  # the canvas cut to that shape

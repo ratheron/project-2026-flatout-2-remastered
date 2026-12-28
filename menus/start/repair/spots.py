@@ -1,0 +1,54 @@
+"""Masked repair passes at full size: every spot is painted alone, enlarged, with the guide as hold, then set back through its mask.
+usage: spots.py <guide 5120x2160> <name> <spot,spot|all> <seeds>   -> out/spots/<name>_<spot>_s<seed>.png (painted crop);   spots.py apply <guide> <out> <name> <spot=seed,...>"""
+import sys; from mg import *
+O=W/"out/spots"; O.mkdir(parents=True,exist_ok=True)
+TY="close-up photo of one old fat dirty dirt track race car wheel, thick worn rubber tyre with chunky tread blocks and dusty side wall, old steel rim with five oval slots, dented and rusty, brown dust, RAW photo, natural daylight, fine detail"
+MA="stadium floodlight tower, wide panel with straight rows of big round floodlights, silver reflectors in dark metal housings, galvanized steel lattice mast with regular cross braces, clear blue sky, telephoto RAW photo, natural daylight, fine detail"
+E_=lambda cx,cy,rx,ry,al=0: [(cx+rx*np.cos(t)*np.cos(al)-ry*np.sin(t)*np.sin(al),cy+rx*np.cos(t)*np.sin(al)+ry*np.sin(t)*np.cos(al)) for t in np.linspace(0,2*np.pi,60)]
+# box, longest side painted, prompt, strength, tile hold, end, blur of the hold, mask polygons, feather
+SP={"wheel1":((2244,848,2604,1208),1152,TY,.5,.6,.7,2.,[E_(2428,1038,126,130)],4),"wheel2":((2330,1190,2690,1550),1152,TY,.5,.6,.7,2.,[[(2443,1296),(2480,1288),(2540,1292),(2600,1318),(2626,1370),(2622,1420),(2590,1470),(2540,1494),(2470,1492),(2440,1478),(2476,1430),(2462,1390)]],4),"wheel3":((3046,1308,3406,1668),1152,TY,.5,.6,.7,2.,[E_(3208,1492,112,114)],4),
+"mastL":((544,254,864,830),1472,MA,.42,.8,.85,1.2,[[(566,285),(812,350),(810,515),(730,500),(734,822),(640,822),(640,476),(568,460)]],4),"mastC":((2700,650,3004,962),1216,MA,.42,.8,.85,1.2,[[(2744,680),(2958,682),(2958,796),(2896,796),(2896,956),(2810,956),(2810,796),(2744,796)]],4),"mastR":((4296,280,4616,780),1408,MA,.42,.8,.85,1.2,[[(4334,382),(4574,306),(4578,462),(4516,490),(4516,770),(4420,770),(4420,512),(4344,528)]],4)}
+CR="spectators sitting close together on the wooden bleachers of a county fair grandstand, seen from far away, behind a chain link fence with steel posts, summer clothes, caps, heads turned to the track, dusty air, slightly out of focus, telephoto RAW photo, natural daylight"
+SP["number"]=((2560,820,2880,1100),1216,"close-up photo of the front wing of an old white wrecked race car with the hand painted number 35, white figures with black outline, worn chipped paint, scratches, small dents, rust, RAW photo, natural daylight, fine detail",.36,.85,.9,1.,[[(2614,900),(2660,868),(2830,960),(2800,1062),(2740,1064),(2630,980)]],7)
+SP["tower"]=((800,620,1360,980),1472,"plain white weathered concrete control tower of a dirt speedway with a row of dark windows, blank walls, no signs, flat roof with railing, dusty, telephoto RAW photo, natural daylight, fine detail",.45,.7,.8,1.5,[[(812,690),(985,660),(1330,745),(1330,800),(1300,960),(1000,930),(980,860),(812,800)]],10)
+SP["crowdL1"]=((0,640,704,1136),1408,CR,.58,.4,.6,5.,[[(0,690),(180,700),(420,735),(660,800),(660,1120),(0,1096)]],14); SP["crowdL2"]=((540,720,1300,1168),1472,CR,.58,.4,.6,5.,[[(620,790),(800,840),(850,850),(905,925),(1000,960),(1250,1010),(1260,1140),(1000,1142),(620,1118)]],14)
+SP["crowdR1"]=((3780,760,4484,1200),1408,CR,.58,.4,.6,5.,[[(3820,880),(3960,810),(4240,800),(4440,790),(4440,1172),(3830,1170)]],14); SP["crowdR2"]=((4400,620,5120,1200),1408,CR,.58,.4,.6,5.,[[(4430,800),(4560,760),(4800,700),(5120,660),(5120,1182),(4430,1172)]],14)
+PA="torn bent pieces of car body sheet metal, rusty steel scraps, chrome hubcap, black grille, glass splinters and clods of dirt flying through dusty air after a car crash, frozen motion, RAW sports photo, natural daylight, fine detail"
+for k,b in {"partsA":(860,540,1580,1080),"partsB":(1440,560,2240,1160),"partsC":(840,1060,1740,1560),"partsD":(3180,780,3900,1320),"partsE":(3700,840,4480,1500)}.items(): SP[k]=(b,1472,PA,.34,.8,.8,1.2,"T2_scat_mask.png",0)
+SP["house"]=((500,560,1492,1200),1472,"plain white weathered two storey concrete control tower with a row of dark windows and a flat roof beside a packed wooden grandstand at a county fair dirt speedway, blank walls without signs, chain link fence, dusty air, telephoto RAW photo, natural daylight",.6,.4,.6,5.,[[(800,690),(985,640),(1350,735),(1350,815),(1318,1010),(985,1000),(965,905),(800,860)]],12)
+M2="weathered old stadium floodlight mast at a dirt speedway, wide panel with four straight rows of big round floodlights, glass lenses, silver reflectors, dark dusty metal housings, cables, galvanized steel lattice tower with cross braces, blue sky, telephoto RAW photo, natural sunlight and shadows, fine detail"
+for k in "LCR": b,S_,_,_,_,_,_,P,fe=SP["mast"+k]; SP["mtwo"+k]=(b,S_,M2,.60,.62,.75,2.,P,fe)
+SP["hub"]=((2400,1250,2640,1450),1152,TY,.40,.8,.85,1.4,[E_(2504.5,1349.5,49,32.5,-.349)],2.5)
+SP["dent"]=((3040,1180,3360,1440),1280,"rear quarter panel of an old white 1970s muscle car in a demolition derby, flat dirty sheet metal with one shallow dent, scratches, scraped faded white paint, rust at the edge of the wheel arch, sharp natural sunlight, RAW photo, fine detail",.52,.55,.7,2.5,[[(3096,1226),(3176,1232),(3274,1292),(3280,1362),(3224,1376),(3176,1374),(3090,1326)]],5)
+SP["seat"]=((160,700,520,940),1408,CR,.50,.5,.6,4.,[[(284,764),(346,764),(350,872),(278,872)]],5)
+SEP=", sepia toned RAW photo, natural light, fine detail, film grain"
+SP["facade"]=((0,0,5120,1024),5120,"facade of an old concrete factory building, straight upright pillars, two rows of identical steel framed windows with bright glass, weathered plaster, rust streaks, peeling plaster, cracks, grimy window panes, a few broken panes"+SEP,.60,.6,.75,4.,[[(-60,-60),(5180,-60),(5180,612),(-60,612)]],7,128)
+SP["b19"]=((1640,940,2300,1460),1472,"beige roof of a wrecked derby race car with the hand painted angular white number 19 over two black brush strokes, worn chipped paint, scratches, dents, rust"+SEP,.46,.72,.85,1.8,[[(1796,1008),(2010,1040),(2244,1080),(2222,1184),(2172,1356),(1940,1344),(1850,1322),(1730,1284),(1716,1236),(1736,1160),(1768,1078)]],7)
+SP["bhood"]=((1080,820,1720,1420),1408,"bonnet of a wrecked derby race car, worn matt black paint with a white ornament, scratches, dents, chipped edges, no numbers, no letters"+SEP,.42,.75,.85,1.8,[[(1150,1240),(1160,1180),(1400,860),(1480,850),(1620,890),(1530,1090),(1470,1330),(1300,1310),(1150,1260)]],7)
+SP["bcar2"]=((1700,620,2260,960),1408,"windscreen and bonnet of an old dusty wrecked car, faded paint, dents, rust, no letters"+SEP,.45,.7,.8,2.,[[(1790,690),(1880,662),(2100,662),(2160,800),(2110,880),(1800,850)]],7)
+WH="close-up photo of an old worn dirt track car wheel, thick dusty rubber tyre with side wall, old plain steel rim with a ring and small holes, rust, dust, slight motion blur"+SEP
+SP["bwheelF"]=((2890,1440,3290,1840),1152,WH,.42,.75,.8,1.6,[E_(3087,1634,134,140)],5); SP["bwheelR"]=((3950,1360,4280,1690),1152,WH,.46,.7,.8,1.8,[E_(4113,1524,112,118)],5)
+SP["arear"]=((3930,1200,4260,1530),1152,"close-up photo of the rear wheel of an old dirt track car, thick dusty rubber tyre with side wall, dirty plain steel rim with a ring and centre cap, dust in front, slight motion blur"+SEP,.42,.75,.85,1.6,[E_(4088,1356,110,112)],5)
+SP["ahood"]=((2560,900,3260,1300),1472,"dusty air in front of an old factory wall with dark windows, crumpled open bonnet of a wrecked car, bent sheet metal, engine parts"+SEP,.45,.7,.85,2.,[[(2660,1165),(2700,1120),(2860,1000),(3100,1004),(3104,1050),(3190,1110),(3190,1136),(3060,1120),(2880,1140),(2760,1150)]],7)
+SP["awall"]=((2420,120,2840,440),1280,"old weathered concrete wall of a factory, stains, small cracks"+SEP,.45,.6,.8,2.5,[[(2570,240),(2690,240),(2690,380),(2570,380)]],7)
+SP["bdust"]=((640,980,3264,1996),1984,"thick billowing clouds of dust and sand thrown up by a car crash, flying clods of earth and small stones, dirt spray, warm backlight"+SEP,.62,.45,.6,6.,"B_dust_mask.png",0)
+SP["bside"]=((3480,1130,4120,1680),1472,"rear side of an old wrecked derby race car, smooth rear roof pillar, dented rear fender with bare crumpled sheet metal, scraped dark door, rust, dirt, dusty backlight"+SEP,.58,.55,.7,4.,[[(3690,1190),(3780,1180),(3850,1184),(4040,1296),(4030,1330),(3990,1420),(3950,1500),(3930,1610),(3780,1612),(3735,1560),(3725,1440),(3800,1420),(3840,1330),(3760,1270)]],8)
+SP["bdustL"]=((640,980,3264,1996),1984,"thick billowing clouds of dust and sand thrown up by a car crash, flying clods of earth and small stones, dirt spray, warm backlight"+SEP,.62,.45,.6,6.,"B_dust_maskL.png",0)
+SP["bdustR"]=((640,980,3264,1996),1984,"thick billowing clouds of dust and sand thrown up by a car crash, flying clods of earth and small stones, dirt spray, warm backlight"+SEP,.62,.45,.6,6.,"B_dust_maskR.png",0)
+SP["adust"]=((1940,1000,2700,1560),1472,"thick cloud of dust and sand thrown up by a car crash, old factory wall behind, flying clods of earth, natural light"+SEP,.66,.4,.6,9.,[[(2012,1096),(2560,1084),(2620,1130),(2610,1210),(2570,1330),(2560,1480),(2100,1480),(2010,1420),(2024,1250)]],12)
+f=W/"scripts/spots_parts.json"
+if f.exists():
+    for k,v in json.loads(f.read_text()).items(): SP[k]=tuple(v)
+def crop(v,b): return v[:,:,b[1]:b[3],b[0]:b[2]]
+if sys.argv[1]=="apply":
+    v=rd(sys.argv[2]); name=sys.argv[4]
+    for a in sys.argv[5].split(","):
+        k,s=a.split("="); b,_,_,_,_,_,_,P,fe=SP[k][:9]; h,w=b[3]-b[1],b[2]-b[0]; o=size(rd(O/f"{name}_{k}_s{s}.png"),h,w); g=crop(v,b).clone(); m=polys([[(x-b[0],y-b[1]) for x,y in p] for p in P],h,w,fe,ref=w) if not isinstance(P,str) else ((crop(rd(W/'out'/('orig2006_bg' if P[0]=='B' else 'next_race_bg')/P),b)[:,:1] if 'dust' in P else gauss(F.max_pool2d(crop(rd((W/'out/generic6_bg'/P) if not P.startswith(('A_','B_')) else W/'out'/('orig2006_bg' if P[0]=='B' else 'next_race_bg')/P),b)[:,:1],7,1,3),1.5))*polys([[(14,14),(w-14,14),(w-14,h-14),(14,h-14)]],h,w,7,ref=w)).clamp(0,1); o=(o-gauss(o,40)+.6*gauss(g,40)+.4*gauss(o,40)).clamp(0,1); v[:,:,b[1]:b[3],b[0]:b[2]]=g*(1-m)+o*m
+    wr(v,sys.argv[3],compress_level=1); print("applied",sys.argv[5])
+else:
+    v=rd(sys.argv[1]); name=sys.argv[2]; L=list(SP) if sys.argv[3]=="all" else [k for q in sys.argv[3].split(",") for k in SP if k==q or (q.endswith("*") and k.startswith(q[:-1]))]; g=Gen([SP[k][2] for k in L],NEG+", crooked, bent lines, melted")
+    for k in L:
+        b,S_,t,st,hold,end,bl,_,_=SP[k][:9]; tl=SP[k][9] if len(SP[k])>9 else None; h,w=b[3]-b[1],b[2]-b[0]; q=S_/max(h,w); H,Wd=(int(round(z*q/64))*64 for z in (h,w)); c=size(crop(v,b),H,Wd)
+        for s in map(int,sys.argv[4].split(",")):
+            f=O/f"{name}_{k}_s{s}.png"
+            if not f.exists(): t0=time.time(); wr(g.paint(c,{TILE:(gauss(c,bl),hold,end)},[t],[],st,seed=s,steps=30,cfg=5.,tile=tl),f); print(f.name,f"{time.time()-t0:.0f}s",flush=True)
