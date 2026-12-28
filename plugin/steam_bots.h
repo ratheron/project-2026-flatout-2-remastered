@@ -230,8 +230,22 @@ u8* __cdecl bot_after(u8* p, u8* g, int i) {                    // the game has 
     u8* t = g + G_TABLE + i * T_SIZE; U32(p, 0x340) = U32(t, T_CAR) = t_car; U32(p, 0x344) = U32(t, T_SKIN) = t_skin;
     U32(p, 0x34c) = U32(t, T_CHARACTER); U32(p, 0x350) = 1; U32(p, 0x6bc) = U32(t, T_ID); return p;
 }
+// Everybody in a network race gets the driver no. 1, the man or the woman of the players. A computer driver looks like the one he is named after instead. Every PC does that for its
+// own picture: the number is in the id that goes around anyway, so it also works with a host who has an older version, and a guest with an older version sees what he saw before.
+static const unsigned D_MODEL = 0x350, P_OBJECT = 0x96;
+static int bot_among(const u8* p) {                             // the number of a computer driver on whichever PC: he came after his host, and their ids belong together
+    int n = 0; guard::each_player([&](u8* q) { unsigned k = U32(q, P_UID) ^ U32(p, P_UID) ^ BOT_ID; if (k >= 1 && k <= (unsigned)BOTS_MAX && U32(q, P_UID + 4) == U32(p, P_UID + 4) && U32(q, P_PEER) == U32(p, P_PEER) && U16(q, P_OBJECT) < U16(p, P_OBJECT)) n = (int)k; });
+    return n;
+}
+void* g_botDress; void bots_dress();
+void __cdecl bot_looks(u8* d, u8* g) {                          // the game has just filled in who sits in this car
+    static const u8 MODEL[BOTS_MAX + 1] = { 1, 2, 3, 2, 4, 3, 4 };       // Jack, Katie, Sofia, Sally, Jason, Ray
+    if (U32(g, G_MODE) != MODE_NET || U32(g, G_RULES) == 2 || U32(d, D_TYPE) == T_HERE) return;
+    if (const u8* p = guard::player_of(d)) if (int n = bot_among(p)) U32(d, D_MODEL) = MODEL[n];
+}
 void bots_count(); void bots_make();
 }
+asm(".globl _bots_dress\n_bots_dress:\n pushal\n pushl %ebp\n pushl %ebx\n call _bot_looks\n addl $8, %esp\n popal\n jmp *_g_botDress\n");       // ebx = the driver, ebp = the game
 asm(".globl _bots_count\n_bots_count:\n pushal\n pushl %edx\n call _bots_grid\n addl $4, %esp\n popal\n jmp *_g_botCount\n"
     // eax = number of the driver, one argument: the game. Gives the driver
     ".globl _bots_make\n_bots_make:\n pushl %eax\n pushl %eax\n pushl 12(%esp)\n call _bot_before\n addl $8, %esp\n movl (%esp), %eax\n pushl 8(%esp)\n call *_g_botMake\n"
@@ -274,6 +288,11 @@ static void __stdcall bots_handicap(u8* race, void* a, void* b) {
 // The host leaves: everybody else takes his drivers off the count of players too, although they were never on it.
 static void bots_bye() { if (is_host() && local_n() > 1) { u8* sh = shared(); set_people(sh, U32(sh, SH_PEOPLE + 8) + local_n() - 1); } }
 
+static void take_looks() {
+    static const unsigned DRESS = 0x45dc3c; static const u8 IS[17] = { 0xB8, 1, 0, 0, 0, 0x89, 0x93, 0x4C, 0x03, 0, 0, 0x89, 0x83, 0x50, 0x03, 0, 0 };
+    g_botDress = call_now(DRESS, 0x45dfa0); if (!g_botDress || memcmp(va(0x45dc11), IS, sizeof IS) || !put_call(DRESS, (void*)bots_dress)) logln("computer drivers all look like the player's driver: other code than expected");
+}
+
 // ---- in and out ---------------------------------------------------------------
 // When all plugins are loaded: fo2_split.asi changes two of these calls as well and wants to find them untouched.
 static void take_bots() {
@@ -289,7 +308,7 @@ static void take_bots() {
     for (auto& f : FN) ok = ok && !memcmp(va(f.at), f.is, 4);
     ok = ok && put_call(COUNT, (void*)bots_count) && put_call(MAKE, (void*)bots_make) && put_call(SEND, (void*)bots_send) && put_call(VA_CALL_HANDICAP, (void*)bots_handicap) && put_call(CUT_OFF, (void*)bots_cut_off) &&
          put(START, &start, &my_start, 4) && put(STOP, &stop, &my_stop, 4) && put(LET_IN[0], &in, &my_in, 4) && put(LET_IN[1], &in, &my_in, 4) && put(MAY_JOIN[0], &WAS_JOIN[0], &my_may, 4) && put(MAY_JOIN[1], &WAS_JOIN[1], &my_may, 4);
-    g_botsWork = ok; if (ok) take_sync(); else logln("no computer drivers in network games: other code than expected");
+    take_looks(); g_botsWork = ok; if (ok) take_sync(); else logln("no computer drivers in network games: other code than expected");
 }
 static int __cdecl lua_bots(lua_State* L) {                    // FO2Bots(what [, number]) -> see below
     const char *s = lua_gettop(L) ? lua_tostring(L, 1) : NULL, *v = lua_gettop(L) > 1 ? lua_tostring(L, 2) : NULL;
