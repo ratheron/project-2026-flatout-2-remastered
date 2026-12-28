@@ -1438,7 +1438,7 @@ extern "C" void __cdecl host_quits() {
 }
 extern "C" void __cdecl race_tick() {                          // every frame of a race, on the game's thread
     static DWORD last; DWORD now = GetTickCount(); if (now - last > 1500) g_ended = 0; last = now;      // a new race: the end of the last one is no longer news
-    look_at_people(); if (!g_back) return;
+    look_at_people(); look_at_list(); if (!g_back) return;
     InterlockedExchange(&g_back, 0); if (!g_online || hosting() || g_back_no == g_back_done) return;
     g_back_done = g_back_no;
     logln("the host ended the race: back to the lobby");
@@ -1547,7 +1547,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
             hook(IAT_OVERLAPPED, (void*)my_overlapped, (void**)&real_overlapped, "WSAGetOverlappedResult") &&
             hook(IAT_RECVFROM, (void*)my_recvfrom, (void**)&real_recvfrom, "WSARecvFrom") &&
             hook(IAT_SENDTO, (void*)my_sendto, (void**)&real_sendto, "WSASendTo")) {
-            guard::take(); take_lobby(); take_kick(); take_menu(); take_race(); take_start(); take_box();
+            guard::take(); take_lobby(); take_kick(); take_menu(); take_race(); take_start(); take_end(); take_box();
             logln("version 1.3 ready%s; waiting for %s", update_from_workshop(inst) ? " (new version from the Workshop folder)" : "", g_test_mode ? "the test mode" : "Steam");
             CreateThread(NULL, 0, worker, NULL, 0, NULL);
         }
