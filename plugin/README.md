@@ -96,8 +96,10 @@ the stick. `g++ -DFO2_TEST` makes a build for tests: the stick comes from `fo2_s
 - Start (`steam_race.h`): the game starts a network race 10 seconds after all PCs have loaded (`0x4de6e4` sets the clock going, `0x4de8bc`
   asks for it). Now it waits for the host's button. In a stunt event every PC starts its own turns, so there the 10 seconds stay.
 - End (`steam_race.h`): the way back to the lobby comes when the game's list of the race is complete, but the game looks only when somebody
-  arrives or drops out (`+0x28`). The plugin looks as well, on each PC. When no player drives any more, the host's plugin moves the game's own
-  limit (`+0x2c`) to 5 seconds from then, 15 if a player has arrived; the game does the rest as always.
+  arrives or drops out (`+0x28`). The plugin looks as well, on each PC. The page has its own trap: when the last driver belongs to another PC,
+  it hears of that driver before the list does, keeps "watch race" and is not made again. The plugin then sends the event the game sends itself
+  (`0x7e3`). When no player drives any more, the host's plugin moves the game's own limit (`+0x2c`) to 5 seconds from then, 15 if a
+  player has arrived; the game does the rest as always.
 - Pages (`steam_pages.h`): rows CAR and PAINT where a car is chosen for a network game, and the map's picture where the host chooses maps
   (`single_player_track_images1` to `30`, two maps to a file, one file loaded at a time). Nothing of it goes over the network.
 - Kick and ban (`steam_kick.h`, `steam_out.h`): the host decides, in the lobby. A ban holds as long as the lobby is open.

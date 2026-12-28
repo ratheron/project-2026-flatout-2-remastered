@@ -6,6 +6,8 @@
 //   - The race is over as soon as everybody is finished, wrecked or gone. Then every PC shows the results and the way back to the lobby. The game looks at its
 //     list only when somebody arrives or drops out, and it hears about the drivers of its own PC through the network. If that word is held up, the list is
 //     complete, and there is still only "watch race". So this looks at the list itself. Each PC for its own list.
+//     The other half is the page with the results. On a PC whose last driver is somebody else's, the page hears of that driver before the list does. It finds the
+//     race still running, keeps "watch race", and nothing makes it look again. So once the race is over and the page has not been made anew, it is asked for.
 //   - Nobody drives any more but computer drivers: the game would wait for them, without a limit as long as none of them has arrived. Now they are out a few seconds
 //     after the last player: 5, and 15 if a player has arrived, for those who are close behind. The game does it itself with everybody who is still on the way 60 seconds
 //     after the first one has arrived (in a derby: when the time is up), and this only moves its limit. So no times are made up, and the others hear of it as always.
@@ -28,13 +30,26 @@ static const unsigned VA_LIST = 0x8da5d0, LIST_RACE = 0x66e3b4, LIST_DERBY = 0x6
 static const unsigned L_FIRST = 0x8, L_RUNS = 0x18, L_LOOK = 0x28;               // list: entries (begin, end); the race runs; somebody has arrived or dropped out: look whether that was the last one
 static const unsigned E_DRIVER = 0x4, IS_FINISHED = 0x14, IS_OUT = 0x18, IS_GONE = 0x20;      // entry: his place among all drivers of the race; its functions
 static const unsigned L_TIME = 0x24, L_LIMIT = 0x2c;             // list: time of the race in ms; when it ends for everybody who is still driving, -1: never
-static bool g_endWorks, g_limitWorks;
+static const unsigned VA_SEND_NOW = 0x457fd0, SHOW_RESULTS = 0x7e3, ALL_BUTTONS = 4;       // stdcall(queue), eax: event; what the game sends itself when a race is over
+static const unsigned VA_PAGES = 0x8da5e0, P_KIND = 0x8, P_STAGE = 0x10, P_OPEN = 0x2c;     // the page: 4: results with "watch race", 3: the pause menu; 2: made after the end of the race, 4: on the way back; it is on the screen
+static bool g_endWorks, g_limitWorks, g_pageWorks;
 static bool says(u8* e, unsigned what) { return method(e, what) & 0xff; }
 static bool over_for(u8* e) { return says(e, IS_FINISHED) || says(e, IS_OUT) || says(e, IS_GONE); }
 
+static void look_at_page(u8* g) {                               // every frame after the end of a race, until the next one runs
+    static DWORD since; static bool done; u8* p = *(u8**)va(VA_PAGES);
+    if (!g) { since = 0; done = false; return; }
+    if (done || !g_pageWorks || !p || U32(g, 0x458) != 2) return;
+    if (U32(p, P_STAGE) == 2 || U32(p, P_STAGE) == 4) { done = true; return; }
+    DWORD now = GetTickCount() | 1; if (!since) since = now;
+    bool watch = U32(p, P_KIND) == 4 && U32(p, P_OPEN); if (now - since <= (watch ? 1000u : 6000u) || U32(p, P_KIND) == 3) return;       // without the page on the screen: the game shows the wreck for 4 seconds first
+    unsigned ev[9] = { SHOW_RESULTS, 0, ALL_BUTTONS, 0xffff, 0 }, *e = ev; void *q = *(void**)va(0x8e8414), *f = va(VA_SEND_NOW); done = true;
+    asm volatile("pushal\n pushl %1\n call *%2\n popal" : : "a"(e), "d"(q), "S"(f) : "cc", "memory");
+    logln("race: over, but the page still had only 'watch race': the results come now");
+}
 static void look_at_list() {                                    // every frame of a race
     static DWORD done, alone; u8 *g = B_GAME, *race = g ? PTR(g, G_RACE) : NULL, *l = *(u8**)va(VA_LIST);
-    if (!g_endWorks || !race || !l || U32(g, G_MODE) != MODE_NET || (U32(l, 0) != num(va(LIST_RACE)) && U32(l, 0) != num(va(LIST_DERBY))) || !U32(l, L_RUNS)) { done = alone = 0; return; }
+    if (!g_endWorks || !race || !l || U32(g, G_MODE) != MODE_NET || (U32(l, 0) != num(va(LIST_RACE)) && U32(l, 0) != num(va(LIST_DERBY)))) { done = alone = 0; look_at_page(NULL); return; }
     u8 **e = (u8**)PTR(l, L_FIRST), **end = (u8**)PTR(l, L_FIRST + 4); int all = (int)(end - e), over = 0, people = 0, driving = 0, arrived = 0, bots = 0;
     if (all < 1 || all > (int)(PTR(race, R_PLAYERS + 4) - PTR(race, R_PLAYERS)) / 4) return;
     for (; e < end; e++) {
@@ -42,6 +57,8 @@ static void look_at_list() {                                    // every frame o
         bool o = over_for(*e), bot = U32(g, G_TABLE + at * T_SIZE + T_TYPE) == T_COMPUTER; over += o;
         if (bot) bots += !o; else { people++; driving += !o; arrived += says(*e, IS_FINISHED); }
     }
+    if (!U32(l, L_RUNS)) { done = alone = 0; look_at_page(over == all ? g : NULL); return; }
+    look_at_page(NULL);
     DWORD now = GetTickCount() | 1; int time = (int)U32(l, L_TIME), limit = (int)U32(l, L_LIMIT);
     if (!g_limitWorks || !is_host() || !bots || !people || driving || time <= 0) alone = 0;
     else if (!alone) alone = now;
@@ -57,5 +74,10 @@ static void take_end() {
     if (!g_endWorks) logln("the end of a network race stays as the game has it: other code than expected");
     static const struct { unsigned at; u8 is[6]; } LIMIT[] = { { 0x47d0f8, { 0x8B, 0x78, 0x2C, 0x83, 0xFF, 0xFF } }, { 0x47d100, { 0x39, 0x7C, 0x24, 0x3C, 0x7C, 0x58 } }, { 0x47acb5, { 0x8B, 0x41, 0x2C, 0x83, 0xF8, 0xFF } } };
     g_limitWorks = g_endWorks; for (auto& c : LIMIT) g_limitWorks = g_limitWorks && !memcmp(va(c.at), c.is, 6);
+    static const struct { unsigned at; u8 is[7]; } PAGE[] = { { 0x457fd0, { 0x83, 0xEC, 0x24, 0x53, 0x8B, 0x5C, 0x24 } }, { 0x45b419, { 0xC7, 0x44, 0x24, 0x14, 0xE3, 0x07, 0x00 } }, { 0x4935aa, { 0xC7, 0x45, 0x08, 0x04, 0x00, 0x00, 0x00 } },
+        { 0x492f04, { 0xC7, 0x45, 0x10, 0x02, 0x00, 0x00, 0x00 } }, { 0x492ea3, { 0x83, 0x7D, 0x10, 0x04, 0x0F, 0x84, 0xEC } }, { 0x492ead, { 0x8B, 0x45, 0x08, 0x83, 0xF8, 0x03, 0x0F } }, { 0x492ec4, { 0x8B, 0x45, 0x2C, 0x85, 0xC0, 0xA1, 0x10 } },
+        { 0x494550, { 0x8B, 0x44, 0x24, 0x04, 0x8B, 0x0D, 0xE0 } }, { 0x492ac1, { 0x8B, 0x4C, 0x24, 0x58, 0x8B, 0x51, 0x08 } } };
+    g_pageWorks = g_endWorks; for (auto& c : PAGE) g_pageWorks = g_pageWorks && !memcmp(va(c.at), c.is, 7);
+    if (g_endWorks && !g_pageWorks) logln("the page with the results stays as the game has it: other code than expected");
     if (g_endWorks && !g_limitWorks) logln("computer drivers drive on when all players are out: other code than expected");
 }
