@@ -12,6 +12,8 @@
 //   - A host who quits a race takes everybody back to the lobby; the game stays open.
 //   - The host can add computer drivers, over Steam and on a LAN ("Create game" and the options in the lobby).
 //     Only the host needs version 1.2 for that. See steam_bots.h.
+//   - A network race starts when the host presses the button, and the way back to the lobby always comes. See steam_race.h.
+//   - The pages for cars and maps show more: steam_pages.h.
 //   - The host can throw somebody out of the lobby, or ban him for as long as that lobby is open. See steam_kick.h
 //     (the lobby) and steam_out.h (the way through Steam).
 //
