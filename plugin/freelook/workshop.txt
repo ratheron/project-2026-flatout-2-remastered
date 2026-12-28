@@ -7,6 +7,14 @@ Look around your car while you drive: a free-look camera for the two chase views
 [/list]
 Cockpit, bonnet and bumper views stay as they are.
 
+[h2]Two ways to use the stick[/h2]
+In the game, open [b]Options > Project 2026[/b]:
+[list]
+[*][b]Free[/b] (as before): the stick turns the camera around the car, and it glides back.
+[*][b]Race:[/b] you look where you point the stick, at once, and ahead again when you let go. The height stays the same.
+[/list]
+It takes effect at once. The mouse works the same in both.
+
 [h2]Install: one extra step[/h2]
 This is a plugin, not a normal data mod. Subscribing only downloads it. To switch it on, do this once:
 [olist]
@@ -14,7 +22,9 @@ This is a plugin, not a normal data mod. Subscribing only downloads it. To switc
 [*]Open the folder [b]mods\fo2_freelook[/b] in your FlatOut 2 folder (Steam: right-click the game > Manage > Browse local files). If it is not there yet, start the Mod Manager once.
 [*]Double-click [b]install.cmd[/b] and start the game.
 [/olist]
-You don't need to tick anything in the Mod Manager. After an update of this mod, run install.cmd again.
+You don't need to tick anything in the Mod Manager. That's it. Updates install themselves the next time you start the game.
+
+[b]Coming from version 1.1 or older?[/b] Please run install.cmd one more time. The old version can't update itself, this one can.
 
 Prefer to do it by hand? [b]readme.txt[/b] in the same folder has the two steps.
 

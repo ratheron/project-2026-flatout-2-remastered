@@ -5,6 +5,9 @@
 // Down) turns the resting view 180 deg, to face the car from the front, and the stick
 // still looks around from there.
 //
+// Or the "race" way (racecam.h): you look where the stick points, and ahead again when it is let
+// go. Which of the two: Options > Project 2026 in the game, or project2026.txt (settings.h). The mouse is the same in both.
+//
 // It edits this process's own memory at startup and ships no game code. It only patches
 // the exact build it was made for (the Steam FlatOut2.exe, ImageBase 0x400000, md5
 // 1f8cae2b47276ca134750ba438aa35ca); on any other bytes it does nothing.
@@ -26,16 +29,25 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <math.h>
+#include "racecam.h"
+#include "update.h"
+#include "settings.h"
 
 static const unsigned BASE = 0x400000;
 
-static HMODULE g_self;
+enum { CAM_FREE, CAM_RACE };
+static p26::Row g_rows[] = { { "camera", "right stick: free = turns the camera, race = you look where the stick points, at once", 10, 12, 2, CAM_FREE, { "free", "race" },
+    { { "CAMERA MODE", "KAMERA", "CAM\xc9RA", "TELECAMERA", "C\xc1MARA" } },
+    { { { "FREE", "FREI", "LIBRE", "LIBERA", "LIBRE" } }, { { "RACE", "RENNEN", "COURSE", "GARA", "CARRERA" } } },
+    { { { "The right stick turns the camera around the car. Let go and it glides back. Takes effect at once.", "Der rechte Stick dreht die Kamera um den Wagen, auch in der H\xf6he. Losgelassen gleitet sie zur\xfc" "ck. Gilt sofort.", "Le stick droit fait tourner la cam\xe9ra autour de la voiture, en hauteur aussi. Rel\xe2" "ch\xe9, elle revient en douceur. Effet imm\xe9" "diat.", "La levetta destra gira la telecamera attorno all'auto, anche in altezza. Al rilascio torna indietro dolcemente. Vale subito.", "El stick derecho gira la c\xe1mara alrededor del coche, tambi\xe9n en altura. Al soltarlo vuelve con suavidad. Se aplica al momento." } },
+      { { "You look where the right stick points. Let go and you look ahead again. Takes effect at once.", "Du schaust dorthin, wohin der rechte Stick zeigt. Losgelassen schaust du wieder nach vorn. Gilt sofort.", "Vous regardez l\xe0 o\xf9 pointe le stick droit. Rel\xe2" "ch\xe9, vous regardez de nouveau devant. Effet imm\xe9" "diat.", "Guardi dove punta la levetta destra. Al rilascio guardi di nuovo avanti. Vale subito.", "Miras hacia donde apunta el stick derecho. Al soltarlo miras de nuevo adelante. Se aplica al momento." } } } } };
+static int cam_mode() { return g_rows[0].value; }
+
+static const char ITEM[] = "3862394243";       // Workshop item that brings this plugin (update.h)
+static char g_dir[MAX_PATH];                 // folder of the log and the settings: the game's, also when the Workshop's copy runs
 
 static void logln(const char* fmt, ...) {
-    char path[MAX_PATH];
-    GetModuleFileNameA(g_self, path, MAX_PATH);
-    char* slash = strrchr(path, '\\');
-    strcpy(slash ? slash + 1 : path, "fo2_freelook.log");
+    char path[MAX_PATH + 32]; snprintf(path, sizeof path, "%sfo2_freelook.log", g_dir);
     static bool started = false;                 // one log per game start
     FILE* f = fopen(path, started ? "a" : "w"); started = true;
     if (!f) return;
@@ -101,6 +113,7 @@ static volatile LONG g_revBlock = 0;   // read by the stub: hide it from the gam
 
 static float g_yaw = 0, g_pitch = 0, g_spin = 0;              // stick: offset, edge spin
 static float g_myaw = 0, g_mpitch = 0, g_mvyaw = 0, g_mvpitch = 0, g_mIdle = 0;   // mouse
+static RaceStick g_race;                                      // stick in race mode
 static bool  g_lookBack = false;
 static bool  g_mouseEngaged = false;
 static LARGE_INTEGER g_qpcLast, g_qpcFreq;
@@ -155,8 +168,7 @@ static bool read_test_angles(float* yaw, float* pitch) {
     double dt = (double)(now.QuadPart - last.QuadPart) / g_qpcFreq.QuadPart;
     if (last.QuadPart == 0 || dt > 0.05) {
         last = now;
-        char path[MAX_PATH]; GetModuleFileNameA(g_self, path, MAX_PATH);
-        char* sl = strrchr(path, '\\'); strcpy(sl ? sl+1 : path, "fo2_freecam_test.txt");
+        char path[MAX_PATH + 32]; snprintf(path, sizeof path, "%sfo2_freecam_test.txt", g_dir);
         FILE* f = fopen(path, "r");
         present = false; g_testMode = 0; g_testZoom = 0; g_testCar = 0; g_testOff = 0x1b0; g_testWorld = 0;
         if (f) { int md = 0, w = 0; float z = 0, a[3] = {0, 0, 0}; unsigned c = 0, o = 0;
@@ -177,6 +189,16 @@ static bool read_test_angles(float* yaw, float* pitch) {
 // takes over so you can keep turning all the way around the car (GTA-style). The
 // mouse (no button) turns the camera freely and eases it back after a pause.
 // Only ever acts while our own game window has focus.
+#ifdef FO2_TEST
+static double g_testRaw[2];
+// Test build only: "x y" (-1 to 1, up is positive) in fo2_stick_test.txt next to the DLL stands in for the right stick
+static DWORD WINAPI test_stick(DWORD, void* p) {
+    static double x, y; static DWORD at; DWORD now = GetTickCount(); XState* st = (XState*)p; memset(st, 0, sizeof *st);
+    if (now - at > 30) { at = now; char path[MAX_PATH + 32]; snprintf(path, sizeof path, "%sfo2_stick_test.txt", g_dir);
+        FILE* f = fopen(path, "r"); if (f) { double a, b; if (fscanf(f, "%lf %lf", &a, &b) == 2) { x = a; y = b; } fclose(f); } else x = y = 0; }
+    st->pad.RX = (SHORT)(x * 32767); st->pad.RY = (SHORT)(y * 32767); return 0;
+}
+#endif
 static void sample_input() {
     LARGE_INTEGER now; QueryPerformanceCounter(&now);
     double dt = (double)(now.QuadPart - g_qpcLast.QuadPart) / g_qpcFreq.QuadPart;
@@ -187,13 +209,17 @@ static void sample_input() {
     // This runs for every node update, over 30 times per picture. Windows is asked for the stick and the
     // mouse at most every 2 ms, and every 2 s for a pad that is not there; in between the stick is where
     // it was and the mouse has not moved.
-    static double sx = 0, sy = 0; static bool pad = true; static LARGE_INTEGER padAsked = {0}, mouseAsked = {0};
+    static double sx = 0, sy = 0, rawx = 0, rawy = 0; static bool pad = true; static LARGE_INTEGER padAsked = {0}, mouseAsked = {0};
     if (g_xinput && (!padAsked.QuadPart || (double)(now.QuadPart - padAsked.QuadPart) / g_qpcFreq.QuadPart > (pad ? 0.002 : 2.0))) {
-        padAsked = now; sx = sy = 0;
+        padAsked = now; sx = sy = rawx = rawy = 0;
         XState st;
         if ((pad = g_xinput(0, &st) == 0)) {
             const double DZ = 8000.0, FS = 32767.0;
             double rx = st.pad.RX, ry = st.pad.RY;
+            rawx = rx / FS; rawy = ry / FS;
+#ifdef FO2_TEST
+            g_testRaw[0] = rawx; g_testRaw[1] = rawy;
+#endif
             if      (rx >  DZ) sx = (rx - DZ) / (FS - DZ);
             else if (rx < -DZ) sx = (rx + DZ) / (FS - DZ);
             if      (ry >  DZ) sy = (ry - DZ) / (FS - DZ);
@@ -228,6 +254,10 @@ static void sample_input() {
     const double VTH = 0.85, YAW_RATE = 110.0;       // edge spin near full stick (deg/s)
     const double FOLLOW = 7.0, MOUSE_SENS = 0.15;    // spring rate (1/s), deg per pixel
     double f = 1.0 - exp(-FOLLOW * dt);
+
+    static int mode = CAM_FREE;
+    if (mode != cam_mode()) { mode = cam_mode(); g_yaw = g_pitch = g_spin = 0; g_race = RaceStick(); logln("freelook: %s mode", mode == CAM_RACE ? "race" : "free"); }
+    if (mode == CAM_RACE) { race_stick(g_race, rawx, rawy); sx = sy = 0; }     // no springs: g_yaw, g_pitch and g_spin stay 0
 
     double yt = sx * YAW_MAX;                         // spring toward the stick's offset
     g_yaw += (float)((yt - g_yaw) * f);
@@ -268,6 +298,7 @@ static void sample_input() {
 static void reset_offsets() {
     g_yaw = g_pitch = g_spin = 0;
     g_myaw = g_mpitch = g_mvyaw = g_mvpitch = g_mIdle = 0;
+    g_race = RaceStick();
     g_mouseEngaged = false;
 }
 
@@ -419,6 +450,7 @@ static bool compute_orbit(const float* m, float* out) {
     if (!read_test_angles(&yaw, &pitch)) {
         sample_input();
         yaw = (back ? 180.0f : 0.0f) + g_yaw + g_spin + g_myaw; pitch = g_pitch + g_mpitch;
+        if (g_race.on) { yaw = (float)g_race.yaw; pitch = 0; }                       // the stick alone says where: no look-back or mouse on top
         while (yaw > 180) yaw -= 360; while (yaw < -180) yaw += 360;
     }
     if (pitch > PITCH_HI) pitch = PITCH_HI; if (pitch < PITCH_LO) pitch = PITCH_LO;
@@ -457,6 +489,36 @@ static bool compute_orbit(const float* m, float* out) {
     return true;
 }
 
+#ifdef FO2_TEST
+// Test build only, fo2_stick_test.csv: time, stick, mode; camera of the game and ours: angle around the car, distance, height over the car, tilt
+static double dot(const float* a, const float* b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+// right, ahead: how far the picture looks to the car's own right and forward, from the car's matrix; screen: the car's right against the right of the game's own picture
+static void test_camera(const float* m, const float* o) {
+    static FILE* f; static DWORD flushed; const float* M = local_car_matrix((const float*)VA_CARPOS); if (!M) return;
+    if (!f) { char p[MAX_PATH + 32]; snprintf(p, sizeof p, "%sfo2_stick_test.csv", g_dir); f = fopen(p, "w"); if (!f) return; fputs("ms,x,y,mode,back,angle,dist0,dist,height0,height,tilt0,tilt,right,ahead,screen\n", f); }
+    LARGE_INTEGER t; QueryPerformanceCounter(&t); double a[2], d[2], h[2], tilt[2]; const float* c[2] = { m, o };
+    for (int i = 0; i < 2; i++) { double x = c[i][12] - M[12], z = c[i][14] - M[14]; a[i] = atan2(x, z) * 57.29578; d[i] = sqrt(x * x + z * z); h[i] = c[i][13] - M[13]; tilt[i] = asin(c[i][9]) * 57.29578; }
+    double turn = a[1] - a[0]; while (turn > 180) turn -= 360; while (turn < -180) turn += 360;
+    fprintf(f, "%.2f,%.3f,%.3f,%d,%d,%.2f,%.3f,%.3f,%.3f,%.3f,%.2f,%.2f,%.3f,%.3f,%.3f\n", t.QuadPart * 1000.0 / g_qpcFreq.QuadPart, g_testRaw[0], g_testRaw[1], cam_mode(), (int)g_revHeld, turn, d[0], d[1], h[0], h[1], tilt[0], tilt[1],
+        dot(o + 8, M), dot(o + 8, M + 8), dot(m, M));
+    if (GetTickCount() - flushed > 300) { flushed = GetTickCount(); fflush(f); }
+}
+#endif
+
+#ifdef FO2_TEST
+// Test build only: "x y z  tx ty tz" in fo2_cam_test.txt puts the camera there, looking at t
+static bool test_place(const float* w, float* o) {
+    static float v[6]; static bool on; static DWORD at; DWORD now = GetTickCount();
+    if (now - at > 60) { at = now; char p[MAX_PATH + 32]; snprintf(p, sizeof p, "%sfo2_cam_test.txt", g_dir); FILE* f = fopen(p, "r"); on = f && fscanf(f, "%f %f %f %f %f %f", v, v + 1, v + 2, v + 3, v + 4, v + 5) == 6; if (f) fclose(f); }
+    if (!on) return false;
+    double f[3] = { v[3] - v[0], v[4] - v[1], v[5] - v[2] }, n = sqrt(f[0] * f[0] + f[1] * f[1] + f[2] * f[2]); for (double& c : f) c /= n;
+    double r[3] = { f[2], 0, -f[0] }; n = sqrt(r[0] * r[0] + r[2] * r[2]); r[0] /= n; r[2] /= n;                 // up x forward
+    double u[3] = { f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0] };         // forward x right
+    memcpy(o, w, 64); for (int i = 0; i < 3; i++) { o[i] = (float)r[i]; o[4 + i] = (float)u[i]; o[8 + i] = (float)f[i]; o[12 + i] = v[i]; }
+    return true;
+}
+#endif
+
 // The scene camera node, as handed to the camera-apply routine 0x5a3210(ctx,
 // camera, flags) -- captured from its frame (ebp+0xc) at the SetView call 0x5a33d9.
 static unsigned char* g_cam = 0;
@@ -486,7 +548,12 @@ extern "C" void __cdecl fo2_node_update_post() {
     if (g_haveOut && memcmp(W, g_camOut, sizeof g_camOut) == 0) return;   // still our orbit
     if (g_testMode == 1) { g_haveOut = false; return; }                    // DIAG: old method
     float out[16];
-    if (compute_orbit(W, out)) { memcpy(g_camOut, out, sizeof out); memcpy(W, out, sizeof out); g_haveOut = true; }
+    bool turned = compute_orbit(W, out);
+#ifdef FO2_TEST
+    test_camera(W, turned ? out : W);
+    if (test_place(W, out)) turned = true;
+#endif
+    if (turned) { memcpy(g_camOut, out, sizeof out); memcpy(W, out, sizeof out); g_haveOut = true; }
     else g_haveOut = false;
 }
 
@@ -631,6 +698,8 @@ static bool install_revcam_patch() {
     return true;
 }
 
+static void after_menu(lua_State* L) { p26::page(L, "freelook"); }
+
 static void install_freelook() {
     unsigned char* base = (unsigned char*)GetModuleHandleA(NULL);
     if ((unsigned)base != BASE) { logln("freelook: exe base %p != 0x%x, no-op", base, BASE); return; }
@@ -640,14 +709,16 @@ static void install_freelook() {
     }
     QueryPerformanceFrequency(&g_qpcFreq);
     QueryPerformanceCounter(&g_qpcLast);
-    char test[MAX_PATH]; GetModuleFileNameA(g_self, test, MAX_PATH);
-    char* sl = strrchr(test, '\\'); strcpy(sl ? sl+1 : test, "fo2_freecam_test.txt");
+    char test[MAX_PATH + 32]; snprintf(test, sizeof test, "%sfo2_freecam_test.txt", g_dir);
     g_testFile = GetFileAttributesA(test) != INVALID_FILE_ATTRIBUTES;
     const char* dlls[] = { "xinput1_4.dll", "xinput1_3.dll", "xinput9_1_0.dll" };
     for (int i = 0; i < 3 && !g_xinput; i++) {
         HMODULE x = LoadLibraryA(dlls[i]);
         if (x) g_xinput = (XInputGetState_t)GetProcAddress(x, "XInputGetState");
     }
+#ifdef FO2_TEST
+    g_xinput = test_stick;
+#endif
     if (!install_node_detour()) return;
     install_revcam_patch();             // optional: without it R3 keeps the game's reverse camera
     unsigned char* stub = build_sv_stub();
@@ -659,12 +730,15 @@ static void install_freelook() {
     *(unsigned*)VA_SETVIEW_SLOT = (unsigned)stub;
     VirtualProtect((void*)VA_SETVIEW_SLOT, 4, old, &old);
     logln("freelook: SetView vtable slot -> stub %p (xinput %s)", stub, g_xinput ? "ok" : "none");
+    p26::start(g_rows, 1, g_dir, logln);
+    if (!take_main(NULL, after_menu)) logln("freelook: no settings page, could not reach the menus; project2026.txt works");
 }
 
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
-        g_self = inst;
         DisableThreadLibraryCalls(inst);
+        if (update_runs(inst, ITEM)) return TRUE;             // the Workshop folder has a newer version
+        update_folder(inst, g_dir);
         install_freelook();
     }
     return TRUE;

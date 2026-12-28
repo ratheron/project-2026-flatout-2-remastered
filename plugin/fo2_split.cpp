@@ -593,6 +593,7 @@ extern "C" void lay_out();                                      // stands in for
 asm(".globl _lay_out\n_lay_out:\n"
     "  cmpl $3, %eax\n  je 1f\n  jmp *_g_layout\n"
     "1:\n  movl $4, %eax\n  pushl %ecx\n  call *_g_layout\n  call _split_three\n  popl %ecx\n  ret\n");
+#include "settings.h"
 #include "split_look.h"
 #include "split_note.h"
 #include "split_blur.h"
@@ -869,6 +870,7 @@ static void after_menu(lua_State* L) {                         // main.bed has r
     char err[300]; static bool said;
     if (!lua_run(L, "@fo2_split", MENU_SCRIPT, err, sizeof err)) { logln("menu: %s", err); if (!said) { said = true; tell("fo2_split.asi: split screen stays off, the game's menus are not the ones it needs.\n\nA mod may have changed them. Switch the other mods off in the Mod Manager and try again."); } }
     else if (!said) { said = true; logln("menu: Multiplayer has Local"); }
+    p26::page(L, "split");
 }
 
 BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
@@ -887,6 +889,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
         if (g_oldLaps) { g_set[LAPS].saved = -1; save_settings(); }
         g_count = va(VA_COUNT);
         if (!take_main(NULL, after_menu)) { logln("could not reach the menus: nothing changed"); return TRUE; }
+        p26::start(g_page, 1, g_dir, logln);
         if (!put_call(VA_CALL_COUNT, (void*)count_players)) logln("no computer drivers: could not change the game's code");
         if (!is_call(VA_CALL_HANDICAP, VA_HANDICAP) || !put_call(VA_CALL_HANDICAP, (void*)load_handicap)) logln("difficulty only changes the upgrades: could not change the game's code");
         static const unsigned char GLOW[] = { 0xFF, 0x92, 0x50, 0x01, 0x00, 0x00 }; unsigned char call[6] = { 0xE8, 0, 0, 0, 0, 0x90 };

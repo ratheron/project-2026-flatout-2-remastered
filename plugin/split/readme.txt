@@ -47,6 +47,11 @@ PLAY
   their controller or, for the first player on the keyboard, with the mouse. The
   look-back button shows the car from the front. In the views from behind the
   car only. No other mod is needed for this.
+  Two ways to use the stick, in Options > Project 2026 > Camera mode, for all
+  players together:
+    Free   the stick turns the camera around the car, and it glides back
+    Race   you look where you point the stick, at once, and ahead again when
+           you let go
 
   Three players: two views above, one centred below.
 
@@ -69,7 +74,8 @@ INSTALL BY HAND
 
 REMOVE
   Double-click uninstall.cmd before you unsubscribe, or delete fo2_split.asi
-  from the FlatOut 2 folder. Your settings stay in fo2_split.txt.
+  from the FlatOut 2 folder. Your settings stay in fo2_split.txt and
+  project2026.txt.
 
 
 GOOD TO KNOW

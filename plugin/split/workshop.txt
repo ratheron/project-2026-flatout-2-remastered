@@ -14,7 +14,7 @@ After the race press the same button once more ([b]SELECT RACE[/b]) and choose t
 [*][b]Several races with points:[/b] up to 12 tracks in a row, driven in the order you choose them, a table after each race and a winner at the end. The AI drivers take part too.
 [*][b]Controllers:[/b] up to four, or a mix of controllers and keyboard. You drive with what you joined with.
 [*][b]One keyboard for two:[/b] the first player has the usual keys, the second W A S D.
-[*][b]Cameras:[/b] everybody has all the views of a normal race and looks around with the right stick (or the mouse), in their own view only. It works with or without the mod [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243]Free-Look Camera[/url].
+[*][b]Cameras:[/b] everybody has all the views of a normal race and looks around with the right stick (or the mouse), in their own view only. New: in [b]Options > Project 2026[/b] you choose between the free camera and the race camera, where you look where you point the stick. It works with or without the mod [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243]Free-Look Camera[/url].
 [*][b]AI drivers:[/b] from none up to a full grid of eight cars. Normal is how the game has them.
 [*][b]Three players[/b] get two views above and one centred below.
 [/list]

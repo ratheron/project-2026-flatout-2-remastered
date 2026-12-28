@@ -64,6 +64,21 @@ city blocks. The point it turns around comes from the car's own matrix (player t
 
 `fo2_freecam_test.txt` next to the plugin holds the camera still for tests: `yaw pitch 0 zoom right up forward <car>`.
 
+Two ways to use the stick (Options > Project 2026): "free" turns the camera around the car, "race" (`racecam.h`, also used by split
+screen) looks where the stick points, at once, and ahead again when it is let go. Race mode keeps the height and does not tremble with
+the stick. `g++ -DFO2_TEST` makes a build for tests: the stick comes from `fo2_stick_test.txt`, every picture's angles go into a csv.
+
+## The settings page
+
+- `settings.h` adds the page "Project 2026" to the game's Options, built from the pieces of the game's own pages. Every plugin that
+  includes it brings only its own rows, so the page shows what is installed. The first plugin makes the page, the others add to it.
+- The values are in `project2026.txt` next to `FlatOut2.exe`, one line per row. Nothing goes into the savegame.
+- Plugins of different age work together: they talk through one function, `ask(what, row, value)`, and the page with the higher
+  `VERSION` runs. If two plugins have the same row, the one with the higher rank speaks for both.
+- `settings_world.h` has the rows for 4K World Textures, which has no plugin of its own: size of the track textures (1K, 2K, 4K) and,
+  from World 1.1 on, how many of the added plants. They count from the next race on.
+- So far Free-Look and Split Screen bring the page.
+
 ## fo2_steam
 
 - The game's LAN mode still works. Every Steam player gets a made-up address `240.a.b.c` from the account number. The plugin

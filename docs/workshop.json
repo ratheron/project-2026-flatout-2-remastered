@@ -11,7 +11,7 @@
       "dir": "fo2_freelook",
       "id": "3862394243",
       "name": "Free-Look Camera",
-      "version": "1.1",
+      "version": "1.2",
       "summary": "Look around your car with the right stick or the mouse. This is a plugin: run install.cmd in this folder once.",
       "text": "plugin/freelook/workshop.txt",
       "files": ["plugin/build/fo2_freelook.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/freelook/readme.txt"]
@@ -29,7 +29,7 @@
       "dir": "fo2_split",
       "id": "3863174030",
       "name": "Split Screen for 2 to 4 Players",
-      "version": "1.1.1",
+      "version": "1.2",
       "summary": "Two to four players on one PC, with controllers and computer drivers. Ticking it here is not enough: run install.cmd in mods\\fo2_split once.",
       "text": "plugin/split/workshop.txt",
       "archive": "work/split-cars/fo2_split.bfs",

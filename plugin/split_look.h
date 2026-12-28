@@ -8,6 +8,15 @@
 // the game when it creates such a race, so before the first picture of it, and hands them back when the menu is loaded
 // again. It does not have to know. Whose stick turns which camera: own_devices().
 #include <math.h>
+#include "racecam.h"
+
+// The camera mode of the settings page (settings.h). fo2_freelook.asi has the same row; if it is there, it speaks for both
+enum { CAM_FREE, CAM_RACE };
+static p26::Row g_page[] = { { "camera", "right stick: free = turns the camera, race = you look where the stick points, at once", 10, 11, 2, CAM_FREE, { "free", "race" },
+    { { "CAMERA MODE", "KAMERA", "CAM\xc9RA", "TELECAMERA", "C\xc1MARA" } },
+    { { { "FREE", "FREI", "LIBRE", "LIBERA", "LIBRE" } }, { { "RACE", "RENNEN", "COURSE", "GARA", "CARRERA" } } },
+    { { { "In split screen: the right stick turns the camera around the car. Let go and it glides back. Takes effect at once.", "Im Splitscreen: Der rechte Stick dreht die Kamera um den Wagen. Losgelassen gleitet sie zur\xfc" "ck. Gilt sofort.", "En \xe9" "cran partag\xe9 : le stick droit fait tourner la cam\xe9ra autour de la voiture. Rel\xe2" "ch\xe9, elle revient en douceur. Effet imm\xe9" "diat.", "A schermo diviso: la levetta destra gira la telecamera attorno all'auto. Al rilascio torna indietro dolcemente. Vale subito.", "A pantalla dividida: el stick derecho gira la c\xe1mara alrededor del coche. Al soltarlo vuelve con suavidad. Se aplica al momento." } },
+      { { "In split screen: you look where the right stick points. Let go and you look ahead again. Takes effect at once.", "Im Splitscreen: Du schaust dorthin, wohin der rechte Stick zeigt. Losgelassen schaust du wieder nach vorn. Gilt sofort.", "En \xe9" "cran partag\xe9 : vous regardez l\xe0 o\xf9 pointe le stick droit. Rel\xe2" "ch\xe9, vous regardez de nouveau devant. Effet imm\xe9" "diat.", "A schermo diviso: guardi dove punta la levetta destra. Al rilascio guardi di nuovo avanti. Vale subito.", "A pantalla dividida: miras hacia donde apunta el stick derecho. Al soltarlo miras de nuevo adelante. Se aplica al momento." } } } } };
 
 static const unsigned VA_NODE_UPDATE = 0x54d0b0, VA_LOOKBACK = 0x46d46c, VA_SETVIEW_SLOT = 0x67d60c, VA_SETVIEW = 0x5a6f50;
 static const unsigned char NODE_OP[6] = { 0x81, 0xEC, 0x04, 0x02, 0x00, 0x00 }, LOOKBACK_OP[8] = { 0x85, 0xC0, 0x8B, 0x85, 0xBC, 0x03, 0x00, 0x00 };
@@ -19,6 +28,7 @@ static const double FLOOR_CAP = 1.6, FLOOR_DROP = 0.5;           // the turned c
 
 struct Look {
     int held, hide;                                              // the look-back button; the game must not see it
+    RaceStick race;                                              // the stick in race mode
     double yaw, pitch, spin, myaw, mpitch, mvyaw, mvpitch, idle; // stick: offset, turning on; mouse: offset, speed on the way back, pause
     bool steady; double at[3], up[3];                            // see steady_car()
     float out[16]; bool turned;                                  // what was written into the camera last
@@ -49,7 +59,7 @@ static double height_over(const float* cam, const double car[3], const double up
 
 // The right stick of a pad, -1 to 1 past a dead zone, up is positive. An Xbox controller has it on Rx and Ry, a PlayStation's on Z and Rz
 static struct { void* dev; bool z; double lo[2], hi[2]; } g_stick[ALL_MAX];
-static void right_stick(unsigned char* d, double* sx, double* sy) {
+static void right_stick(unsigned char* d, double* sx, double* sy, double* raw) {
     IDirectInputDevice8A* pad = pad_driver(d); if (!pad) return;
     int k = 0; while (k < ALL_MAX - 1 && g_stick[k].dev && g_stick[k].dev != pad) k++;
     auto& s = g_stick[k];
@@ -62,7 +72,7 @@ static void right_stick(unsigned char* d, double* sx, double* sy) {
     }
     DIJOYSTATE2 j; if (pad->GetDeviceState(sizeof j, &j) < 0) return;
     const double DEAD = 0.244; double at[2] = { (double)(s.z ? j.lZ : j.lRx), (double)(s.z ? j.lRz : j.lRy) }, *to[2] = { sx, sy };
-    for (int a = 0; a < 2; a++) if (s.hi[a] > s.lo[a]) { double v = 2 * (at[a] - s.lo[a]) / (s.hi[a] - s.lo[a]) - 1; if (a) v = -v; *to[a] = v > DEAD ? (v - DEAD) / (1 - DEAD) : v < -DEAD ? (v + DEAD) / (1 - DEAD) : 0; }
+    for (int a = 0; a < 2; a++) if (s.hi[a] > s.lo[a]) { double v = 2 * (at[a] - s.lo[a]) / (s.hi[a] - s.lo[a]) - 1; if (a) v = -v; raw[a] = v; *to[a] = v > DEAD ? (v - DEAD) / (1 - DEAD) : v < -DEAD ? (v + DEAD) / (1 - DEAD) : 0; }
 }
 static void mouse_moved(double* dx, double* dy) {
     HWND w = GetForegroundWindow(); DWORD pid = 0; if (w) GetWindowThreadProcessId(w, &pid);
@@ -73,8 +83,9 @@ static void mouse_moved(double* dx, double* dy) {
 static double half_turn(double a) { while (a > 180) a -= 360; while (a < -180) a += 360; return a; }
 static double between(double v, double lo, double hi) { return v < lo ? lo : v > hi ? hi : v; }
 static void look_input(Look& l, unsigned char* d, double dt) {
-    double sx = 0, sy = 0, dx = 0, dy = 0; if (is_pad(d)) right_stick(d, &sx, &sy); else if (d == device(0)) mouse_moved(&dx, &dy);
+    double sx = 0, sy = 0, raw[2] = { 0, 0 }, dx = 0, dy = 0; if (is_pad(d)) right_stick(d, &sx, &sy, raw); else if (d == device(0)) mouse_moved(&dx, &dy);
     const double FULL = 0.85, f = 1 - exp(-7.0 * dt), W = 3.5;
+    if (g_page[0].value == CAM_RACE) { race_stick(l.race, raw[0], raw[1]); l.yaw = l.pitch = l.spin = sx = sy = 0; } else l.race = RaceStick();
     l.yaw += (sx * 60 - l.yaw) * f; l.pitch += (-sy * 32 - l.pitch) * f; l.pitch = between(l.pitch, PITCH_LO, PITCH_HI);
     if (fabs(sx) > FULL) l.spin += (sx > 0 ? 1 : -1) * (fabs(sx) - FULL) / (1 - FULL) * 110 * dt; else l.spin -= l.spin * f;
     l.spin = half_turn(l.spin);
@@ -82,7 +93,7 @@ static void look_input(Look& l, unsigned char* d, double dt) {
     else if ((l.idle += dt) > 1.5) { l.mvyaw += (-W * W * l.myaw - 2 * W * l.mvyaw) * dt; l.mvpitch += (-W * W * l.mpitch - 2 * W * l.mvpitch) * dt; l.myaw += l.mvyaw * dt; l.mpitch += l.mvpitch * dt; }
     l.myaw = half_turn(l.myaw); double p = between(l.mpitch, PITCH_LO - l.pitch, PITCH_HI - l.pitch); if (p != l.mpitch) { l.mpitch = p; l.mvpitch = 0; }
 }
-static void look_ahead(Look& l) { l.yaw = l.pitch = l.spin = l.myaw = l.mpitch = l.mvyaw = l.mvpitch = l.idle = 0; l.hide = 0; l.steady = false; }
+static void look_ahead(Look& l) { l.race = RaceStick(); l.yaw = l.pitch = l.spin = l.myaw = l.mpitch = l.mvyaw = l.mvpitch = l.idle = 0; l.hide = 0; l.steady = false; }
 
 // The car's place and its up axis, kept in the camera's own axes and followed with a short lag: seen from the side,
 // every jerk of the point the camera turns around would move the picture
@@ -105,6 +116,7 @@ static bool turned_camera(Look& l, unsigned char* player, const float* m, float*
     steady_car(l, m, car, up, dt); l.hide = 1;
     if (*(int*)va(VA_PAUSE_OPEN)) g_mouseIn = false; else look_input(l, *(unsigned char**)(player + PLAYER_DEVICE), dt);
     double yaw = half_turn((l.held ? 180 : 0) + l.yaw + l.spin + l.myaw), pitch = between(l.pitch + l.mpitch, PITCH_LO, PITCH_HI);
+    if (l.race.on) { yaw = l.race.yaw; pitch = 0; }              // the stick alone says where: no look-back or mouse on top
     if (fabs(yaw) + fabs(pitch) < 0.05) return false;
     double T[3] = { car[0], car[1] + 1.0, car[2] }; orbit(m, T, yaw, pitch, out);
     double own = height_over(m, car, up), least = (own < FLOOR_CAP ? own : FLOOR_CAP) - FLOOR_DROP;             // not into the road
