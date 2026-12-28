@@ -23,9 +23,9 @@
     {
       "dir": "flatout2026_cars",
       "name": "4K Cars",
-      "description": "Every car in high resolution: all paint jobs, clean and wrecked, tyres, lamps, glass and interior, with relief on body, engine and interior.",
+      "description": "Every car in high resolution: all paint jobs, clean and wrecked, tyres, lamps, glass and interior, with relief on body, engine and interior. Run install.cmd in mods\\flatout2026_cars once: that adds the plugin for sharp reflections.",
       "replaces": ["flatout2026_cars1", "flatout2026_cars2"],
-      "paths": ["cars/*", "shader/pro_car_body.sha", "shader/pro_default_dynamic.sha", "shader/pro_dynamic_specular.sha"]
+      "paths": ["cars/*", "tracks/shared/cubemaps/*", "shader/pro_car_body.sha", "shader/pro_default_dynamic.sha", "shader/pro_dynamic_specular.sha"]
     },
     {
       "dir": "flatout2026_nofilter",

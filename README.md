@@ -16,9 +16,9 @@ them from your own copy of the game.**
 | Package | Version | What it changes | How it was made |
 |---|---|---|---|
 | [4K World Textures](https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946) | 1.0 | all tracks and arenas, skies, skylines, race display | [docs/world.md](docs/world.md) |
-| [4K Cars](https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848) | 1.0 | every paint job, clean and wrecked, relief, round wheels | [docs/cars.md](docs/cars.md) |
+| [4K Cars](https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848) | 1.1 | every paint job, clean and wrecked, relief, round wheels, sharp reflections | [docs/cars.md](docs/cars.md) |
 | [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.0.2 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
-| [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.1 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |
+| [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.1.1 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |
 | [Online Multiplayer over Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862544616) | 1.2.1 | the Online button works again, up to 8 players | [plugin/](plugin/README.md) |
 | [Split Screen for 2 to 4 Players](https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030) | 1.1.1 | races, arenas and derbies on one PC | [plugin/](plugin/README.md) |
 | [Free-Look Camera](https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243) | 1.1 | look around the car with the stick or the mouse | [plugin/](plugin/README.md) |
@@ -48,7 +48,7 @@ Copy `scripts\local.example.ps1` to `scripts\local.ps1` and enter your paths. Th
 
 ```powershell
 .\scripts\install.ps1 -Part world      # world, cars, drivers or menu: packs assets\ and puts it into your game
-.\plugin\build.ps1                     # all five plugins
+.\plugin\build.ps1                     # all six plugins
 .\scripts\workshop.ps1 -Item fo2_steam # a finished Workshop folder in work\workshop, nothing is uploaded
 ```
 
@@ -67,7 +67,7 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 | `world` `cars` `menus` `drivers` | the picture and model tools of these packages |
 | `plants` `shaders` | plants, fuller trees and relief (for a later World version); our versions of game shaders |
 | `python/fo2` | readers and writers for the game's formats (`.w32`, `.bgm`), coverage, upscaling |
-| `plugin` | the five plugins, C++ |
+| `plugin` | the six plugins, C++ |
 | `scripts` `docs` | packing, encoding, Workshop; settings, page texts and one page per package |
 | `tools/measure` | frame times, memory, test driving |
 
@@ -89,7 +89,7 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 
 - **World:** grass, fuller trees and relief for the forest, then plants for fields, racing and desert ([plants/](plants/README.md)); later short grass on the lawns
   of the stunts, the dirt arenas and the canal. The package is then called "4K World Textures & Sprites".
-  Dark edges around some particles. The game shrinks every reflection to 128 x 128 when loading; a plugin for sharper ones is in work.
+  Dark edges around some particles.
 - **Menus:** new track pictures once the plants are in. Forest and desert still use the game's own tournament pictures.
 - **Cars:** damaged opponents' cars 41 to 43 have no relief. Rounder bodies would need new `crash.dat` data. Big hair against car roofs is checked on 4 of 46 cars.
 - **Drivers:** some pictures for cups and standings are built but not yet seen in a real career.
@@ -100,9 +100,9 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 
 ## Credits and licences
 
-- Our own code: [MIT](LICENSE). Third-party parts keep their own licences, like `stb_image.h` in `plugin/`.
+- Our own code: [MIT](LICENSE). Third-party parts keep their own licences, like `stb_image.h` and `stb_dxt.h` in `plugin/`.
 - Formats of `.w32` and `.bgm`: [FlatOutW32BGMTool](https://github.com/gaycoderprincess/FlatOutW32BGMTool) by gaycoderprincess (MPL-2.0), used as a reference
-- [stb_image](https://github.com/nothings/stb) by Sean Barrett (public domain or MIT)
+- [stb_image and stb_dxt](https://github.com/nothings/stb) by Sean Barrett and Fabian Giesen (public domain or MIT)
 - Models, not included: [SeedVR2](https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler) (Apache-2.0), RealVisXL 5.0 and SDXL (OpenRAIL++), Qwen3-VL (Apache-2.0),
   [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD-3), MediaPipe (Apache-2.0), ViTMatte, Marigold
 - First shape of two driver heads: [MakeHuman](https://github.com/makehumancommunity/makehuman) (assets CC0). Films: libtheora (BSD)

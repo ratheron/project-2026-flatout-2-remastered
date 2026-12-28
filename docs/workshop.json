@@ -61,10 +61,10 @@
       "part": true,
       "id": "3864569848",
       "name": "4K Cars",
-      "version": "1.0",
-      "summary": "Every car in high resolution: all paint jobs, clean and wrecked, tyres, lamps, glass and interior.",
+      "version": "1.1",
+      "summary": "Every car in high resolution: all paint jobs, clean and wrecked, tyres, lamps, glass and interior. Tick it here, then run install.cmd in mods\\flatout2026_cars once: that adds the plugin for sharp reflections.",
       "text": "docs/workshop/cars.txt",
-      "files": []
+      "files": ["plugin/build/fo2_reflections.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/cars/readme.txt"]
     },
     {
       "dir": "flatout2026_drivers",

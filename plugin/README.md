@@ -1,12 +1,13 @@
 # Plugins
 
-Five optional plugins for the Steam version of FlatOut 2 (`FlatOut2.exe`, md5 `1f8cae2b47276ca134750ba438aa35ca`). On any other
+Six optional plugins for the Steam version of FlatOut 2 (`FlatOut2.exe`, md5 `1f8cae2b47276ca134750ba438aa35ca`). On any other
 build they change nothing. They patch the running game's memory only: no file of the game is changed or included.
 
 | Plugin | Does | Package |
 |---|---|---|
 | `fo2_drivers.asi` | every driver has his own model; the plain game knows one per gender | 4K Drivers |
 | `fo2_menu.asi` | menu backgrounds up to 5120 x 2160, sharp in every screen shape | 4K Menus, 4K Drivers |
+| `fo2_reflections.asi` | sharp reflections on car windows and paint | 4K Cars |
 | `fo2_freelook.asi` | right stick or mouse looks around the car, R3 looks at it from the front | Free-Look Camera |
 | `fo2_steam.asi` | the Online button works again, over Steam, up to 8 players | Online Multiplayer over Steam |
 | `fo2_split.asi` | split screen for 2 to 4 players | Split Screen |
@@ -42,6 +43,17 @@ model is missing, so this is only on while the archive of 4K Drivers is in the g
   widens the view after both places that make it (`0x4aca92`, `0x4cbdfd`). Height and place on the screen stay; 4:3 is left alone.
 - `data/menu/cars/car_N/skinM.dds` are copies of the race's skins, read into 1,398,256 bytes. With 4K Cars in the `filesystem` list the
   garage reads the race's skins instead (`0x4a460c`, `0x4a4711`) and unpacks them in a thread: 0.13 to 0.32 s per car, about 70 MB more in the garage.
+
+## fo2_reflections
+
+- Cars reflect six pictures per track (`data/tracks/shared/cubemaps`, most of them 512 x 512). The loader (`0x578910`) shrinks each to 128 x 128
+  and makes no smaller levels. On a flat window one of those pixels is 15 to 25 pixels of a 1440p screen wide: you can count them.
+- The plugin takes two calls: the one of the loader (`0x577b42`) and, inside it, the one that shrinks a picture (`0x578b6d`). It
+  takes the picture before that and builds its own cube: the sun's glint in alpha as the game computes it (`(direction * sun) ^ 32`),
+  all smaller levels, DXT5. That cube takes the place of the game's first one. The other two are smooth tables of light and stay at 128.
+- At most 512 pixels a side in races and 1024 in the garage, the car shop and the menu (the set `menu`), because a race has little
+  memory left. `fo2_reflections.txt` next to the plugin changes that: `512 1024` is the default, `128 128` is the plain game.
+- It is only on while the archive of 4K Cars is in the game's `filesystem` list. The pictures: [docs/cars.md](../docs/cars.md).
 
 ## fo2_freelook
 
@@ -87,4 +99,4 @@ city blocks. The point it turns around comes from the car's own matrix (player t
 | Car: world matrix, velocity | car `+0x1b0` (position `+0x1e0`), `+0x280` (m/s, writable) |
 | Driver's bones | eleven 4x4 matrices from car `+0x2ae0`; torso `+0x2c20`, head `+0x2c60` |
 
-`stb_image.h` (Sean Barrett, public domain or MIT) reads JPEG and PNG.
+`stb_image.h` (Sean Barrett, public domain or MIT) reads JPEG and PNG. `stb_dxt.h` (Fabian Giesen and Sean Barrett, public domain or MIT) packs DXT5.

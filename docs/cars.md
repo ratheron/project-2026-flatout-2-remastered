@@ -1,7 +1,7 @@
 # 4K Cars
 
 **Changes:** every paint job at 4096 x 4096 (opponents and wrecked cars 2048 x 2048), lamps, tyres, rims, glass, engine and interior; relief on
-bodies, engines and interiors; round tyres and rims. The bodies themselves and the damage are the game's own.
+bodies, engines and interiors; round tyres and rims; sharp reflections. The bodies themselves and the damage are the game's own.
 
 ## 1. First upscale
 
@@ -43,7 +43,25 @@ python shaders\make_sha.py assets\data\shader cars   # needs D3DX = the game's d
 
 Copy `work\cars-relief\data` over `assets\data`. `car_shared_height.py` and `car_shared_pack.py` do the same for engine, interior and tyres.
 
-## 4. Tyres, glass, pack
+## 4. Reflections (`python/cubemaps.py`, `plugin/fo2_reflections.cpp`)
+
+Windows and paint mirror six painted pictures per track, most of them 512 x 512. The game shrinks them to 128 x 128 when it loads a track, so larger
+pictures alone change nothing. `fo2_reflections.asi` takes them before that: 512 in races, 1024 in the garage and the car shop, with all
+smaller levels against flicker. How it works: [plugin/README.md](../plugin/README.md#fo2_reflections).
+
+Many of the originals have hard steps painted in, and an enlargement keeps those. So `cubemaps.py` first halves the pictures of most sets (two
+sets: quarters them), enlarges them with Real-ESRGAN, ties the colours to the original and evens out the seams between the six sides. 14 sets, 84 pictures.
+
+```powershell
+$game = 'C:\Program Files (x86)\Steam\steamapps\common\FlatOut 2'      # your folder
+& "$game\mods\bfstool.exe" extract -f v2a -q "$game\data.bfs" work\original 'data/tracks/shared/cubemaps/*'
+python python\cubemaps.py prep work\original\data\tracks\shared\cubemaps work\cubes
+# copy work\cubes to ~/fo2work/cubes on the Linux PC, there: pixi run python python/cubemaps.py up ~/fo2work/cubes; copy its folder out back
+python python\cubemaps.py finish work\original\data\tracks\shared\cubemaps work\cubes assets\data
+.\plugin\build.ps1 -Name fo2_reflections
+```
+
+## 5. Tyres, glass, pack
 
 ```powershell
 python -m fo2.tyres --help                           # 16 -> 64 edges around the axle (run it in python\)
@@ -57,3 +75,4 @@ The finished files: subscribe to the package on Steam, then `.\scripts\get-packa
 
 - A model's output depends on driver and library versions. The same steps give the same kind of picture, not the same bytes.
 - Rebuilt with the present tools, the relief of cars 3 and 19 is byte for byte the shipped one; cars 1 and 9 differ a little (packed before the last change).
+- The reflections come out nearly the same, not byte for byte: of five pictures made again, four differed: on average by less than half a step of 255, in a few pixels by much more.

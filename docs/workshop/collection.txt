@@ -19,9 +19,9 @@ Every mod works on its own. Take all of them or only the ones you like.
 [*]Click [b]Subscribe to all[/b] and wait for the download, about 8 GB.
 [*]Start the FlatOut 2 [b]Mod Manager[/b], tick the four 4K mods and save. [b]No Yellow Filter[/b] is a matter of taste: tick it too if you like natural colours.
 [*]In Steam, right-click FlatOut 2 > Manage > Browse local files and open the folder [b]mods[/b]. The game must be closed.
-[*]Double-click [b]install.cmd[/b] once in each of these folders: [b]flatout2026_drivers[/b], [b]flatout2026_menu[/b], [b]fo2_steam[/b], [b]fo2_split[/b] and [b]fo2_freelook[/b].
+[*]Double-click [b]install.cmd[/b] once in each of these folders: [b]flatout2026_cars[/b], [b]flatout2026_drivers[/b], [b]flatout2026_menu[/b], [b]fo2_steam[/b], [b]fo2_split[/b] and [b]fo2_freelook[/b].
 [/olist]
-4K World Textures, 4K Cars and No Yellow Filter need no install.cmd. The three plugins (online, split screen, camera) need no tick in the Mod Manager. Each mod's own page tells you more.
+4K World Textures and No Yellow Filter need no install.cmd. The three plugins (online, split screen, camera) need no tick in the Mod Manager. Each mod's own page tells you more.
 
 [h2]Remove[/h2]
 Double-click [b]uninstall.cmd[/b] in the same folders before you unsubscribe.

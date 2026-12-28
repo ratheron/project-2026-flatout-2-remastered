@@ -1,12 +1,12 @@
 <#
 .SYNOPSIS
   Builds the plugins (32-bit DLLs named .asi) with MinGW-w64 i686:
-  fo2_drivers.asi, fo2_freelook.asi, fo2_menu.asi, fo2_split.asi and fo2_steam.asi from the .cpp files of the same name.
+  fo2_drivers.asi, fo2_freelook.asi, fo2_menu.asi, fo2_reflections.asi, fo2_split.asi and fo2_steam.asi from the .cpp files of the same name.
 .DESCRIPTION
   Needs a 32-bit MinGW-w64 g++ (e.g. the i686 build from https://winlibs.com).
   Point -Gpp at its g++.exe, or put it on PATH, or set $env:MINGW_GPP.
   Output: plugin\build\<name>.asi (an .asi is just a DLL the loader renames).
-  -Name builds one of them (fo2_drivers, fo2_freelook, fo2_menu, fo2_split or fo2_steam).
+  -Name builds one of them (fo2_drivers, fo2_freelook, fo2_menu, fo2_reflections, fo2_split or fo2_steam).
 #>
 param([string]$Gpp = $env:MINGW_GPP, [string]$Name)
 $ErrorActionPreference = 'Stop'
@@ -20,7 +20,7 @@ if ($machine -notmatch '^(i686|i386)') { throw "g++ target is '$machine', need a
 
 $outDir = Join-Path $PSScriptRoot 'build'
 New-Item -ItemType Directory -Force $outDir | Out-Null
-$names = if ($Name) { @($Name) } else { 'fo2_drivers', 'fo2_freelook', 'fo2_menu', 'fo2_split', 'fo2_steam' }
+$names = if ($Name) { @($Name) } else { 'fo2_drivers', 'fo2_freelook', 'fo2_menu', 'fo2_reflections', 'fo2_split', 'fo2_steam' }
 foreach ($n in $names) {
     $src = Join-Path $PSScriptRoot "$n.cpp"
     $out = Join-Path $outDir "$n.asi"
