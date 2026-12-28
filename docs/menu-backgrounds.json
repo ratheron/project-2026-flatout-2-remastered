@@ -65,9 +65,9 @@
   "zoom": ["loading_default", "generic2_bg", "generic4_bg", "generic5_bg", "generic6_bg", "gender_selection_bg", "menu_background"],
   "variants": [
     { "suffix": "", "aspect": [4, 3], "size": [1280, 960], "picture": "_43" },
-    { "suffix": "_169", "aspect": [16, 9], "size": [1520, 855], "picture": "_169" },
+    { "suffix": "_169", "aspect": [16, 9], "size": [1520, 856], "picture": "_169" },
     { "suffix": "_1610", "aspect": [16, 10], "size": [1440, 900], "picture": "_1610" },
-    { "suffix": "_219", "aspect": [64, 27], "size": [1728, 729], "picture": "_219" },
+    { "suffix": "_219", "aspect": [64, 27], "size": [1728, 728], "picture": "_219" },
     { "suffix": "_720", "aspect": [16, 9], "size": [1280, 720] }
   ],
   "folder": "menu-pictures",

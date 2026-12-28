@@ -56,6 +56,9 @@ foreach ($n in $Slot) {
     foreach ($v in $cfg.variants) {
         $a = $v.aspect[0] / $v.aspect[1]
         if ($W / $H -ge $a) { $cw = [int][math]::Round($H * $a); $ch = $H } else { $cw = $W; $ch = [int][math]::Round($W / $a) }
+        # sides that are multiples of 4: with others the game ends if the picture is smaller than the screen (install.ps1)
+        if ($cw % 4) { $cw += 4 - $cw % 4 }; if ($ch % 4) { $ch += 4 - $ch % 4 }
+        if ($cw -gt $W -or $ch -gt $H) { throw "slot ${n}: the background's sides must be multiples of 4 ($W x $H)" }
         $rect = New-Object Drawing.Rectangle ([int](($W - $cw) / 2)), ([int](($H - $ch) / 2)), $cw, $ch
         $crop = $canvas.Clone($rect, [Drawing.Imaging.PixelFormat]::Format24bppRgb)
         if ($v.size) { $r = Resize-Bitmap $crop $v.size[0] $v.size[1]; $crop.Dispose(); $crop = $r }

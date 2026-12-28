@@ -13,9 +13,12 @@
     - under 4 GB (BFS offsets are 32 bit)
     - no menu background above 3.75 MiB: the game reads data/menu/*.tga into a buffer of that size and
       stops with the same error (998). Loading screens (loading_*) are read another way, any size.
-    - no loading_default*.tga in the archive: the game stores this picture as DXT1, whose sides must be
-      multiples of 4. Ours for 16:9 is 1520x855; the game got no texture and ended when the main menu opened.
-      The plugin loads the large ones from menu-pictures; without it the game shows its own.
+    - loading screens (loading_*.tga) only with sides that are multiples of 4: the game shrinks them to the
+      size of the screen and makes DXT1 of them. A picture that is smaller than the screen and has other
+      sides gives no texture, and the game ends (0x552862). A larger one does no harm.
+    - no loading_default*.tga: ours for 16:9 is 1520x855 and ended the game when the main menu opened, on
+      every 16:9 screen from 1600x900 up. The plugin loads the large ones from menu-pictures; without it the
+      game shows its own.
   The raw pictures under assets\data (.png, .svg, ...) are packed as well, on purpose,
   although the game reads none of them.
   Files in assets\mods\<dir>\ go next to the part's archive (not into it): the large
@@ -67,6 +70,8 @@ foreach ($p in $parts) {
     if (-not $list.Count) { Write-Host "$dir : no files, skipped"; continue }
     $large = @($list.Keys | Where-Object { $_ -match '^menu/(?!loading_)[^/]+\.tga$' -and $list[$_].Length -gt 0x3C0000 - 2048 } | Sort-Object)
     if ($large) { throw "$dir : menu backgrounds above the game's buffer of 3.75 MiB, the game would stop: $($large -join ', '). python/fo2/menu_backgrounds.py writes smaller ones." }
+    $odd = @($list.Keys | Where-Object { $_ -match '^(data/)?menu/loading_[^/]*\.tga$' } | Where-Object { $fs = [IO.File]::OpenRead($list[$_].FullName); $h = New-Object byte[] 18; [void]$fs.Read($h, 0, 18); $fs.Close(); ([BitConverter]::ToUInt16($h, 12) % 4) -or ([BitConverter]::ToUInt16($h, 14) % 4) })
+    if ($odd) { throw "$dir : loading screens with sides that are no multiples of 4, the game can end: $($odd -join ', ')" }
     $manifest = ($list.Keys | Sort-Object | ForEach-Object { $f = $list[$_]; "$_`t$($f.Length)`t$($f.LastWriteTimeUtc.Ticks)`t$($f.FullName)" }) -join "`n"
     $mf = Join-Path $state "$dir.txt"
     if (-not $Force -and (Test-Path $bfs) -and (Test-Path $mf) -and ([IO.File]::ReadAllText($mf) -eq $manifest)) { Write-Host "$dir : unchanged ($($list.Count) files)"; continue }
