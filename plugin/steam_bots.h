@@ -15,6 +15,7 @@
 
 static const int BOTS_MAX = 6, BOT_PLACES = 8;
 static int g_botWish, g_botNow, g_botLevel = NORMAL;            // what "Create game" starts with; what this lobby has; how good
+static bool g_botCatch = true;                                  // they get faster when they are behind the host and slower when they are ahead, as in the game
 static bool g_botsWork;
 
 typedef unsigned char u8;
@@ -222,7 +223,7 @@ void __cdecl bots_grid(u8* g) {                                 // before the ga
         for (int i = 0, here = 0; i < BOT_PLACES; i++) { unsigned& type = U32(g, G_TABLE + i * T_SIZE + T_TYPE); if (type == T_HERE && here++) { type = T_COMPUTER; g_raceBots++; } }
     u8 now = g_raceBots ? 0x7f : 4;                             // here they have a player's paint, as the others see them
     for (unsigned at : VA_SKIN) if (u8 was = *va(at); was != now) put(at, &was, &now, 1);
-    if (g_raceBots) logln("race with %d computer drivers, %s", g_raceBots, g_botLevel == EASY ? "easy" : g_botLevel == HARD ? "hard" : "normal");
+    if (g_raceBots) logln("race with %d computer drivers, %s%s", g_raceBots, g_botLevel == EASY ? "easy" : g_botLevel == HARD ? "hard" : "normal", g_botCatch ? "" : ", no catch-up");
 }
 void __cdecl bot_before(u8* g, int i) { u8* t = g + G_TABLE + i * T_SIZE; t_car = U32(t, T_CAR); t_skin = U32(t, T_SKIN); }
 u8* __cdecl bot_after(u8* p, u8* g, int i) {                    // the game has given the driver a car of its own choice: back to the one from the lobby
@@ -282,7 +283,8 @@ static void __thiscall bots_start(u8* race, unsigned again) {
 }
 static void __thiscall bots_stop(u8* race) { Wide w; w.on(race); ((void(__thiscall*)(u8*))va(0x4df2d0))(race); w.off(); real_laps(false); }
 static void __stdcall bots_handicap(u8* race, void* a, void* b) {
-    ((void(__stdcall*)(u8*, void*, void*))g_botHandicap)(race, a, b); if (g_raceBots) set_handicap(race, g_botLevel);
+    ((void(__stdcall*)(u8*, void*, void*))g_botHandicap)(race, a, b); if (!g_raceBots) return;
+    set_handicap(race, g_botLevel); if (!g_botCatch && U32(B_GAME, G_RULES) != 3) no_catch_up(race, g_botLevel);      // in a derby nobody has to catch up with anybody
 }
 
 // The host leaves: everybody else takes his drivers off the count of players too, although they were never on it.
@@ -310,9 +312,10 @@ static void take_bots() {
          put(START, &start, &my_start, 4) && put(STOP, &stop, &my_stop, 4) && put(LET_IN[0], &in, &my_in, 4) && put(LET_IN[1], &in, &my_in, 4) && put(MAY_JOIN[0], &WAS_JOIN[0], &my_may, 4) && put(MAY_JOIN[1], &WAS_JOIN[1], &my_may, 4);
     take_looks(); g_botsWork = ok; if (ok) take_sync(); else logln("no computer drivers in network games: other code than expected");
 }
+static void save_settings();                                    // fo2_steam.cpp
 static int __cdecl lua_bots(lua_State* L) {                    // FO2Bots(what [, number]) -> see below
     const char *s = lua_gettop(L) ? lua_tostring(L, 1) : NULL, *v = lua_gettop(L) > 1 ? lua_tostring(L, 2) : NULL;
-    static int points[BOTS_MAX + 1]; static char cars[32]; int n = v ? atoi(v) : 0, r = -1;
+    static int points[BOTS_MAX + 1]; static char cars[32], told[64]; int n = v ? atoi(v) : 0, r = -1;
     auto is = [s](const char* w) { return s && !strcmp(s, w); };
     if (is("able")) { if (!g_botsWork) return 0; r = 1; }
     else if (is("most")) r = BOTS_MAX;
@@ -320,8 +323,11 @@ static int __cdecl lua_bots(lua_State* L) {                    // FO2Bots(what [
     else if (is("now")) r = g_botNow;                           // what this lobby has
     else if (is("set") && v) { g_botNow = g_botWish = n < 0 ? 0 : n > BOTS_MAX ? BOTS_MAX : n; return 0; }
     else if (is("guest")) { g_botNow = g_botsOut = 0; cars[0] = 0; return 0; }      // in somebody else's lobby
-    else if (is("new")) { memset(points, 0, sizeof points); cars[0] = 0; g_botsOut = 0; return 0; }
+    else if (is("new")) { memset(points, 0, sizeof points); cars[0] = told[0] = 0; g_botsOut = 0; return 0; }
     else if (is("level")) { if (v) { g_botLevel = n < EASY || n > HARD ? NORMAL : n; return 0; } r = g_botLevel; }
+    else if (is("catch")) { if (v) { g_botCatch = n != 0; return 0; } r = g_botCatch; }
+    else if (is("save")) { save_settings(); return 0; }
+    else if (is("told")) { if (v) { snprintf(told, sizeof told, "%s", v); return 0; } lua_pushstring(L, told); return 1; }      // what the chat says about them, and to how many people
     else if (is("add")) r = add_bot();
     else if (is("remove")) r = remove_bot(n);
     else if (is("out")) { r = 0; for (int i = local_n() - 1; i > 0; i--) if (g_botsOut >> (bot_at(i) & 7) & 1) r = i; }     // whom the host has thrown out: his place among this PC's players

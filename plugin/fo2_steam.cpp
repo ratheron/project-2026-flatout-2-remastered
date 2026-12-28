@@ -36,7 +36,9 @@
 //   lobby friends        who can join: friends (default), public, private (only with an invite), off
 //                        (what "Create game" starts with; the row there can change it)
 //   bots 0               computer drivers, 0 (default) to 6, and
-//   difficulty normal    how good they are: easy, normal, hard. Also only what "Create game" starts with
+//   difficulty normal    how good they are: easy, normal, hard
+//   catchup on           off: they do not get faster when they are behind the host, nor slower when they are ahead
+//                        The game writes these three itself when they are changed in the menu.
 //
 // Purely local: it replaces five entries of the game's import table and five addresses in its
 // code, in this process's memory, and ships no game code. It checks the game build (Steam FlatOut2.exe, md5
@@ -829,7 +831,33 @@ static DWORD WINAPI worker(LPVOID) {
 #include "steam_kick.h"
 #include "steam_race.h"
 
+static int g_saved[3];                                          // what the file says: bots, difficulty, catchup
+static void settings_now(int* s) { s[0] = g_botWish; s[1] = g_botLevel; s[2] = g_botCatch; }
+// The menu has changed how many computer drivers there are or how good they are: the same file with other lines for that, everything else as it was.
+static void save_settings() {
+    static const char* NAME[] = { "bots", "difficulty", "catchup" }; static const char* LEVEL[] = { "easy", "normal", "hard" };
+    int now[3]; settings_now(now); if (!memcmp(now, g_saved, sizeof now)) return;
+    char path[MAX_PATH], to[MAX_PATH], mine[3][32]; snprintf(path, sizeof path, "%sfo2_steam.txt", g_dir); snprintf(to, sizeof to, "%sfo2_steam.new", g_dir);
+    sprintf(mine[0], "%s %d", NAME[0], now[0]); sprintf(mine[1], "%s %s", NAME[1], LEVEL[now[1]]); sprintf(mine[2], "%s %s", NAME[2], now[2] ? "on" : "off");
+    FILE* out = fopen(to, "w"); if (!out) { logln("cannot write fo2_steam.txt"); return; }
+    bool done[3] = {}, ended = true;
+    if (FILE* in = fopen(path, "r")) {
+        char line[256], key[64];
+        while (fgets(line, sizeof line, in)) {
+            int which = -1; if (ended && sscanf(line, "%63s", key) == 1) for (int i = 0; i < 3; i++) if (!done[i] && !_stricmp(key, NAME[i])) which = i;
+            ended = strchr(line, '\n') != NULL; if (which < 0) { fputs(line, out); continue; }
+            done[which] = true; const char* note = strchr(line, '#');
+            if (note) fprintf(out, "%-20s %s", mine[which], note); else { fprintf(out, "%s\n", mine[which]); ended = true; }
+        }
+        fclose(in);
+    }
+    if (!ended) fputc('\n', out);
+    for (int i = 0; i < 3; i++) if (!done[i] && now[i] != g_saved[i]) fprintf(out, "%s\n", mine[i]);
+    if (fclose(out) || !MoveFileExA(to, path, MOVEFILE_REPLACE_EXISTING)) { DeleteFileA(to); logln("cannot write fo2_steam.txt"); return; }
+    memcpy(g_saved, now, sizeof now);
+}
 static void read_settings() {
+    settings_now(g_saved);                                      // without a file, or without these lines in it
     char path[MAX_PATH]; snprintf(path, sizeof path, "%sfo2_steam.txt", g_dir);
     FILE* f = fopen(path, "r"); if (!f) return;
     char line[256], key[64], val[64];
@@ -841,11 +869,12 @@ static void read_settings() {
 #endif
         if (!_stricmp(key, "bots")) { int n = atoi(val); g_botWish = n < 0 ? 0 : n > BOTS_MAX ? BOTS_MAX : n; }
         if (!_stricmp(key, "difficulty")) g_botLevel = !_stricmp(val, "easy") ? EASY : !_stricmp(val, "hard") ? HARD : NORMAL;
+        if (!_stricmp(key, "catchup")) g_botCatch = _stricmp(val, "off") != 0;
         if (_stricmp(key, "lobby")) continue;
         if (!_stricmp(val, "friends")) g_type = 1; else if (!_stricmp(val, "public")) { g_type = 1; g_public = 1; } else if (!_stricmp(val, "private")) g_type = 0; else if (!_stricmp(val, "off")) g_type = -1;
         else logln("fo2_steam.txt: unknown lobby type '%s'", val);
     }
-    fclose(f);
+    fclose(f); settings_now(g_saved);
 }
 
 // ---- the Online button ---------------------------------------------------------
@@ -1049,7 +1078,8 @@ local function bots(what, n)
 	return tonumber(FO2Bots(what, n))
 end
 local function bot_rows(now)
-	local row, level = {
+	local row, level, catch
+	row = {
 		german and L"KI-FAHRER" or L"AI DRIVERS", {}, {}, now + 1, true, nil,
 		german and L"So viele Wagen f\228hrt der Computer. Sie nehmen nur freie Pl\228tze und gehen, wenn jemand dazukommt. In der Arena fahren sie nicht mit."
 			or L"How many cars the computer drives. They only take free places and leave when somebody joins. They do not take part in stunts."
@@ -1066,7 +1096,15 @@ local function bot_rows(now)
 		function() FO2Bots('level', string.format("%d", level[4] - 1)) end,
 		german and L"Wie schnell der Computer f\228hrt. Normal ist wie im Spiel vorgesehen." or L"How fast the computer drives. Normal is how the game has it."
 	}
-	return row, level
+	catch = {
+		german and L"KI-AUFHOLHILFE" or L"AI CATCH-UP",
+		german and { L"AN", L"AUS" } or { L"ON", L"OFF" },
+		{ 1, 0 }, 2 - bots('catch'), true,
+		function() FO2Bots('catch', catch[4] == 1 and "1" or "0") end,
+		german and { L"An: Hinter dem Gastgeber werden sie schneller, weit vor ihm langsamer. So ist es im Spiel vorgesehen.", L"Aus: Sie fahren immer ihr eigenes Tempo, egal, wo der Gastgeber ist." }
+			or { L"On: they get faster behind the host and slower far ahead. That is how the game has it.", L"Off: they always drive at their own pace, wherever the host is." }
+	}
+	return row, level, catch
 end
 -- The table of rows, anew for every visit. The first time it is still the one the game shares with the consoles: a PC has
 -- no ranked games and no reserved places. The game does that itself, but only knows the first time by the ten rows.
@@ -1086,9 +1124,7 @@ local function build(init, options, now, last)
 	for i = table.getn(options), 1, -1 do table.remove(options, i) end
 	for i = 1, 5 do table.insert(options, options.game[i]) end
 	if FO2Bots('able') then
-		local row, level = bot_rows(now)
-		table.insert(options, row)
-		table.insert(options, level)
+		for _, row in ipairs({ bot_rows(now) }) do table.insert(options, row) end
 	end
 	local rows = table.getn(options)
 	table.insert(options, options.game[6])
@@ -1301,9 +1337,10 @@ end
 -- the lobby of a host with computer drivers: as many as set, but only on free places
 if FO2Bots('able') then
 	local before, before_init = lobby.update, lobby.init
-	local gone, frames
+	local gone, frames, silent
 	function lobby.init(self)
-		gone, frames = nil, 0
+		gone, frames, silent = nil, 0, 0
+		FO2Bots('save')
 		before_init(self)
 	end
 	local exit, at = inside(lobby_update, 'ExitLobby')
@@ -1361,6 +1398,26 @@ if FO2Bots('able') then
 		FO2Bots('points', at, Session:GetLocalPlayer(at + 1).TournamentPoints)
 		return bots('remove', at) == 1
 	end
+	-- only the host sees the settings, so one line in the chat for the others: when somebody has come and when something has changed
+	local function tell(people)
+		local text = string.format(german and "KI-Fahrer: %s, Aufholhilfe %s" or "AI drivers: %s, catch-up %s",
+			(german and { "leicht", "normal", "schwer" } or { "easy", "normal", "hard" })[bots('level') + 1],
+			bots('catch') == 1 and (german and "an" or "on") or (german and "aus" or "off"))
+		local told = FO2Bots('told')
+		local same = string.sub(told, 3) == text
+		if people < 2 or bots('now') < 1 then
+			if told ~= "" then FO2Bots('told', "") end
+			silent = 0
+		elseif same and people <= tonumber(string.sub(told, 1, 1)) then
+			FO2Bots('told', string.format("%d %s", people, text))
+			silent = 0
+		elseif silent < 200 then
+			silent = silent + 1             -- a new player's lobby has to be there first
+		else
+			FO2Bots('told', string.format("%d %s", people, text))
+			Session:GetTextChat():AddLocalLine(L(text), Session:GetLocalPlayer(1).UId)
+		end
+	end
 	function lobby.update(self, time)
 		-- who leaves does so before the game's own part: that counts the players for its list, and must not ask for one who is gone
 		if not gone and not leaving and Session and Session:IsHost() and frames >= 60 then
@@ -1383,6 +1440,7 @@ if FO2Bots('able') then
 		FO2Bots('check')
 		if frames < 60 then return end
 		local info, here = Session:GetInfo(), Session:GetNumLocalPlayers() - 1
+		tell(Session:GetNumPlayers() - here)
 		local want = wanted(info, here)
 		if want < 1 or here > want then return end
 		local cars, class = allowed(info)
