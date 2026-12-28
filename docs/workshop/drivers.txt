@@ -1,0 +1,32 @@
+Nine new driver models: Jack Benton, Jason Walker, Ray Carter, Frank Malcov, Sofia Martinez, Katie Jackson, Sally Taylor and both player characters, each with their own face, hair, body and clothes.
+
+In the original game all drivers share two bodies and differ only in a small picture of 512 x 256 pixels.
+
+[h2]What is in it[/h2]
+[list]
+[*][b]In the race:[/b] every driver as a model of their own, in the car, on the way through the windscreen and in the stunts.
+[*][b]In the menus:[/b] every driver picture is new too, not enlarged: where you choose your driver, in the career, the cups, the standings and the race display, and loading screens in 4K (3840 x 2160, on wide screens 5040 x 2126).
+[*][b]Full detail:[/b] with the small plugin from step 3, every driver has about 65,000 triangles. Without it, it is 15,000 to 21,000. The original has 1,900.
+[/list]
+
+[h2]Install[/h2]
+[olist]
+[*]Subscribe and wait for the download.
+[*]Start the FlatOut 2 [b]Mod Manager[/b], tick this mod and save.
+[*]For full detail, run [b]install.cmd[/b] once: in Steam, right-click FlatOut 2 > Manage > Browse local files. Open [b]mods[/b], then [b]flatout2026_drivers[/b], and double-click [b]install.cmd[/b]. Close the game first.
+[/olist]
+Without step 3 everything works too, with simpler models.
+
+[h2]Remove[/h2]
+Double-click [b]uninstall.cmd[/b] before you unsubscribe.
+
+[h2]Good to know[/h2]
+[list]
+[*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which driver, and what you see. A screenshot helps. A comment here is fine too.
+[*]It only changes how the drivers look. Your savegames stay as they are.
+[*]The cars and streets in the race pictures come from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848]4K Cars[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures[/url].
+[*]Want to look around your driver? [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243]Free-Look Camera[/url] works with it.
+[*]Made for the Steam version of FlatOut 2. With any other version the plugin stays off.
+[/list]
+
+How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]

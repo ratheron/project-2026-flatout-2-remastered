@@ -1,0 +1,28 @@
+[workspace]
+name = "fo2gen"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+exclude-newer = "7d"
+[dependencies]
+python = "3.12.*"
+pip = "*"
+[pypi-dependencies]
+torch = ">=2.9"
+torchvision = "*"
+diffusers = ">=0.35"
+transformers = "*"
+accelerate = "*"
+safetensors = "*"
+huggingface_hub = "*"
+peft = "*"
+einops = "*"
+omegaconf = "*"
+rotary-embedding-torch = "*"
+opencv-python-headless = "*"
+gguf = "*"
+psutil = "*"
+tqdm = "*"
+matplotlib = "*"
+pillow = "*"
+numpy = "*"
+scipy = "*"

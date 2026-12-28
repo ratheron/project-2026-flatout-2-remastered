@@ -1,0 +1,86 @@
+# Plugins
+
+Five optional plugins for the Steam version of FlatOut 2 (`FlatOut2.exe`, md5 `1f8cae2b47276ca134750ba438aa35ca`). On any other
+build they change nothing. They patch the running game's memory only: no file of the game is changed or included.
+
+| Plugin | Does | Package |
+|---|---|---|
+| `fo2_drivers.asi` | every driver has his own model; the plain game knows one per gender | 4K Drivers |
+| `fo2_menu.asi` | menu backgrounds up to 5120 x 2160, sharp in every screen shape | 4K Menus, 4K Drivers |
+| `fo2_freelook.asi` | right stick or mouse looks around the car, R3 looks at it from the front | Free-Look Camera |
+| `fo2_steam.asi` | the Online button works again, over Steam, up to 8 players | Online Multiplayer over Steam |
+| `fo2_split.asi` | split screen for 2 to 4 players | Split Screen |
+
+## Build and install
+
+`.\build.ps1` builds all of them into `build\` (`-Name fo2_menu` one). It needs a 32-bit MinGW-w64 `g++`
+(i686 build from <https://winlibs.com>) on the PATH, or `-Gpp <path>`.
+
+`install.cmd` in a Workshop folder copies the `.asi` next to `FlatOut2.exe` and sets `LoadPlugins = 1` under `[Plugins]` in
+`dxwrapper.ini`; `uninstall.cmd` takes it back. Both call `setup.ps1`. Each plugin writes a log `<name>.log` next to itself.
+Once installed, a plugin looks at every start whether Steam has downloaded a newer one, and takes that (`update.h`).
+If the mod was deleted but not uninstalled, the plugin notices and does nothing (`missing.h`).
+
+## fo2_drivers
+
+The driver setup at `0x42f2b0` has the character in `[driver+0x463c]`: gender at `+0x34c`, skin number at `+0x350`. The model is
+loaded by one call at `0x42f3e1`. The plugin takes that call and gives it `male_3.bgm` instead of `male.bgm`. The game stops if a
+model is missing, so this is only on while the archive of 4K Drivers is in the game's `filesystem` list.
+
+## fo2_menu
+
+- The menu reads a background into one buffer of 3.75 MiB (`0x3C0000` bytes, allocated at `0x4a3b67`). A larger file ends the
+  game with "BFS: Fatal I/O error (998)". The plugin asks for the size first and gets a larger buffer.
+- Large pictures lie beside the archive as JPEG or PNG: `mods\<part>\menu-pictures\garage_bg.jpg` stands for
+  `data/menu/garage_bg.tga`. One 5120 x 2160 picture serves every screen; the plugin cuts out the screen's shape and scales
+  it (`picture.h`). `name_169.jpg` and so on are used where something has to stand exactly on something else.
+- Half a pixel: the game moves its full-screen pictures by half a texel, and the widescreen layer of the Steam version does it
+  again. Both together make every picture soft. The plugin sets the game's eight uses of 0.5 to 0.
+- Song title box: the game draws `musicbar` one layout unit per pixel (`0x460407`), so a sharper picture would be a bigger box. The plugin
+  loads `data/menu/musicbar_4k` instead (`0x460314`) and tells the drawing the original size.
+
+## fo2_freelook
+
+The camera is a scene node; its world matrix (`+0x80`) is made anew every frame in `0x54d0b0`. The plugin turns it right after
+that, so the whole frame, visibility included, is drawn from the turned camera. Turning only the renderer's matrix leaves out
+city blocks. The point it turns around comes from the car's own matrix (player table `0x6b21f8`, player `+0x33c`, car
+`+0x1b0`), not from the position global `0x8daa98`, which is one frame old there.
+
+`fo2_freecam_test.txt` next to the plugin holds the camera still for tests: `yaw pitch 0 zoom right up forward <car>`.
+
+## fo2_steam
+
+- The game's LAN mode still works. Every Steam player gets a made-up address `240.a.b.c` from the account number. The plugin
+  replaces five entries of the game's import table; packets to 240.x go through Steam's relays, broadcasts to everybody in the
+  Steam lobby. The Online button opens the LAN screens in this mode.
+- `fo2_steam.txt`: `lobby friends|public|private|off`, `bots 0..6`, `difficulty easy|normal|hard`.
+- AI drivers (`steam_bots.h`): one more player of the host's PC, made the way the game makes its own. Only the host needs them.
+- Kick and ban (`steam_kick.h`, `steam_out.h`): the host decides, in the lobby. A ban holds as long as the lobby is open.
+- What other PCs send is checked before the game reads it (`steam_guard.h`): hardened against malformed packets.
+- The host quits a race: all are back in the lobby and the game stays open.
+- Players may have different menu mods: only the lists of tracks and car classes have to be the same.
+- `FO2_STEAM_TEST=<own number>@<udp port>,<other number>@<udp port>` joins several copies on one PC without Steam. Block
+  `ISteamUserStats` in such copies, or a won test race unlocks achievements.
+
+## fo2_split
+
+- The PC game still has the consoles' split screen, but no menu leads there. The plugin adds the menu (`split_menu.h`), run
+  as Lua after the game's own `main.bed`, and counts the points of a series of races.
+- The race ends if fewer than two controllers are connected (`0x4947c4`); the plugin writes 2 while such a race runs. It adds a
+  device manager for controllers three and four and a second keyboard with other keys.
+- The game has a layout for two and four views, the plugin adds one for three. Messages, map and dark bars move into their
+  own view. Glow and speed blur were made for one view only; each view gets its own (`split_blur.h`).
+- The car screen shows every car in every paint: `scripts\split-cars.ps1` renders the game's own menu models with Blender into
+  `fo2_split.bfs`. The plugin knows that archive by its size (`PICTURES` in `fo2_split.cpp`).
+
+## Useful addresses
+
+| What | Where |
+|---|---|
+| Players of a race | `[[[0x8E8410] + 0x9B8] + 0x14]`, a list of pointers; how many: `[[0x8E8410] + 0x9B8] + 0x988` |
+| A player's car, gender, skin | player `+0x33c`, `+0x34c`, `+0x350` |
+| Driver is out of the car | player `+0x380` is 1, `+0x384` milliseconds since |
+| Car: world matrix, velocity | car `+0x1b0` (position `+0x1e0`), `+0x280` (m/s, writable) |
+| Driver's bones | eleven 4x4 matrices from car `+0x2ae0`; torso `+0x2c20`, head `+0x2c60` |
+
+`stb_image.h` (Sean Barrett, public domain or MIT) reads JPEG and PNG.

@@ -1,0 +1,36 @@
+4K menus for FlatOut 2, redrawn for today's screens: up to 5120x2160 pixels, for 16:9, 16:10, 21:9 and 4:3.
+
+[h2]What is in it[/h2]
+[list]
+[*][b]Backgrounds:[/b] start screen, profiles, career, garage, car shops, cup standings and the loading screen.
+[*][b]Track pictures:[/b] the loading screens, the small pictures in the track choice, cups and events. Taken anew in the game, from the same places as the originals.
+[*][b]Icons and pictures:[/b] menu bars, buttons, trophies, medals, maps, car pictures, upgrades, tips, controllers and the box with the song title.
+[*][b]Films:[/b] the intro, the film behind the main menu, the flag and the four films with the cup you win in the career, all sharper.
+[*][b]No stretching:[/b] every screen gets the part of the picture that fits its shape, and the cars in the garage and the shop have round wheels on wide screens too.
+[*]Driver portraits and the choice of your driver are not in this mod. The game shows its own there.
+[/list]
+
+[h2]Install[/h2]
+[olist]
+[*]Start the FlatOut 2 [b]Mod Manager[/b], tick this mod and save.
+[*]Run [b]install.cmd[/b] once: in Steam, right-click FlatOut 2 > Manage > Browse local files. Open [b]mods[/b], then [b]flatout2026_menu[/b], and double-click [b]install.cmd[/b]. Close the game first.
+[/olist]
+The second step adds a small plugin. The game itself can only read small backgrounds; the plugin shows the large ones. Without it everything works, but the backgrounds are less sharp, and most of them are stretched on wide screens, like the cars in the garage.
+
+Updates install themselves the next time you start the game.
+
+Prefer to do it by hand? [b]readme.txt[/b] in the same folder has the steps.
+
+[h2]Remove[/h2]
+Double-click [b]uninstall.cmd[/b] before you unsubscribe.
+
+[h2]Good to know[/h2]
+[list]
+[*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which screen, and your resolution. A screenshot helps. A comment here is fine too.
+[*]The pictures and films were made from the game's own with AI image models, then checked in the game.
+[*]It changes only how the menus look. Your savegames stay as they are.
+[*]It works together with other mods. If two mods change the same picture, the one further down in the Mod Manager wins.
+[*]Made for the Steam version of FlatOut 2. With any other version the plugin stays off.
+[/list]
+
+How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]

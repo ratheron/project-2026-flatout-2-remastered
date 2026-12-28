@@ -1,0 +1,52 @@
+{
+ "arena_day": {
+  "prompt": "photo of a deep blue summer sky with bright white cumulus and torn cirrus clouds, crisp cloud edges, fine wispy cloud structure, sharp focus, high resolution sky photography"
+ },
+ "arena_night": {
+  "prompt": "photo of a dark dusk sky with thin faint clouds, last orange light at the horizon, smooth dark blue, fine cloud structure, sharp focus, high resolution sky photography"
+ },
+ "city_day": {
+  "prompt": "photo of a clear deep blue sky with thin wispy cirrus clouds and haze at the horizon, fine feathery cloud structure, sharp focus, high resolution sky photography"
+ },
+ "desert_day": {
+  "prompt": "photo of a clear deep blue sky with thin wispy cirrus clouds and haze at the horizon, fine feathery cloud structure, sharp focus, high resolution sky photography",
+  "strength": 0.6,
+  "cn": 0.6
+ },
+ "city_sunset": {
+  "prompt": "photo of a grey evening sky with soft orange and pink lit clouds at sunset, fine cloud structure, sharp focus, high resolution sky photography"
+ },
+ "dayclouds7": {
+  "prompt": "photo of a blue sky with streaky white cirrus clouds, fine feathery fibres of ice cloud, sharp focus, high resolution sky photography"
+ },
+ "dayclouds8": {
+  "prompt": "photo of a blue sky with many broken white altocumulus clouds, crisp torn cloud edges, fine cloud structure, sharp focus, high resolution sky photography"
+ },
+ "racing_cloudy": {
+  "prompt": "photo of a blue sky with bright white cumulus clouds, crisp billowing cloud edges, fine cloud structure, sharp focus, high resolution sky photography"
+ },
+ "racing_day": {
+  "prompt": "photo of a pale blue sky with thin wispy white clouds, fine feathery cloud structure, sharp focus, high resolution sky photography"
+ },
+ "stunt_night": {
+  "prompt": "photo of a dark night sky with faint thin clouds, dark blue, last glow at the horizon, smooth, sharp focus, high resolution sky photography"
+ },
+ "sunset4": {
+  "prompt": "photo of a red and orange sunset sky with soft streaked clouds, fine cloud structure, sharp focus, high resolution sky photography"
+ },
+ "sunset5": {
+  "prompt": "photo of an evening sky at sunset, dark blue with orange lit streaks of cloud, fine cloud structure, sharp focus, high resolution sky photography"
+ },
+ "sunset7": {
+  "prompt": "photo of an evening sky with thin grey violet clouds and warm light at the horizon, fine cloud structure, sharp focus, high resolution sky photography"
+ },
+ "sunset8": {
+  "prompt": "photo of dark broken evening clouds lit golden by the low sun, crisp cloud edges, fine cloud structure, sharp focus, high resolution sky photography"
+ },
+ "sunset9": {
+  "prompt": "photo of a blue evening sky with small grey and pink cumulus clouds, crisp cloud edges, fine cloud structure, sharp focus, high resolution sky photography"
+ },
+ "sunset12": {
+  "prompt": "photo of a blue evening sky covered with broken grey clouds touched by pink light, crisp cloud edges, fine cloud structure, sharp focus, high resolution sky photography"
+ }
+}

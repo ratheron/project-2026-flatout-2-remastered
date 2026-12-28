@@ -1,0 +1,31 @@
+Look around your car while you drive: a free-look camera for the two chase views, like in GTA.
+
+[h2]Controls[/h2]
+[list]
+[*][b]Right stick or mouse:[/b] turn the camera around the car. Let go and it returns behind the car.
+[*][b]Look back (R3 / Page Down):[/b] see your car from the front. You can still look around.
+[/list]
+Cockpit, bonnet and bumper views stay as they are.
+
+[h2]Install: one extra step[/h2]
+This is a plugin, not a normal data mod. Subscribing only downloads it. To switch it on, do this once:
+[olist]
+[*]Close the game.
+[*]Open the folder [b]mods\fo2_freelook[/b] in your FlatOut 2 folder (Steam: right-click the game > Manage > Browse local files). If it is not there yet, start the Mod Manager once.
+[*]Double-click [b]install.cmd[/b] and start the game.
+[/olist]
+You don't need to tick anything in the Mod Manager. After an update of this mod, run install.cmd again.
+
+Prefer to do it by hand? [b]readme.txt[/b] in the same folder has the two steps.
+
+[h2]Remove[/h2]
+Double-click [b]uninstall.cmd[/b] before you unsubscribe.
+
+[h2]Good to know[/h2]
+[list]
+[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and in which camera view. A comment here is fine too.
+[*]Made for the Steam version of FlatOut 2. With any other version it does nothing.
+[*]Works together with other mods. It changes one line in dxwrapper.ini and no other game file.
+[/list]
+
+How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]

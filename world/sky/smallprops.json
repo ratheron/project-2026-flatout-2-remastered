@@ -1,0 +1,908 @@
+{
+ "city/plastered wall_grey_128x128": {
+  "prompt": "photo of a grey rough plaster wall, fine grainy stucco, small stains",
+  "sets": [
+   [
+    0.35,
+    0.8
+   ]
+  ],
+  "wrap": true
+ },
+ "forest/beam_txt": {
+  "prompt": "photo of a weathered metal warning sign, rusty bolts, peeling paint, blue painted steel beam",
+  "sets": [
+   [
+    0.35,
+    0.9
+   ]
+  ]
+ },
+ "fields/rac_basis_warehouse_walls": {
+  "prompt": "photo of light grey corrugated steel warehouse wall, trapezoidal sheet metal, dirt streaks, screws",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/gaspump_txt": {
+  "prompt": "photo of an old rusty red gas pump, peeling paint, rust, metal panels",
+  "sets": [
+   [
+    0.35,
+    0.9
+   ]
+  ]
+ },
+ "city/rac_wooden_box_big_crate": {
+  "prompt": "photo of a dark weathered wooden crate, planks with wood grain, nails, gaps",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/styroxandstuffboxesc": {
+  "prompt": "photo of a yellow plastic wrapped package, glossy foil",
+  "sets": [
+   [
+    0.35,
+    0.9
+   ]
+  ]
+ },
+ "forest/spectator_stand_planks_b": {
+  "prompt": "photo of painted wooden bench planks, yellow and white peeling paint, wood grain, cracks",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/wooden_roadblock": {
+  "prompt": "photo of a wooden road barrier, red chevron arrows painted on white boards, wood grain, scratched paint",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/rac_kiosk_trailer": {
+  "prompt": "photo of a red kiosk trailer, corrugated metal shutter, painted sheet metal, scratches",
+  "sets": [
+   [
+    0.35,
+    0.9
+   ]
+  ]
+ },
+ "racing/tool_shed2_txt": {
+  "prompt": "photo of a tool shed, painted corrugated metal with peeling green paint and rust, wooden boards, door",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "arena/racingwatchtowerone": {
+  "prompt": "photo of blue painted corrugated steel panels, metal beams, scratches, dirt",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/market_cardboardboxes": {
+  "prompt": "photo of brown cardboard boxes, packing tape, corrugated cardboard, creases",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/logshed_wall": {
+  "prompt": "photo of old weathered wooden barn planks, vertical boards, wood grain, cracks",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/shoppingcart": {
+  "prompt": "photo of a shopping cart, chrome wire grid, metal handle, plastic parts",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/platform_ramp": {
+  "prompt": "photo of a steel loading ramp, ribbed metal, rusty edge",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/bighouse_door": {
+  "prompt": "photo of a dark red painted wooden door, scratched paint, wood grain",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "racing/flap_with_light": {
+  "prompt": "photo of a road barrier part, red warning lamp with ribbed glass lens, grey metal, red and white stripes",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/metal_dark_rough": {
+  "prompt": "photo of dark rough cast metal, grainy scale, rust specks",
+  "sets": [
+   [
+    0.35,
+    0.8
+   ]
+  ],
+  "wrap": true
+ },
+ "city/dyn_lightpole": {
+  "prompt": "photo of weathered wood, grey metal and rusty red painted steel parts, lamp",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/watertower_alpha_rusty": {
+  "prompt": "photo of old wooden beams with rusty steel ladder and bolts, wood grain",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/rac_wooden_box_a": {
+  "prompt": "photo of a light wooden crate, plywood boards with frame, nails, wood grain",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/alpha_plantbox1_02": {
+  "prompt": "photo of a dense round green bush, small leaves",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "arena/generic_metal_1": {
+  "prompt": "photo of grey scratched galvanized metal, stains, fine scratches",
+  "sets": [
+   [
+    0.7,
+    0.5
+   ]
+  ],
+  "wrap": true
+ },
+ "city/ticket_booth": {
+  "prompt": "photo of a yellow painted metal ticket booth, grey frame, scratches, rust",
+  "sets": [
+   [
+    0.35,
+    0.9
+   ]
+  ]
+ },
+ "canal/ticket_booth": {
+  "prompt": "photo of a yellow painted metal ticket booth, grey frame, scratches, rust",
+  "sets": [
+   [
+    0.35,
+    0.9
+   ]
+  ]
+ },
+ "fields/farm_workshop_wall": {
+  "prompt": "photo of ochre corrugated sheet metal wall, dirt, screws",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/postbox": {
+  "prompt": "photo of a blue painted steel mailbox, rivets, scratches, chipped paint",
+  "sets": [
+   [
+    0.35,
+    0.9
+   ]
+  ]
+ },
+ "racing/rac_roadwork_tube": {
+  "prompt": "photo of grey plastic and metal tubes, scuffs",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/alpha_cs_fence": {
+  "prompt": "photo of an orange plastic safety mesh fence with oval holes",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/metal_grey": {
+  "prompt": "photo of dark grey rusty metal, flaking paint, pitted rust",
+  "sets": [
+   [
+    0.35,
+    0.8
+   ]
+  ],
+  "wrap": true
+ },
+ "arena/dyn_boxes": {
+  "prompt": "photo of cardboard boxes and wooden crates, packing tape, labels",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/bugburger_roof": {
+  "prompt": "photo of red painted roof tiles in rows, weathered",
+  "sets": [
+   [
+    0.35,
+    0.8
+   ]
+  ]
+ },
+ "fields/market_woodenbox": {
+  "prompt": "photo of a wooden crate with diagonal braces, boards, wood grain, nails",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/plasticchair": {
+  "prompt": "photo of white moulded plastic garden chair parts, scuffs, smooth plastic",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/plastictable": {
+  "prompt": "photo of a white round plastic garden table, scuffs, smooth plastic",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/spectator_stand_planks": {
+  "prompt": "photo of brown weathered wooden planks, wood grain, gaps, nails",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "desert/desertgasstation_roof": {
+  "prompt": "photo of dark roofing felt, tar paper, fine gravel",
+  "sets": [
+   [
+    0.35,
+    0.8
+   ]
+  ],
+  "wrap": true
+ },
+ "fields/gate_driveway": {
+  "prompt": "photo of red painted metal with flaking paint and rust",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "arena/scaffold_a": {
+  "prompt": "photo of yellow painted steel pipe and rusty steel, chipped paint, scratches",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/beam": {
+  "prompt": "photo of yellow painted construction machine panels, vents, red and white warning stripes, scratches",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/barrels": {
+  "prompt": "photo of old steel barrels, rusty lids, coloured peeling paint",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/bridge_warning": {
+  "prompt": "photo of a road sign, scratched paint, bolts, metal",
+  "sets": [
+   [
+    0.35,
+    0.9
+   ]
+  ]
+ },
+ "fields/ground_sign_work": {
+  "prompt": "photo of a red wooden road work sign, white lettering, scratched paint",
+  "sets": [
+   [
+    0.35,
+    0.9
+   ]
+  ]
+ },
+ "fields/stonewall": {
+  "prompt": "photo of a dry stone wall, rough grey field stones, deep gaps, lichen",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "desert/trashcan_metal": {
+  "prompt": "photo of a dark galvanized metal trash can, ribs, rust, dents",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "desert/desert_overhang": {
+  "prompt": "photo of dark red wooden shingles and boards, weathered",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "racing/trash_container_outer_a": {
+  "prompt": "photo of a blue grey steel trash container, welded panels, rust patches, scratches",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "derby/metal_plateb": {
+  "prompt": "photo of diamond plate steel, tread pattern, scratches, dirt",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/cableroll_full": {
+  "prompt": "photo of a wooden cable drum, planks, black cable windings",
+  "sets": [
+   [
+    0.35,
+    0.8
+   ]
+  ]
+ },
+ "fields/hay_bale": {
+  "prompt": "photo of a round hay bale, golden straw, single stalks",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/gasstation_detail": {
+  "prompt": "photo of grey metal roof units, vents, ventilation grilles, rust stripe",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "racing/gasbottle_3colors": {
+  "prompt": "photo of gas bottles, green yellow and red painted steel, rust, scratches",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/underpass_stone_fence": {
+  "prompt": "photo of wooden palisade above a rough grey stone wall, deep gaps",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/roadsign_1": {
+  "prompt": "photo of orange traffic lamp, concrete, weathered wood, black and yellow stripes",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/ranchgate": {
+  "prompt": "photo of weathered grey brown wooden boards, wood grain, rusty metal",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "stunt/barrel_show_b": {
+  "prompt": "photo of painted steel barrels, blue and white stripes with peeling paint, rusty lids",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "stunt/barrel_show_a": {
+  "prompt": "photo of painted steel barrels, yellow and white stripes with peeling paint, rusty lids",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/mall_metalgrille": {
+  "prompt": "photo of blue grey metal louvres, horizontal slats",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "desert/cowskeleton": {
+  "prompt": "photo of bleached cow bones and skull, cracks, pores",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "racing/watertowertwo_new": {
+  "prompt": "photo of dark steel panels, ladder, rivets, scratches",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/rac_basic_warehouse_roof": {
+  "prompt": "photo of light grey corrugated sheet metal roof, dirt streaks",
+  "sets": [
+   [
+    0.35,
+    0.8
+   ]
+  ]
+ },
+ "fields/rac_basic_warehouse_roof": {
+  "prompt": "photo of light grey corrugated sheet metal roof, dirt streaks",
+  "sets": [
+   [
+    0.35,
+    0.8
+   ]
+  ]
+ },
+ "arena/garage_concrete_c": {
+  "prompt": "photo of concrete wall panels, fine pores, stains, joints",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/machineone": {
+  "prompt": "photo of yellow construction machine panels, black engine parts, vents, scratches",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "canal/tyre": {
+  "prompt": "photo of a black rubber tyre, tread pattern, side wall",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "desert/minecart_temp": {
+  "prompt": "photo of dark red brown rusty iron, pitted rust",
+  "sets": [
+   [
+    0.35,
+    0.8
+   ]
+  ],
+  "wrap": true
+ },
+ "forest/light_arrows": {
+  "prompt": "photo of electrical equipment, black casing, red and green parts, orange painted metal",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/light_arrows": {
+  "prompt": "photo of electrical equipment, black casing, red and green parts, orange painted metal",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/construction_pipes": {
+  "prompt": "photo of old brass coloured concrete pipe, stains, rust streaks",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/ladder1": {
+  "prompt": "photo of a white painted steel ladder and diamond plate, scratches",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/beachoffice_boards": {
+  "prompt": "photo of light weathered wooden boards, wood grain, dark gaps",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/3_colours_barrel": {
+  "prompt": "photo of rusty corrugated painted steel, blue red green peeling paint",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/newspapermachine": {
+  "prompt": "photo of a red newspaper vending box, painted metal, scratches, window",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/walking_bridge_wood": {
+  "prompt": "photo of brown weathered bridge planks, wood grain, cracks",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "racing/rac_audience_stand_one_floor": {
+  "prompt": "photo of grey concrete floor slabs, joints, stains, ribbed edge",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "canal/valve": {
+  "prompt": "photo of a round concrete drain pipe with rusty steel grille",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "nascar/rac_audience_stand_one_walls": {
+  "prompt": "photo of blue corrugated sheet metal wall, door, dirt",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/watertower_tank_rusty": {
+  "prompt": "photo of an old wooden water tank with rusty orange metal hoops and roof",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/watertower_tank_rusty": {
+  "prompt": "photo of an old wooden water tank with rusty orange metal hoops and roof",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/watertower_alpha_rusty": {
+  "prompt": "photo of old wooden beams with rusty steel ladder and bolts, wood grain",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/barracks_detail": {
+  "prompt": "photo of dark metal door, wooden boards, moss, rust",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/watermill_a_wheel": {
+  "prompt": "photo of old dark wet wooden planks of a water wheel, wood grain, moss",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/plank": {
+  "prompt": "photo of light wood planks and split log ends, wood grain",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/gasbottle_cart": {
+  "prompt": "photo of red painted steel cart, chipped paint, rubber wheel, scratches",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/farmbuildingone_roof": {
+  "prompt": "photo of dark grey bitumen roof, metal ridge",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/tool_shed2_txt": {
+  "prompt": "photo of a tool shed, painted corrugated metal with peeling green paint and rust, wooden boards, door",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/lightpole_metal": {
+  "prompt": "photo of grey galvanized steel, fine spangle pattern, dirt",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "racing/racingtrackbuildingtwo_roof": {
+  "prompt": "photo of a flat gravel roof with metal edges",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "racing/rac_lamppost2": {
+  "prompt": "photo of grey galvanized steel lamp post parts",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "racing/rac_lamppost3": {
+  "prompt": "photo of a flood light, glass lens, grey galvanized steel",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "arena/rac_audience_stand_four_floor": {
+  "prompt": "photo of grey concrete floor slabs, joints, cracks, stains",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "forest/nascar_stand_concrete": {
+  "prompt": "photo of concrete tiles, joints, brown stains, moss",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "arena/nascar_stand_concrete": {
+  "prompt": "photo of concrete tiles, joints, brown stains",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/traffic_light": {
+  "prompt": "photo of a yellow traffic light housing, dark round lenses, scratched paint",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/american_barn_door_gray": {
+  "prompt": "photo of old grey barn wood boards, wood grain, cracks, nail holes",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "derby/metal_bar_a": {
+  "prompt": "photo of grey green painted steel bar, fine scratches",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "fields/farmbuildingeight_roof": {
+  "prompt": "photo of grey corrugated sheet metal roof, rust, screws",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "city/mall_ceiling2": {
+  "prompt": "photo of light brown wooden ceiling panels, joints, round spotlights",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "derby/metal_bar_d": {
+  "prompt": "photo of rusty steel, flaking paint, pitted rust",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ },
+ "nascar/control_tower_balcony": {
+  "prompt": "photo of light blue grey corrugated sheet metal, gutter, dirt",
+  "sets": [
+   [
+    0.6,
+    0.6
+   ]
+  ]
+ }
+}

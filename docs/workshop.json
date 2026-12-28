@@ -1,0 +1,80 @@
+{
+  "_comment": [
+    "Steam Workshop items built by scripts/workshop.ps1. Each becomes one folder work\\workshop\\<dir>\\, laid out the way",
+    "the Mod Manager expects a mod (mod-info.json, <dir>.bfs, preview.png), plus the files listed here.",
+    "id: the item's number on Steam, 0 until it has been uploaded for the first time.",
+    "archive: a finished <dir>.bfs; without it the archive holds nothing but a note.",
+    "part: true for one of the mod's parts (docs/parts.json): the item then carries the part's packed archive."
+  ],
+  "items": [
+    {
+      "dir": "fo2_freelook",
+      "id": "3862394243",
+      "name": "Free-Look Camera",
+      "version": "1.1",
+      "summary": "Look around your car with the right stick or the mouse. This is a plugin: run install.cmd in this folder once.",
+      "text": "plugin/freelook/workshop.txt",
+      "files": ["plugin/build/fo2_freelook.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/freelook/readme.txt"]
+    },
+    {
+      "dir": "fo2_steam",
+      "id": "3862544616",
+      "name": "Online Multiplayer over Steam",
+      "version": "1.2.1",
+      "summary": "The Online button works again: play with friends or in public games. Ticking it here is not enough: run install.cmd in mods\\fo2_steam once.",
+      "text": "plugin/steam/workshop.txt",
+      "files": ["plugin/build/fo2_steam.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/steam/readme.txt"]
+    },
+    {
+      "dir": "fo2_split",
+      "id": "3863174030",
+      "name": "Split Screen for 2 to 4 Players",
+      "version": "1.1.1",
+      "summary": "Two to four players on one PC, with controllers and computer drivers. Ticking it here is not enough: run install.cmd in mods\\fo2_split once.",
+      "text": "plugin/split/workshop.txt",
+      "archive": "work/split-cars/fo2_split.bfs",
+      "files": ["plugin/build/fo2_split.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/split/readme.txt"]
+    },
+    {
+      "dir": "flatout2026_menu",
+      "part": true,
+      "id": "3863758443",
+      "name": "4K Menus",
+      "version": "1.0",
+      "summary": "4K menus: redrawn for today's screens, up to 5120x2160. Tick it here, then run install.cmd in mods\\flatout2026_menu once: that adds the plugin for the large backgrounds.",
+      "text": "plugin/menu/workshop.txt",
+      "files": ["plugin/build/fo2_menu.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/menu/readme.txt"]
+    },
+    {
+      "dir": "flatout2026_world",
+      "part": true,
+      "id": "3863749946",
+      "name": "4K World Textures",
+      "version": "1.0",
+      "summary": "Every track in high resolution: roads, walls, ground, plants, signs, skies and skylines.",
+      "note": "The fire engine, the adverts at the race tracks and the numbers on the scrap yard's aircraft can be read again, as in the original.\nThe grass in the arenas, in the stadium, at the canal and beside the oval is a short lawn again, no long straws.\nBowling pins, metal floors, metal edges and city roofs are cleaner: scratches and shapes that were never there are gone.\nSkylines of the derbies and ovals: buildings have their signs back, and odd bright lines are gone.\nTrees and bushes are a little lighter, closer to the colours of the original.",
+      "text": "docs/workshop/world.txt",
+      "files": []
+    },
+    {
+      "dir": "flatout2026_cars",
+      "part": true,
+      "id": "3864569848",
+      "name": "4K Cars",
+      "version": "1.0",
+      "summary": "Every car in high resolution: all paint jobs, clean and wrecked, tyres, lamps, glass and interior.",
+      "text": "docs/workshop/cars.txt",
+      "files": []
+    },
+    {
+      "dir": "flatout2026_drivers",
+      "part": true,
+      "id": "3863782172",
+      "name": "4K Drivers",
+      "version": "1.0.1",
+      "summary": "Nine new driver models and all their pictures. Tick it here, then run install.cmd in mods\\flatout2026_drivers once: that adds the plugins for the detailed models and the large pictures.",
+      "text": "docs/workshop/drivers.txt",
+      "files": ["plugin/build/fo2_drivers.asi", "plugin/build/fo2_menu.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/drivers/readme.txt"]
+    }
+  ]
+}

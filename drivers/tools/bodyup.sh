@@ -1,0 +1,6 @@
+#!/bin/bash
+# bodyup.sh <driver...>: the body pictures three times as large (SeedVR2 on the lab's GPU, finished tiles are skipped) -> tools/cache/bodyup/<driver>_<view>.png
+cd "$(dirname "$0")/.."; H=${FO2_LAB:-gpu-pc}; mkdir -p tools/cache/bodyup; ssh $H 'mkdir -p ~/fo2work/bodyup/in ~/fo2work/bodyup/tiles_out'; scp -q tools/bodyup.py $H:fo2work/bodyup/; N=""
+for n in "$@"; do for v in ${VIEWS-front back left}; do scp -q $n/body_$v.png $H:fo2work/bodyup/in/${n}_$v.png; N="$N ${n}_$v"; done; done
+ssh $H "export PATH=\$HOME/.pixi/bin:\$PATH HF_HUB_OFFLINE=1; cd ~/fo2work/bodyup; rm -rf tiles; py='nice pixi run --manifest-path ../gen/pixi.toml python'; \$py bodyup.py tiles . $N; [ -n \"\$(ls tiles)\" ] && (cd ../gen/seedvr2 && nice pixi run --manifest-path ../pixi.toml python inference_cli.py ../../bodyup/tiles --output ../../bodyup/tiles_out --output_format png --model_dir ../models/seedvr2 --dit_model seedvr2_ema_7b_sharp_fp16.safetensors --resolution 2304 --batch_size 1 --color_correction wavelet --vae_encode_tiled --vae_decode_tiled --dit_offload_device cpu --vae_offload_device cpu --cache_dit --cache_vae) 2>&1 | grep -i 'error\|completed success'; \$py bodyup.py join . $N"
+for f in $N; do scp -q $H:fo2work/bodyup/out/$f.png tools/cache/bodyup/; done

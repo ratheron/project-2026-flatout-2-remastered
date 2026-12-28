@@ -1,0 +1,78 @@
+{
+  "_comment": [
+    "Redrawn menu backgrounds: python/fo2/menu_backgrounds.py lays the overlay layers (layers, {layer};",
+    "straight alpha, normal blending, listed order = bottom to top) over the clean background (background,",
+    "{name}), both on the same canvas. The result goes as one large JPEG (quality) into the folder `folder` next to",
+    "the archive of the part that shows it (part; parts: exceptions), where fo2_menu.asi reads it and cuts out the",
+    "screen's shape. keep: PNG instead, pixel for pixel.",
+    "The game lays its menus out on a 640x480 grid that Zoom spreads over the whole screen width at every aspect",
+    "ratio (only element widths are narrowed): x on screen = x / 640 * screen width, y = y / 480 * height.",
+    "A centred crop keeps the picture's pixels in place, so things near the sides drift against the game's own",
+    "elements from one aspect ratio to the next. A layer with ui_x [left, right] (grid units) is stretched per",
+    "shape to cover exactly that span: the loading bar track under the progress fill the game draws at",
+    "70..571 (data/scripts/loadingscreens/default.bed: Position 70,423, Width 501; the fill is rows 424-432).",
+    "Such a screen gets one large picture per shape (variants: picture).",
+    "variants: what the game shows without the plugin, data/menu/<name><suffix>.tga, cut from the middle. All stay",
+    "under the game's 3.75 MiB read buffer. Only the names in zoom have wide versions (Zoom looks for them).",
+    "sources: screens that use another screen's clean picture (the same scene in the original game).",
+    "instead: a picture there goes before the one of the same name in background, which stays as it is.",
+    "scripts/menu-build.ps1 -Pictures <folder> puts new ones there and builds everything again; delete the file to go back.",
+    "cupinfo: scripts/menu-cupinfo.ps1 writes the cup-info script (script, {0} = Zoom's folder) for each of",
+    "targets (Zoom folder: variant suffix) from Zoom's base one, with the race tiles at the same place and pixel",
+    "size on the canvas as in the base_suffix crop, so they stay on next_race_bg's band at every size.",
+    "outlines: scripts/menu-outlines.ps1 packs the gender choice's outline layers into track_racing_1.dds and places them."
+  ],
+  "cupinfo": {
+    "script": "data/scripts/{0}/careercupinfomenu.bed",
+    "base": "16_9",
+    "base_suffix": "_169",
+    "targets": { "21_9": "_219", "16_10": "_1610", "4_3": "" }
+  },
+  "outlines": {
+    "atlas": 2048,
+    "items": [
+      { "layer": "gender_outline_male", "resource": "male_gender_selection", "frame": "gender_male_glow" },
+      { "layer": "gender_outline_female", "resource": "female_gender_selection", "frame": "gender_female_glow" }
+    ],
+    "targets": { "4_3": "", "16_9": "_169", "16_10": "_1610", "21_9": "_219" }
+  },
+  "canvas": [5120, 2160],
+  "background": "data/menu/backgrounds/{name}.png",
+  "instead": "data/menu/backgrounds/new/{name}.png",
+  "sources": { "loading_default": "generic6_bg", "menu_background": "next_race_bg", "canvas_bg": "next_race_bg", "career_race_rewards_background": "generic4_bg" },
+  "layers": "data/menu/overlays/5120x2160/Components/{layer}.png",
+  "screens": {
+    "loading_default": ["sky_chevrons", "title", "loading_shade", { "layer": "loading_bar", "ui_x": [70, 571] }],
+    "generic6_bg": ["sky_chevrons", "title", "hazard_panel"],
+    "next_race_bg": ["next_race_rows", "next_race_banner"],
+    "cup_results_bg": [],
+    "career_main_bg": [],
+    "career_incup_bg": [],
+    "gender_selection_bg": [],
+    "garage_bg": [],
+    "carshop_bg": [],
+    "carshop_derby_bg": [],
+    "carshop_racing_bg": [],
+    "carshop_street_bg": [],
+    "upg_shop_bg": [],
+    "menu_background": [],
+    "canvas_bg": [],
+    "generic2_bg": [],
+    "generic4_bg": [],
+    "generic5_bg": [],
+    "career_race_rewards_background": []
+  },
+  "zoom": ["loading_default", "generic2_bg", "generic4_bg", "generic5_bg", "generic6_bg", "gender_selection_bg", "menu_background"],
+  "variants": [
+    { "suffix": "", "aspect": [4, 3], "size": [1280, 960], "picture": "_43" },
+    { "suffix": "_169", "aspect": [16, 9], "size": [1520, 855], "picture": "_169" },
+    { "suffix": "_1610", "aspect": [16, 10], "size": [1440, 900], "picture": "_1610" },
+    { "suffix": "_219", "aspect": [64, 27], "size": [1728, 729], "picture": "_219" },
+    { "suffix": "_720", "aspect": [16, 9], "size": [1280, 720] }
+  ],
+  "folder": "menu-pictures",
+  "quality": 95,
+  "keep": ["gender_selection_bg"],
+  "part": "flatout2026_menu",
+  "parts": { "flatout2026_drivers": ["gender_selection_bg"] }
+}

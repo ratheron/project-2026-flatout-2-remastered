@@ -1,0 +1,27 @@
+Every track of FlatOut 2 in high resolution: roads, walls, ground, plants, signs, skies and skylines.
+
+[h2]What is in it[/h2]
+[list]
+[*][b]Tracks:[/b] asphalt, sand, grass, buildings, fences and signs on all tracks, arenas and stunts.
+[*][b]Skies and skylines:[/b] sharp clouds, and a skyline with real detail in the city, the canal, the desert, the forest, the fields and at the race tracks.
+[*][b]Things you crash into:[/b] tyre stacks, barrels, signs, shop windows and porta potties. Barrels, tanks and pipes are round now.
+[*][b]Water, smoke, minimaps and race display.[/b]
+[/list]
+The tracks themselves are the same: same roads, same obstacles, same shortcuts.
+
+[h2]Install[/h2]
+[olist]
+[*]Subscribe and wait for the download.
+[*]Start the FlatOut 2 [b]Mod Manager[/b], tick this mod and save.
+[/olist]
+
+[h2]Good to know[/h2]
+[list]
+[*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which track, and where. A screenshot helps. A comment here is fine too.
+[*]The pictures were made from the game's own textures with AI image models, then checked and corrected track by track.
+[*]It only changes how the game looks. Your savegames stay as they are, and you can untick it at any time.
+[*]FlatOut 2 can use 2 GB of memory. This mod stays below that, also together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848]4K Cars[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443]4K Menus[/url]. With other large texture mods on top the game can run out of memory.
+[*]If two mods change the same picture, the one further down in the Mod Manager wins.
+[/list]
+
+How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]

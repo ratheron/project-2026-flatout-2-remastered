@@ -1,0 +1,21 @@
+# No game files, no pictures or models made from them: they are large and the game's makers own them.
+work/
+assets/
+dist/
+*.bfs
+*.dds
+*.tga
+*.bgm
+*.npz
+*.png
+!docs/header.png
+# your own settings (example: scripts/local.example.ps1)
+scripts/local.ps1
+# environments and build output
+.pixi/
+__pycache__/
+*.egg-info/
+*.exe
+*.dll
+*.asi
+plugin/build/

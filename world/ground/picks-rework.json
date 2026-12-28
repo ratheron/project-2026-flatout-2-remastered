@@ -1,0 +1,401 @@
+{
+ "A53A14F073A4": {
+  "name": "advetisement_a",
+  "area": "canal",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "7B93DFDA930B": {
+  "name": "advetisement_a",
+  "area": "desert",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "E1474E3AAE33": {
+  "name": "advetisement_b",
+  "area": "canal",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "B4F07E62F8F6": {
+  "name": "advetisement_b",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "E6CD20DC459E": {
+  "name": "alpha_audience_stand_one_seats",
+  "area": "arena",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "080EC0BC4E26": {
+  "name": "alpha_audience_stand_one_seats",
+  "area": "forest",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "AE834DD7B758": {
+  "name": "alpha_audience_stand_one_seats",
+  "area": "racing",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "E7D2E58F938E": {
+  "name": "alpha_audience_stand_one_seats2",
+  "area": "racing",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "616FF981C810": {
+  "name": "alpha_audience_stand_three_stairs",
+  "area": "arena",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "AC2537B6C51C": {
+  "name": "alpha_audience_stand_three_stairs",
+  "area": "forest",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "BD42D7F0B4D6": {
+  "name": "alpha_audience_stand_three_stairs",
+  "area": "racing",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "AC93548D498C": {
+  "name": "alpha_bushbranch",
+  "area": "derby",
+  "pick": "b",
+  "checked": true,
+  "remark": ""
+ },
+ "E087E9B78B9C": {
+  "name": "alpha_bushbranch",
+  "area": "desert",
+  "pick": "b",
+  "checked": true,
+  "remark": ""
+ },
+ "C4A70EA9282D": {
+  "name": "alpha_monorail_hall_window",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "6A0BAC32BB71": {
+  "name": "alpha_plantation",
+  "area": "fields",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "69FD8EEDC02A": {
+  "name": "alpha_traffic_line",
+  "area": "arena",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "21FB1B700AC2": {
+  "name": "alpha_traffic_line",
+  "area": "canal",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "9B57171148C4": {
+  "name": "alpha_traffic_line",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "5510A7C7C75A": {
+  "name": "alpha_traffic_line",
+  "area": "derby",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "66060BE5328C": {
+  "name": "alpha_traffic_line",
+  "area": "fields",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "64EECDF83B26": {
+  "name": "alpha_traffic_line",
+  "area": "forest",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "24FA34E2C0B4": {
+  "name": "alpha_traffic_line_white",
+  "area": "racing",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "C82F6C936A4C": {
+  "name": "alpha_traffic_line_yellow",
+  "area": "racing",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "6B3FF7236AB2": {
+  "name": "alpha_wirefence",
+  "area": "racing",
+  "pick": "sdxl",
+  "checked": true,
+  "remark": ""
+ },
+ "9A28BA97E654": {
+  "name": "basketball_scores",
+  "area": "stunt",
+  "pick": "redo",
+  "checked": true,
+  "remark": "There needs t obe some texture around each board, similar to the original, so dont smooth too much"
+ },
+ "F2BCA34256D3": {
+  "name": "big_cone_a",
+  "area": "arena",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "4DA167B325BC": {
+  "name": "cargotruck",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "A8D5F2472137": {
+  "name": "cone",
+  "area": "arena",
+  "pick": "redo",
+  "checked": true,
+  "remark": "Add a little dirt, no noise though"
+ },
+ "EB3C51BB7434": {
+  "name": "desertshoptwo_walls",
+  "area": "desert",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "FBF850C661A5": {
+  "name": "fallentree_pine",
+  "area": "forest",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "4166CF5B5A39": {
+  "name": "farmbuildingfour_walls",
+  "area": "fields",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "560013B03720": {
+  "name": "football_defensiveb",
+  "area": "stunt",
+  "pick": "b",
+  "checked": true,
+  "remark": ""
+ },
+ "92600561480F": {
+  "name": "letters_a",
+  "area": "stunt",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "2FC117C62574": {
+  "name": "pipes",
+  "area": "stunt",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "713DD4D23CAA": {
+  "name": "rac_bridge_racing_five_advertisement",
+  "area": "nascar",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "1FAFE5227D0C": {
+  "name": "rac_startgate",
+  "area": "racing",
+  "pick": "redo",
+  "checked": true,
+  "remark": "The lights should be more uniform."
+ },
+ "4E6CBCAC9FF5": {
+  "name": "rac_tires",
+  "area": "arena",
+  "pick": "sdxl",
+  "checked": true,
+  "remark": ""
+ },
+ "A52C68FEE661": {
+  "name": "sdm_terrain_grass",
+  "area": "arena",
+  "pick": "b",
+  "checked": true,
+  "remark": ""
+ },
+ "FD8787BA184F": {
+  "name": "sdm_terrain_grass",
+  "area": "canal",
+  "pick": "b",
+  "checked": true,
+  "remark": ""
+ },
+ "4F19E40BE20A": {
+  "name": "sdm_terrain_grass",
+  "area": "stunt",
+  "pick": "b",
+  "checked": true,
+  "remark": ""
+ },
+ "40B4328FCB4D": {
+  "name": "shelter_additonal_a",
+  "area": "canal",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "8979B5A0644D": {
+  "name": "shop_g",
+  "area": "canal",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "ECE08A22A30F": {
+  "name": "shop_i",
+  "area": "canal",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "C4AEB675F86F": {
+  "name": "sm_cityharlembuildinga_wallsa",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "688DB9D01772": {
+  "name": "sm_cityharlembuildingb_wallsa",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "A97DC06EFD4E": {
+  "name": "sm_cityharlembuildingc_wallsa",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "34A4C85A2A35": {
+  "name": "sm_cityharlembuildingd_wallsa",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "C493FCF1CB8C": {
+  "name": "sm_railroad_track",
+  "area": "forest",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "78E62A579B7D": {
+  "name": "stoning_signs",
+  "area": "stunt",
+  "pick": "redo",
+  "checked": true,
+  "remark": "Make the seems a little more visible"
+ },
+ "CA09834A9C7C": {
+  "name": "traffic_light",
+  "area": "desert",
+  "pick": "redo",
+  "checked": true,
+  "remark": "The lights of other version look good, but the rest seams low res in comparison."
+ },
+ "C74331269C3F": {
+  "name": "trainstation_roof",
+  "area": "forest",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "4F507381DCCA": {
+  "name": "truckterminal",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "9FFE17210BEF": {
+  "name": "tunnel_lamp",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "BABE22B7E1D0": {
+  "name": "warehouse_b",
+  "area": "canal",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "CE8C60BC4EB0": {
+  "name": "warehouse_building_b",
+  "area": "canal",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "45AB5F41D99F": {
+  "name": "warehouse_building_b",
+  "area": "city",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "41FDD0164110": {
+  "name": "yard_sign",
+  "area": "stunt",
+  "pick": "redo",
+  "checked": true,
+  "remark": "Same as the orange signs"
+ }
+}

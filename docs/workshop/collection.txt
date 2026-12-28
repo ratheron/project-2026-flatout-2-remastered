@@ -1,0 +1,37 @@
+FlatOut 2 for today's PCs: new pictures for the tracks, cars, drivers and menus, and plugins for online games, split screen and a free camera.
+
+Every mod works on its own. Take all of them or only the ones you like.
+
+[h2]What is in it[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures[/url]: all tracks, arenas and stunts in high resolution, with skies and skylines.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848]4K Cars[/url]: every car and every paint job, clean and wrecked.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url]: nine new driver models, and new driver pictures in the menus.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443]4K Menus[/url]: backgrounds, track pictures, icons and films, up to 5120 x 2160.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862544616]Online Multiplayer over Steam[/url]: the Online button works again, for up to 8 players. Every player needs it.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030]Split Screen for 2 to 4 Players[/url]: races, arenas and derbies on one PC, with controllers, keyboard and AI drivers.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243]Free-Look Camera[/url]: look around your car with the right stick or the mouse.
+[/list]
+
+[h2]Install[/h2]
+[olist]
+[*]Click [b]Subscribe to all[/b] and wait for the download, about 8 GB.
+[*]Start the FlatOut 2 [b]Mod Manager[/b], tick the four 4K mods and save.
+[*]In Steam, right-click FlatOut 2 > Manage > Browse local files and open the folder [b]mods[/b]. The game must be closed.
+[*]Double-click [b]install.cmd[/b] once in each of these folders: [b]flatout2026_drivers[/b], [b]flatout2026_menu[/b], [b]fo2_steam[/b], [b]fo2_split[/b] and [b]fo2_freelook[/b].
+[/olist]
+4K World Textures and 4K Cars need no install.cmd. The three plugins (online, split screen, camera) need no tick in the Mod Manager. Each mod's own page tells you more.
+
+[h2]Remove[/h2]
+Double-click [b]uninstall.cmd[/b] in the same folders before you unsubscribe.
+
+[h2]Good to know[/h2]
+[list]
+[*]Made for the Steam version of FlatOut 2.
+[*]Your savegames stay as they are.
+[*]FlatOut 2 can use 2 GB of memory. All mods here together stay below that. With other large texture mods on top the game can run out of memory.
+[/list]
+
+If something looks wrong or doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which mod, and where. A screenshot helps. A comment here is fine too.
+
+How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]

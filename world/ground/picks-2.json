@@ -1,0 +1,3897 @@
+{
+ "E55446A7B622": {
+  "name": "sdm_road_medium",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C4AE3D649E62": {
+  "name": "sdm_road_medium",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1E5D4A164D24": {
+  "name": "sdm_road_center",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0364F4FCC6C7": {
+  "name": "sdm_road_tarmac",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8711671A9B4B": {
+  "name": "sdm_road_tarmac_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FB2A52E0ED45": {
+  "name": "sdm_road_tarmac_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6AF0EA7F302D": {
+  "name": "sdm_road_concrete",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "2640DF496D73": {
+  "name": "sdm_road_medium",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "081BB142A6C0": {
+  "name": "sdm_road_edge",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F03634F05ABC": {
+  "name": "sdm_road_tarmac_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "06FE4E4E2815": {
+  "name": "sdm_road_medium",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4620BE2C9905": {
+  "name": "alpha_treebranch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A2C29EA3D563": {
+  "name": "alpha_treebranch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "150EF4D9CAE0": {
+  "name": "sdm_side_forest",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C14B5F07F8F3": {
+  "name": "sdm_road_concrete_tile_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "629AD118F4F0": {
+  "name": "sdm_side_forest",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DF363EE33F4F": {
+  "name": "stadion_structure_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1C4597857E8E": {
+  "name": "sdm_road_tarmac_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B420852D4B4B": {
+  "name": "sdm_roadcenter",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A4B2BADB8C78": {
+  "name": "sdm_mall_floor",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "28CDF2507F00": {
+  "name": "sdm_road_sporttartan",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6125BDA20B77": {
+  "name": "sdm_side_city",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2A56F2817FEE": {
+  "name": "dm_terrain_forest",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E58651FF26F4": {
+  "name": "new_rock",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CED30C92E2CD": {
+  "name": "sdm_side_desert",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B366339399A9": {
+  "name": "dm_terrain_forest",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3CD6033E3BE4": {
+  "name": "nearwall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9F946266F8E3": {
+  "name": "sdm_road_concrete_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9B0ACE237AF7": {
+  "name": "stadion_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5BC234C8E2F3": {
+  "name": "wall_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6FF24E6C5996": {
+  "name": "sdm_roadside",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "25DAB362F296": {
+  "name": "dm_mountain_low",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C7047CAA7101": {
+  "name": "sdm_road_plate_tile",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "4F19E40BE20A": {
+  "name": "sdm_terrain_grass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DAFD58C6C282": {
+  "name": "sdm_side_walkwaya",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1114B1D07C41": {
+  "name": "sdm_road_tarmac_mark",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8D7F19CA2282": {
+  "name": "sdm_road_concrete_mark",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "917668BEAABA": {
+  "name": "treetrunk",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3D56B3CF5078": {
+  "name": "alpha_treebranch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E1904232E0C8": {
+  "name": "groundfloor1",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5DC16E3A4F14": {
+  "name": "dm_mountain_drygrass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "21D7D7665A5F": {
+  "name": "freeway_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "78990AF9BC1C": {
+  "name": "kallio_2b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9B57171148C4": {
+  "name": "alpha_traffic_line",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F692A7F3F7CE": {
+  "name": "sm_cityadministrationbuilding_04",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "16E010C04026": {
+  "name": "kallio_2a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "94B8136C1286": {
+  "name": "sdm_sand",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "722A2DD8942B": {
+  "name": "dm_terrain_desert",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FF3EC6748B75": {
+  "name": "sdm_road_soft_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "38B49AC0DE65": {
+  "name": "tunnel",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B5B0A6714839": {
+  "name": "water",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C48C610AC806": {
+  "name": "sdm_road_concrete_tile",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "BAA729CDC906": {
+  "name": "alpha_treebranch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0504D3C25DFF": {
+  "name": "concretewall_plain",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B46B1C4BA179": {
+  "name": "sdm_road_mud_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A52C68FEE661": {
+  "name": "sdm_terrain_grass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "42F5B54B3CBD": {
+  "name": "mall_structures_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "07026F41F5FF": {
+  "name": "alpha_windowshader_sta",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "28685E43F203": {
+  "name": "sdm_curb",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3D7E6F289073": {
+  "name": "alpha_windows",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "5FD399906386": {
+  "name": "alpha_forestwall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "ED6E980AAF23": {
+  "name": "alpha_wirefence",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A41D66A7B73F": {
+  "name": "dm_sidewalktile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "005D5C792377": {
+  "name": "stadion_structure_d",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "82EED9490A85": {
+  "name": "stadion_roof_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "E2C317C279B0": {
+  "name": "sdm_curb_sand",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6B3FF7236AB2": {
+  "name": "alpha_wirefence",
+  "pick": "seedvr2",
+  "checked": false
+ },
+ "81BE01888D3B": {
+  "name": "dm_terrain_field",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B90B5CD3C941": {
+  "name": "reflection",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AAB2A5DC0F1B": {
+  "name": "dm_mountain_grass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "422A85D09DE9": {
+  "name": "wall_d",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0CBDDD9391C9": {
+  "name": "shop_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E966A2828FB9": {
+  "name": "dm_mountain_medium",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FFFFDD08C334": {
+  "name": "treetrunk",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "532A41DD3180": {
+  "name": "alpha_forestwall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "15034F44AD26": {
+  "name": "subway_structure",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "21FB1B700AC2": {
+  "name": "alpha_traffic_line",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3ED10DC7FCB6": {
+  "name": "concrete_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2F9B9EB28450": {
+  "name": "sdm_road_asphalt_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E2BD1C4786DA": {
+  "name": "sm_cityclassicbuildingfour_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C8AB210D51C0": {
+  "name": "sdm_road_cement_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F6974758DD6F": {
+  "name": "concrete_structure_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2EA13E3F9D13": {
+  "name": "sm_cityskyscraperbuildingd_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "76C1A1382477": {
+  "name": "sdm_road_mud_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4016AA51B9FB": {
+  "name": "rac_racingbridge3",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "93E26C524268": {
+  "name": "groundfloor2",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "B0AC0D0F1580": {
+  "name": "rac_tunnel_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7D1E9E7700F7": {
+  "name": "sdm_arena_jump_table",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "EFCF6502E0C0": {
+  "name": "concrete_structure_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "0416566066B6": {
+  "name": "sm_distant_buildings",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "566D08C8F4CC": {
+  "name": "sm_shop_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "206496313483": {
+  "name": "stadion_detail",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "31DEF98F48C3": {
+  "name": "railing",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6C6DBBB6ED3B": {
+  "name": "sm_citymodernbuildinga_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0F25971C4B2C": {
+  "name": "sm_cityadministrationbuilding",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "47D896805010": {
+  "name": "ledarrowboard",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0F06DB2E19DD": {
+  "name": "undergrparking_hallwall2",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "827F739076C6": {
+  "name": "sdm_road_tarmac_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "974EB74C86D8": {
+  "name": "construction_pack",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E26EEC7649C4": {
+  "name": "alpha_treebranch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "647F196E8A8A": {
+  "name": "parkwall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "EDC9026617D1": {
+  "name": "rac_fence_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "68FA80BE99D3": {
+  "name": "concrete",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A783BFF078C0": {
+  "name": "sm_citymodernbuildingd_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FB7FADF17DBA": {
+  "name": "groundfloor3",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CDFB9988DEBC": {
+  "name": "sm_cityofficebuildingc_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F046B152DE6C": {
+  "name": "bridge_bottom",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "03CF1D58471F": {
+  "name": "rac_railing",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "191118F7AEAB": {
+  "name": "dm_mountain_rock",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "839C06DEB309": {
+  "name": "railing",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "311034B8C532": {
+  "name": "warehouse_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "562E8B4AA0C2": {
+  "name": "rac_fence_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "93CCBF57A433": {
+  "name": "mainstunnel",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CE8C60BC4EB0": {
+  "name": "warehouse_building_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "523414B61F62": {
+  "name": "rac_ads_small",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "BEB4CD0076A0": {
+  "name": "sdm_side_forest",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C8DEC80F4432": {
+  "name": "sdm_side_forest_ditch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4A673903791F": {
+  "name": "fence_field_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C4AEB675F86F": {
+  "name": "sm_cityharlembuildinga_wallsa",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E2DAC70CB7E7": {
+  "name": "sdm_bank_erosion_middle",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7ECC1105E1E6": {
+  "name": "highway_bottom",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E6FA4075DBAF": {
+  "name": "sdm_desert_walkway",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7A1D55A553B9": {
+  "name": "sdm_road_dirt",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "15120DB6144C": {
+  "name": "undergroundparking_wall_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0F5364F4630B": {
+  "name": "mall_wall_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5F38AE433A2B": {
+  "name": "advetisement_c",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "1C3F59CD8F51": {
+  "name": "alley_wall_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3D92DF3EF260": {
+  "name": "sdm_side_grass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "31F0101F8A34": {
+  "name": "sdm_road_medium_sandfade",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F8F5A6C7A37A": {
+  "name": "alpha_dynwindows",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1CD45FB39C73": {
+  "name": "bridge_support",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9D72F88984D4": {
+  "name": "advetisement_c",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "1EEF0D9035A0": {
+  "name": "alpha_dynamic",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "11AE859A69A6": {
+  "name": "alpha_wall",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "3A324CBCE4EB": {
+  "name": "sdm_terrain_sand",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "09CCEF701E64": {
+  "name": "rac_audience_stand_one_ceiling",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "0E32F378B143": {
+  "name": "construction_fence",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "180A27F5E6BD": {
+  "name": "concretewall_yellow_black",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4B8041542F58": {
+  "name": "alley_wall_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "72D2EEA89197": {
+  "name": "desert_smallrock",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C6DF8FBB1C5F": {
+  "name": "rac_chicane_red_white",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BD42D7F0B4D6": {
+  "name": "alpha_audience_stand_three_stairs",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C5E96CBF0209": {
+  "name": "undergroundparking_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D8CFB46774C7": {
+  "name": "sdm_snow_landingarea",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3630309EBEF1": {
+  "name": "concretewall_plain",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "49FD722497ED": {
+  "name": "trackside_adverts_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "26A82DED4760": {
+  "name": "alpha_bushbranch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D4BC0153554D": {
+  "name": "adverts",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "24FA34E2C0B4": {
+  "name": "alpha_traffic_line_white",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CBA53C9639F7": {
+  "name": "monorail",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "4F507381DCCA": {
+  "name": "truckterminal",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "18D3505511EF": {
+  "name": "fence_field_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CFF1B90203D8": {
+  "name": "alpha_audience_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "10F53B9F9A23": {
+  "name": "sm_cityofficebuildinge_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4809CA113A7A": {
+  "name": "advertisements_nascar_fencea",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "E953162A94BB": {
+  "name": "alpha_windowshader",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "4C0E5EC375E9": {
+  "name": "sm_cityclassicbuildingeight_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DEA2EF3D790B": {
+  "name": "jet_hull_with_wings",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9B1AE7C09B68": {
+  "name": "alpha_bushbranch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6E07C586CC87": {
+  "name": "rac_audience_stand_four_details",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "26EDD53DEB61": {
+  "name": "rock_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "69FD8EEDC02A": {
+  "name": "alpha_traffic_line",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3092A25FA84C": {
+  "name": "sdm_concrete_structure",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4E933284320F": {
+  "name": "block_fence_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "32E2FB270CE4": {
+  "name": "crane_structure",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BA1386077013": {
+  "name": "sm_rac_audience_stand_one_windows",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "69E72ABF3AB7": {
+  "name": "dm_terrain_grasslane",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "EC6AD2E0893E": {
+  "name": "dm_terrain_grass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5DA1CC663A75": {
+  "name": "train_cart_open_txt",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A93038D25BD9": {
+  "name": "rac_audience_stand_four_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5B96B074D1A3": {
+  "name": "sm_racingtrackbuildingtwo_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "54FF10D59579": {
+  "name": "alpha_bushbranch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5BA0081C0291": {
+  "name": "block_fence_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F8EAF29BC179": {
+  "name": "alpha_wirefence_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "557E2CC9A9D0": {
+  "name": "alpha_dynamic",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9E70EDFBFB2F": {
+  "name": "metalworks",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "866E2765DC53": {
+  "name": "junkaircraftsone",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7C627BC1FEEC": {
+  "name": "wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E4283A9AD159": {
+  "name": "sm_cityclassicbuildingnine_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "98D6CB5713A4": {
+  "name": "roadblock",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C9B0490B456D": {
+  "name": "advetisement_c",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "D0BE0F1870BD": {
+  "name": "sm_cityclassicbuildingfive_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E50005051107": {
+  "name": "sdm_sand",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "560013B03720": {
+  "name": "football_defensiveb",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AE834DD7B758": {
+  "name": "alpha_audience_stand_one_seats",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "52E1756CDDFA": {
+  "name": "sm_cityclassicbuildingthree_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2EEFBD656F81": {
+  "name": "barn_big_american",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AFAF4E58280A": {
+  "name": "alpha_stadion",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E6CD20DC459E": {
+  "name": "alpha_audience_stand_one_seats",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D795994B3A44": {
+  "name": "alpha_trafficline_stunt",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9363308A225D": {
+  "name": "rac_audience_stand_one_windows",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AE4B861E9B60": {
+  "name": "sponsorsigns_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "835F47EE7EF4": {
+  "name": "rock_fence",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F24783152BC2": {
+  "name": "sdm_bridge_rock",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "87A02C777A51": {
+  "name": "sm_citymodernbuildingh_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C41A07FE96A4": {
+  "name": "dm_overgrown_road",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2FB802127E34": {
+  "name": "concrete_ceiling",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "18560A379756": {
+  "name": "city1_mall_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B7690DBAE91B": {
+  "name": "alpha_audience_d",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "DEBF3AA5D226": {
+  "name": "desertbuildingone_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "83FF293B49B9": {
+  "name": "warehouse_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4E6CBCAC9FF5": {
+  "name": "rac_tires",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "ADC6666EB37B": {
+  "name": "wall_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C82F6C936A4C": {
+  "name": "alpha_traffic_line_yellow",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "ABE158B550F8": {
+  "name": "sm_rac_audience_stand_two_windows",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "616FF981C810": {
+  "name": "alpha_audience_stand_three_stairs",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "18C605BDE9E2": {
+  "name": "sm_distant_buildings",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A758F13FB409": {
+  "name": "rac_tunnel_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A680F02EB912": {
+  "name": "dm_terrain_forest",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8F2A0F47DD2A": {
+  "name": "control_tower_base",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "2EE006917B2B": {
+  "name": "shopdetail",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "CB31E0C83A15": {
+  "name": "sdm_road_concrete_tile_edge",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "463CC6A14846": {
+  "name": "pipe_system",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "F0687B5D70E2": {
+  "name": "alpha_subway",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C2B7D278BF2C": {
+  "name": "rac_ads_large",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "9DE987C69EB2": {
+  "name": "alpha_wirefence_white",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BFFDBB9F0669": {
+  "name": "rac_audience_stand_one_details",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3124D46002D9": {
+  "name": "lightpoles_shared",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "56F21FA0CD24": {
+  "name": "trainstation_txt",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F2229E406003": {
+  "name": "sdm_arena_jump_table",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5BD7D9F92D68": {
+  "name": "alpha_dynamic",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "917593B76C17": {
+  "name": "block_fence_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8E341B755312": {
+  "name": "hangar",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "50615874C8BF": {
+  "name": "tunnel_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BABE22B7E1D0": {
+  "name": "warehouse_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "203AF4C6E938": {
+  "name": "trackside_adverts_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "BA425319835C": {
+  "name": "alpha_wirefence_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1499F04EC1DA": {
+  "name": "sheetmetalfence",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DA07729B7778": {
+  "name": "refinery_building",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "688DB9D01772": {
+  "name": "sm_cityharlembuildingb_wallsa",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1C95B687D526": {
+  "name": "jet_hull",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "45CE5C5734FE": {
+  "name": "rac_audience_stand_one_ceiling",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "C4306EE515A1": {
+  "name": "sdm_swimming_pool",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C628E6B3E058": {
+  "name": "sm_cityclassicbuildingone_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "81BB416F38E3": {
+  "name": "alpha_nascar_stand_bench",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A08B900D5776": {
+  "name": "screen_frameb",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "548CA620FB18": {
+  "name": "sdm_side_walkwayb",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5D6F93CD0CD9": {
+  "name": "highway_signs",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "1F000F3B75BC": {
+  "name": "warehouse_big_open",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "42AE0BDBA02D": {
+  "name": "rac_sand_tunnel",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A052D4417D53": {
+  "name": "jump_area_sign",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "CFE046588164": {
+  "name": "sdm_sidewalktile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "78F3B2D70301": {
+  "name": "silo_grain",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "34A4C85A2A35": {
+  "name": "sm_cityharlembuildingd_wallsa",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "221EADC40052": {
+  "name": "railing",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8DB21E281CD5": {
+  "name": "sm_residential_building",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "842FBB55ABD8": {
+  "name": "cityhospital_details",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "901E3C57A9B6": {
+  "name": "bridge_stone_01",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8EA597E7F04B": {
+  "name": "shopscanal_wallsbacka",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D48F8642C0A3": {
+  "name": "dm_gorge",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0D56B1BE416C": {
+  "name": "alpha_wirefence",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D51421989837": {
+  "name": "warehouse_i",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7899C7A208F7": {
+  "name": "rac_ads_metaloverroad",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9905AE8F0723": {
+  "name": "rac_audience_stand_one_details",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "86FE8D843D54": {
+  "name": "rac_oil",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "9507B1C099DA": {
+  "name": "warehouse_building_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "EC0987A16FDA": {
+  "name": "dm_terrain_sand",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "FD8787BA184F": {
+  "name": "sdm_terrain_grass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2D3A1B09FAF9": {
+  "name": "sdm_swimming_pool_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "A0F769D4C289": {
+  "name": "shop_overhang",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F20846B3B679": {
+  "name": "shopscanal_wallsbackb",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0B2560B379A8": {
+  "name": "bridge_pillar",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E087E9B78B9C": {
+  "name": "alpha_bushbranch",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0FE693B49D2D": {
+  "name": "bigwoodenbarn_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1CD46977EA6B": {
+  "name": "garage_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "003D033909F7": {
+  "name": "kallio_3b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2538F31B4730": {
+  "name": "cacti_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2C8D0B1341E2": {
+  "name": "metalworks",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7E021B58DA85": {
+  "name": "bridge_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C7EB8C3F3CDE": {
+  "name": "sdm_bridge_wood",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "EC4BD7A4FAFE": {
+  "name": "desertbuildingfive_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "36217B85105C": {
+  "name": "shopscanal_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F2BCA34256D3": {
+  "name": "big_cone_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "F081D040D76C": {
+  "name": "kallio_3c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3ACAEEACCF2A": {
+  "name": "jet_wings",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AC82536C4704": {
+  "name": "sm_cityhospital_lowerwalls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B5A2F7ABE225": {
+  "name": "monorail_hall_big",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0F7407944AD7": {
+  "name": "cityhall_stone",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6267490D3A45": {
+  "name": "sdm_road_soft_slope",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "92864B700DA0": {
+  "name": "alpha_wirefence_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "127DD5CDC5FA": {
+  "name": "rac_truckscrane",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "84039F94EC8C": {
+  "name": "warehouse_j",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2C905D79086B": {
+  "name": "sdm_fence_concrete",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BACF329985EA": {
+  "name": "sm_cityadministrationbuilding_02",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8BA4DDDE06CD": {
+  "name": "alpha_road_markings",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "485701AA7A85": {
+  "name": "advetisement_c",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "91A95D132793": {
+  "name": "undergrparking_hallwall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C0285AA60609": {
+  "name": "cargo_container",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "FD3985498704": {
+  "name": "alpha_gaffiti_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DA9636E1332C": {
+  "name": "alley_walltop_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A7807FFF9F40": {
+  "name": "firstflooroffices_1_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A1BF4CE71D2D": {
+  "name": "light_arrows",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "C987AD48B24F": {
+  "name": "mill_low_logpile_256",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D56A61F0D613": {
+  "name": "greenhouse_glass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "063900BE8B6E": {
+  "name": "sm_cityofficebuildingb_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5C4518577553": {
+  "name": "dm_grass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A8D5F2472137": {
+  "name": "cone",
+  "pick": "sdxl",
+  "checked": false
+ },
+ "64EECDF83B26": {
+  "name": "alpha_traffic_line",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D7C5A659CC75": {
+  "name": "desert_brickwall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7C7F92E3A11B": {
+  "name": "rac_bridge_under_construction",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "91F3BC3B77F1": {
+  "name": "rac_fence_b_arrowed",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3B81C73F89E5": {
+  "name": "tunnel_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "24C8A17108E7": {
+  "name": "alpha_audience_derby",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "ADFD4EC9B695": {
+  "name": "sm_cityindustrialbuildingb_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B4F07E62F8F6": {
+  "name": "advetisement_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "6D76E0952670": {
+  "name": "sponsorsigns_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "C8441B0EB1D0": {
+  "name": "sm_cityindustrialbuildinga_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C3D479AD2A62": {
+  "name": "fence_field_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9E2717DC1B33": {
+  "name": "rail_rusted",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "15B564A99535": {
+  "name": "alpha_picket_fence",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1664F0875EF0": {
+  "name": "large_warehouse",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5DB0EA118BE5": {
+  "name": "crane_detail",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "E4A9FA0AF7F8": {
+  "name": "concrete_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7CEA4B3A93EC": {
+  "name": "rac_storagehangarroof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "21C80337954C": {
+  "name": "junkaircraftstwo",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "E7D2E58F938E": {
+  "name": "alpha_audience_stand_one_seats2",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "672DF9EE0FCF": {
+  "name": "rac_fence_a_arrowed",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "14E8D2EE88A6": {
+  "name": "horizont_houses_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "610015C1C5F3": {
+  "name": "sdm_metal_edge",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "5BEF549B3E85": {
+  "name": "warehouse_small_txt",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "94D0671D3DF5": {
+  "name": "highway_pillars",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4104DA2167C8": {
+  "name": "alpha_forestwall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0FD0540494F2": {
+  "name": "warehouse_d",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1A668BF44113": {
+  "name": "warehouse_building_g",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0DCC1BA2BD6D": {
+  "name": "sm_cityindustrialbuildingc_walls",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "375D27B4B360": {
+  "name": "sdm_terrain_sand",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "52D6A6402618": {
+  "name": "outdoor_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "728FFBDF3966": {
+  "name": "bridge_covered_a_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "47A8FFE3B404": {
+  "name": "barn_big_american_gray",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9FB3472D0FCF": {
+  "name": "desertbuildingthree_walls",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "FA35B0965214": {
+  "name": "cityharlembuildings_wallsb",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "3340CC88C6BE": {
+  "name": "dyn_boxes",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "4075C093A44C": {
+  "name": "concrete_blocks",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "96FD72946B1D": {
+  "name": "rac_building_over_road_metal",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A3BEE5A7E772": {
+  "name": "rac_audience_stand_five_details",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "47448039ED6B": {
+  "name": "kallio_3a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "521DEF5E9F9D": {
+  "name": "baseball_glove",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FABB03250587": {
+  "name": "cityclassicbuildings_roof",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "5DA9EC817BB7": {
+  "name": "alley_wallbottom",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8C7F738083FE": {
+  "name": "bridge_covered_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "891809B6896A": {
+  "name": "sheds",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0345E162D732": {
+  "name": "metal_shiny",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "A3B7755419A8": {
+  "name": "alpha_gaffiti_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "1C1D8A2385BA": {
+  "name": "alpha_glass",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "D91727B0D9EE": {
+  "name": "generic_metal_red",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5510A7C7C75A": {
+  "name": "alpha_traffic_line",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AFA79035F0B4": {
+  "name": "rac_audience_stand_three_mainstairs",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "18D20D2ED2EC": {
+  "name": "trackside_adverts_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "FC15FB29002B": {
+  "name": "sm_building_classic_ai",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "553268274EE1": {
+  "name": "underpass_stone_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "69AAC3224706": {
+  "name": "sdm_side_walkwaya",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "83C0CC939FB9": {
+  "name": "sm_cityclassicbuildingtwo_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "939188446609": {
+  "name": "warehouse_building_f",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6CB56E733F88": {
+  "name": "spectator_bridge",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "16DC6293F095": {
+  "name": "small_things_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "AF916356FCD2": {
+  "name": "platform_door",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "50E5814D2D22": {
+  "name": "cityharlembuildings_balcony",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B84CD6AE3810": {
+  "name": "mall_signs_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "B648627C299E": {
+  "name": "rac_chicane_red_white",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "EF0D665CD394": {
+  "name": "metal_bluegrey_rusted",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4C5913A53CD3": {
+  "name": "plastered wall_grey_128x128",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2786DFAEE91A": {
+  "name": "sm_distant_buildings_night",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "19E716EB761A": {
+  "name": "sm_citymodernbuildingi_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BF1C3FF9AB4A": {
+  "name": "roof_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "78E62A579B7D": {
+  "name": "stoning_signs",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "AA9213BB6B7E": {
+  "name": "sm_cityofficebuildinga_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "092AA7E5E400": {
+  "name": "alley_walltop_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "92600561480F": {
+  "name": "letters_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "96F6F9069E44": {
+  "name": "stonewall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0F1B1AAD1F95": {
+  "name": "cityclassicbuildings_alpha",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4D3C5397CCA5": {
+  "name": "school",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4ED8E59C6A5C": {
+  "name": "mattress",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B158127CF303": {
+  "name": "advetisement_c",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "CC5ECC15E366": {
+  "name": "tunnel_piping_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "904AD6E852CC": {
+  "name": "roadsign_1",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "81F1EF43177E": {
+  "name": "rac_building_over_road_concrete_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "54EE24A8CFA9": {
+  "name": "junkaircraftsfour",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B458882FBE24": {
+  "name": "warehouse_building_e",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2F1F55CC2562": {
+  "name": "kallio4",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A97DC06EFD4E": {
+  "name": "sm_cityharlembuildingc_wallsa",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "ECE08A22A30F": {
+  "name": "shop_i",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "9A6B88468799": {
+  "name": "aplha_metal_structure_d",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E9469B92805F": {
+  "name": "farmbuildingsix_walls",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "DAEB4ACBEA75": {
+  "name": "bowling_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3131F32027A6": {
+  "name": "dyn_lightpole",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "664435EC03B2": {
+  "name": "hay_bales",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8DC5CA0C17F5": {
+  "name": "alpha_audience_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "8979B5A0644D": {
+  "name": "shop_g",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E1474E3AAE33": {
+  "name": "advetisement_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "43F642606D94": {
+  "name": "sdm_fence_mud_concrete",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "101FEE4F4A65": {
+  "name": "tunnel_piping",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8377D6422BA8": {
+  "name": "undergroundparking_detail",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "45AB5F41D99F": {
+  "name": "warehouse_building_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4DC4F6F249EC": {
+  "name": "scaffolds_high",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E715F8571DA0": {
+  "name": "construction_pipes",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F4F1D8C084D3": {
+  "name": "cowshed_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "84CC8D3214A1": {
+  "name": "shop_c",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "03414687FA99": {
+  "name": "shop_e",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "390AA32E83E7": {
+  "name": "warehouse_building_d",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "578227A4CC15": {
+  "name": "sdm_bank_erosion_start",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E5931D52D3E3": {
+  "name": "skijump_elevator",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E6BA8827AE72": {
+  "name": "sm_rac_audience_stand_two_windows",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "37EF2A3500A3": {
+  "name": "football_offensive",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "4166CF5B5A39": {
+  "name": "farmbuildingfour_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A96114CD8541": {
+  "name": "cards_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "AB0248C2FD87": {
+  "name": "coal",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2F3164266830": {
+  "name": "alpha_burning_flamea",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "437E17397810": {
+  "name": "alpha_racingbridge1",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BBEA24B5E24C": {
+  "name": "escalators",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "89D53C2A1A85": {
+  "name": "warehouse_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0A957FE88E9D": {
+  "name": "house_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5D1C7EA1BD20": {
+  "name": "dm_ditch_middle",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FA0181E24450": {
+  "name": "wood_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9A28BA97E654": {
+  "name": "basketball_scores",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "3511373C16B5": {
+  "name": "sm_cityskyscraperbuildingc_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "204A9ED98A15": {
+  "name": "weathered_wood",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F37844CF847F": {
+  "name": "rac_audience_stand_one_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "713DD4D23CAA": {
+  "name": "rac_bridge_racing_five_advertisement",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4257A0DECED6": {
+  "name": "large_warehouse_metal_door",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BC9A61B1A70E": {
+  "name": "racingaudiencestandthree_mainstairs",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "40B4328FCB4D": {
+  "name": "shelter_additonal_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "10AF823B861C": {
+  "name": "screen_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "603C20A7B923": {
+  "name": "warehouse_k",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "45D3DAAD8C53": {
+  "name": "startfinishsign",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "08B313142414": {
+  "name": "fieldgoal_railing",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "07B3CD508BB6": {
+  "name": "rac_pit_glass_walls_no_glass",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B436FB052AC9": {
+  "name": "shop_indoor_dynamic",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FCCBC6576516": {
+  "name": "farmbuildingfour_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FCD7A3CF59E4": {
+  "name": "sm_distant_buildings",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "93EA26783DBB": {
+  "name": "alpha_audience_stand_one_windows",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "AAC752718776": {
+  "name": "wood_d",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CFE7E749615B": {
+  "name": "basketball",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "20B33AC140C2": {
+  "name": "shopscanal_shopb",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "31C5FE50E2FA": {
+  "name": "jet_engine",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "875C0BA1EDD3": {
+  "name": "firestation_details",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "080EC0BC4E26": {
+  "name": "alpha_audience_stand_one_seats",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CDBBBFCBDF93": {
+  "name": "rac_tunnel_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6868E89F9CE7": {
+  "name": "derby_structure_tile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C5CB099A5E6F": {
+  "name": "shop_d",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "C74331269C3F": {
+  "name": "trainstation_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FD377E551097": {
+  "name": "side_concrete",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "8CBA1926C54E": {
+  "name": "stone_grey_granite",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C290EC2368D8": {
+  "name": "shelter",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AAFB0895C5B6": {
+  "name": "shop_h",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DAB5351258E1": {
+  "name": "rac_concretewallred",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "571A415DC781": {
+  "name": "sdm_road_dirt_side",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A4FC56CF15DD": {
+  "name": "highway_wedge",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "69533CEE3778": {
+  "name": "basketball_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F6D810B95DFC": {
+  "name": "rac_audience_stand_three_back_stairs",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "3DF86354EE39": {
+  "name": "weathered_wood2",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FF204482638E": {
+  "name": "shop_indoor_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E02EF708935C": {
+  "name": "dumpsters",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "A51C0EAC89FB": {
+  "name": "monorail_hall_bigw",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "E3B89DE38855": {
+  "name": "mall_shops_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "A53A14F073A4": {
+  "name": "advetisement_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "EB3C51BB7434": {
+  "name": "desertshoptwo_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4C38929B6782": {
+  "name": "roadside_ad_ads",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "9DB1C1494D82": {
+  "name": "plantbox1_02",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A6BEA87A187B": {
+  "name": "tirebow",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "E702403A8197": {
+  "name": "wood_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D36CA8E720F5": {
+  "name": "hangar_doors",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A7F88E430874": {
+  "name": "swimming_tower",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "884858936E26": {
+  "name": "border_redwhite",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E7632C6E1B6A": {
+  "name": "firestation_wallsa",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "9140A0A611D9": {
+  "name": "rac_storagehangardetail",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "319E332B813B": {
+  "name": "alpha_railing",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CC9BB9D0DCEB": {
+  "name": "oiltank_big",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "6F4B7F2A7E06": {
+  "name": "mall_structures",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8CC79F31F8E9": {
+  "name": "bowling_frames",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "B29776993570": {
+  "name": "shop_p",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F50A95FA3CDB": {
+  "name": "car_wash",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "2E75FA0DABC2": {
+  "name": "pipe_system",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "013B9776590E": {
+  "name": "screen_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "0BFBA8155CE9": {
+  "name": "treetrunk",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1681A83584AF": {
+  "name": "soccerplayer",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "83E85F952E2F": {
+  "name": "mattress_big",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2FC117C62574": {
+  "name": "pipes",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C72173057718": {
+  "name": "big_log_txt",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CC06A84F3017": {
+  "name": "trailer",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B35C43E5FDCE": {
+  "name": "bigwoodenbarn_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6A0BAC32BB71": {
+  "name": "alpha_plantation",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2508C1050B94": {
+  "name": "rac_log_trailer",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1FAFE5227D0C": {
+  "name": "rac_startgate",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9558F973DB77": {
+  "name": "rac_tires_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A80CFCE9A393": {
+  "name": "rac_audience_stand_two_walls_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6B8CF3BD9651": {
+  "name": "wooden_roadblock",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E5BB2A365C05": {
+  "name": "mall_dynamcs",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D0D9278B59D2": {
+  "name": "cardboard_box",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DB2F955BD684": {
+  "name": "racing_streetlight",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2641AE597372": {
+  "name": "scaffolds_high",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B13957EFF903": {
+  "name": "sdm_arena_jump_structure",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2F7B6159985C": {
+  "name": "football_pole",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0768D6E32EB6": {
+  "name": "rac_barrels",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "87FBBF353350": {
+  "name": "bridge_covered_a_wood",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FA703E256F67": {
+  "name": "junkaircraftsfive",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "061CEBD7AA87": {
+  "name": "startfinishsign",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8A85CFE423E7": {
+  "name": "swimming_pool_pontoon",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "257663294686": {
+  "name": "alpha_cs_fence",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9979664481F9": {
+  "name": "mall_upperlevelshops",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "F14075D9A8F8": {
+  "name": "highway_lamps",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B5A67BB22C1C": {
+  "name": "rac_racingbridge3",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "2977D00DCADD": {
+  "name": "concrete_side",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0A8FCEA47879": {
+  "name": "truckterminal_posts",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "153CF5EB5FD3": {
+  "name": "sponsorsigns_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "5F583A36F806": {
+  "name": "rac_pit_glass_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F935D1A9CF59": {
+  "name": "wood_fence",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "74A8CB5C7423": {
+  "name": "warehouse_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B357D5B5B992": {
+  "name": "shop_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F44FFBE2A96B": {
+  "name": "desertbuildingtwo_roof",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "C5EB5947EF5A": {
+  "name": "desertshoptwo_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E6B4B213C343": {
+  "name": "watertank_txt",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E0CE018CF460": {
+  "name": "logloadertwo",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "80BA664FB1AE": {
+  "name": "support_structure",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F2E06CAAEA93": {
+  "name": "hay_silo_large",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "142DF245B60E": {
+  "name": "citytrashcan",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "AC6D4EF936B7": {
+  "name": "generic_wood1",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5AB8B305A1C6": {
+  "name": "shopwindow_inside",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "409DF2B22CBE": {
+  "name": "cards_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1146EDFB5B8D": {
+  "name": "junkaircraftsthree",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DA19DE163D39": {
+  "name": "construction_pillar",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B55ADE7FD0E2": {
+  "name": "shop_l",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2E38704EE236": {
+  "name": "sdm_bank_erosion_middle",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "35F5CC0CDFB8": {
+  "name": "shop_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "632C21559F28": {
+  "name": "mall_signs",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E307D4F61A67": {
+  "name": "monorailhall_door",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "25EFD872BB81": {
+  "name": "alpha_basketball",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6F407DEAD1D0": {
+  "name": "concretewall_red",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D529B0291F3C": {
+  "name": "rac_crane",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9CA11862BD51": {
+  "name": "house_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6554DB26FE9E": {
+  "name": "cardboard_box_white",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "998DBA2E235F": {
+  "name": "parkbench",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "61933960C3CE": {
+  "name": "sm_shop_a_wall_windowed",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "76FF20AFF284": {
+  "name": "landing_area_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "57751B539464": {
+  "name": "rac_watch_tower_one",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0862B087C7EB": {
+  "name": "sheetmetal_truckterminal",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9DA9E346FE39": {
+  "name": "haysilobuilding_new_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AF1DDEA834B6": {
+  "name": "rac_dump_truck",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FB27984C12E2": {
+  "name": "mall_shops_inside",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BD70AA15E9EB": {
+  "name": "barn_big_american_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7B10F73F81BA": {
+  "name": "alpha_manhole_cover",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "F795B37496EF": {
+  "name": "alpha_girder",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E91C20AB7D9D": {
+  "name": "rac_sand",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "444519324D6D": {
+  "name": "rac_audience_stand_two_walls_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "626E6A0BC9F0": {
+  "name": "trailers",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "9C4D0431133E": {
+  "name": "underpass_stone_bottom",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3DDA818B5049": {
+  "name": "kallio3",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "60CB06A44088": {
+  "name": "light_spot",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AB23E57BF0C0": {
+  "name": "desertgasstation_walls",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "183328DBB631": {
+  "name": "swimming_board",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A3E6A7A435D3": {
+  "name": "bigcrane_details",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D43367669D84": {
+  "name": "metal_plate_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0D259E36B698": {
+  "name": "van_texporter",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5EB04BF94B86": {
+  "name": "beachoffice_detail",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AE7826A01339": {
+  "name": "cargo_container",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DBC27D255889": {
+  "name": "rac_wooden_box_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A71E8387A86A": {
+  "name": "tents",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FBF850C661A5": {
+  "name": "fallentree_pine",
+  "pick": "sdxl",
+  "checked": false
+ },
+ "0DE405528CA9": {
+  "name": "curb",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "90328B9805A1": {
+  "name": "stone_spotty",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E8C2DE74D6C8": {
+  "name": "drinkvending",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E30EE2A9E3F0": {
+  "name": "cowshed_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6E1A173EAEC8": {
+  "name": "dyn_subway_construction",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DF98110B1684": {
+  "name": "warehouse_building",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "38B416DBD68F": {
+  "name": "swimming_board_detail",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "708457F263E0": {
+  "name": "sm_rac_audience_stand_five_windows",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "038E1F8DE71E": {
+  "name": "plate_green",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E2B6720FE3FB": {
+  "name": "railing",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7028BE0AC905": {
+  "name": "light_flare",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3B541E338BAF": {
+  "name": "shop_n",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "94E0E167551C": {
+  "name": "house_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "76E6AC0DE5F9": {
+  "name": "rac_audience_stand_five_details",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "C843E11663F8": {
+  "name": "underpass_stone_side",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F45D0DA27071": {
+  "name": "big_ad",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DA403ED3F327": {
+  "name": "landing_area_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4C62593E41A0": {
+  "name": "shop_o",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AC2537B6C51C": {
+  "name": "alpha_audience_stand_three_stairs",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BB05E0138684": {
+  "name": "barrels",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7B2865C4ECF5": {
+  "name": "ws_post",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1331F2D43317": {
+  "name": "alpha_houseplant_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C4A70EA9282D": {
+  "name": "alpha_monorail_hall_window",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "66880357161B": {
+  "name": "advetisement_e",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E3FEE0009ED5": {
+  "name": "dumpsters",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "75E859D53A61": {
+  "name": "tirebow",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "CC529CEA6D26": {
+  "name": "wood_structure",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F4D48065A3EC": {
+  "name": "railroad_bridge_big",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "53A0696C4935": {
+  "name": "warehouse_f",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F08B440A6EEA": {
+  "name": "shopscanal_shopc",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "069F1E16A119": {
+  "name": "barracks_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "782CBFDBFFC6": {
+  "name": "sdm_side_gorge",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9FFE17210BEF": {
+  "name": "tunnel_lamp",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DE75CF4DB7A8": {
+  "name": "metal_grey",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F6539FB8DF65": {
+  "name": "repair_shelf",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B76EC8F0027B": {
+  "name": "desertbuildingfive_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5D72CA69641A": {
+  "name": "plank",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "1D9316D0198D": {
+  "name": "monorail_car",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "25A62D98C832": {
+  "name": "darts_dynamic",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "56B11E6692F9": {
+  "name": "landing_gear",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "73616F43D2B2": {
+  "name": "rac_basis_warehouse_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5135C67D3C74": {
+  "name": "trashcan_metal",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C0FAF4B90A06": {
+  "name": "carthreec",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "378C75AF2FAC": {
+  "name": "combine_harvester",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "345C9DB2AF09": {
+  "name": "desertbuildingsix_wallsb",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "894A89D386EA": {
+  "name": "cableroll",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0F5C28FD3D61": {
+  "name": "oiltank_tall",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "36292DCE3AB8": {
+  "name": "trashcancontainer",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "5D3BD13AA3CD": {
+  "name": "street_lamp_adverts",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "7836D49078BB": {
+  "name": "concrete",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9DF81EE945E4": {
+  "name": "rac_wooden_box_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "4134C53C7E98": {
+  "name": "wirefence_alpha",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0C1ABE27CE5F": {
+  "name": "metal_grey",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A1C865DB64A4": {
+  "name": "mattress_bounce",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "B3B01363005C": {
+  "name": "carthreeb",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "BADF20966075": {
+  "name": "oldtruck",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AF0FA575D72E": {
+  "name": "jet_hull_half",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0E4880B6AEAC": {
+  "name": "rac_bridge_u_turn",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B12C585AE47F": {
+  "name": "shopscanal_shopa",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "4DA167B325BC": {
+  "name": "cargotruck",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "640EEE7B1C8F": {
+  "name": "desertgasstation_walls",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "0DED328140DF": {
+  "name": "farmbuildingeight_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E79CC303AC7B": {
+  "name": "wood_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6CD5A9BF23C1": {
+  "name": "landing_area_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9A274A2775D2": {
+  "name": "stadion_derby_detail",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "68DFA3DF0E11": {
+  "name": "saw_area_building_txt",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D132AFD14E57": {
+  "name": "baseball",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4E3905E9B518": {
+  "name": "sdm_sandpile",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2583C081D88D": {
+  "name": "football_soccer",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FA259C7E351E": {
+  "name": "concrete_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3620A50C875B": {
+  "name": "treetrunk",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B54BAD0E93EC": {
+  "name": "ski",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "07A3C6A83A6D": {
+  "name": "desertbuildingtwo_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "037D1F3F13E9": {
+  "name": "desert_longwarehouse",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "6E767EC9D049": {
+  "name": "bigcrane_details",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "41E99F598E34": {
+  "name": "shelter_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6B247861F153": {
+  "name": "trashcanlarge",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D08E01B4F929": {
+  "name": "american_barn_door",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7061A9BB776B": {
+  "name": "cardboard_box",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "28E75ACD7C86": {
+  "name": "3_colours_barrel",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DC5ECEAEAB1E": {
+  "name": "jet_propeller",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "62F56B89ACB9": {
+  "name": "rockcrushermachine",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "14E7CE67F8E3": {
+  "name": "americanmarket_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D9B565D67D04": {
+  "name": "footbridge",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A68216C6DD39": {
+  "name": "start",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F5864616F0C6": {
+  "name": "startfinishsign",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B6F4EEAE7C76": {
+  "name": "additional_garage",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F539D3F3E8E4": {
+  "name": "shelter_detail",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "0DAD1FFE05CE": {
+  "name": "shopscanal_shopf",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "A5EC11534BB7": {
+  "name": "rac_pit_door",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "033BDFBB5C09": {
+  "name": "granite",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "C6D4DF7617C1": {
+  "name": "warehousefive_walls",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "66060BE5328C": {
+  "name": "alpha_traffic_line",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F1D96C86D577": {
+  "name": "monorail_lift",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "35237C5ABC7E": {
+  "name": "blimp",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "62D97E25A647": {
+  "name": "metal_bar_c",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "652CCB5DDEB3": {
+  "name": "shop_a_wall_windowed",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "FE0403FE4802": {
+  "name": "farmbuildingthree_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "42E215FE3070": {
+  "name": "rac_arch_screen",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A0748A928914": {
+  "name": "bluff_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "55AC78C47D3E": {
+  "name": "fence_field_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4CB9977D0869": {
+  "name": "americanmarket_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FD3DFF51A4FC": {
+  "name": "garage_boards_d",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D31AA03D2A54": {
+  "name": "plank",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C6157FFC9CC0": {
+  "name": "fieldgoal_railing_sledge",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2CEE370458C1": {
+  "name": "dm_traintrack",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9817544C0D52": {
+  "name": "rac_audience_stand_three_mainstairs",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "DB9EA931F0E8": {
+  "name": "beach_bar_all",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "5FCFCC95597E": {
+  "name": "shop_f",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "661362B522C2": {
+  "name": "rac_excavator",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5F4EECD5FB78": {
+  "name": "log_truck_texture",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "04D976C9A9AF": {
+  "name": "coalloader_details",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "F25A5B228E35": {
+  "name": "desertbuildingsix_wallsa",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5528EF71F3F4": {
+  "name": "barrels",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9346DACC3A41": {
+  "name": "wooden_supportwall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E3782F57BC64": {
+  "name": "racingtrackbuildingtwo_details",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "5231F05F69A7": {
+  "name": "rac_bridge_over_blue_medium",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DE0F56912DEA": {
+  "name": "jet_engine_shell",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "9587210B5B5A": {
+  "name": "towtruckracing",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "917A0BFE77B6": {
+  "name": "bridgeopen_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D106302B334F": {
+  "name": "watchtower_detail_small",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "004944F65FC8": {
+  "name": "generic_metal_1",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "649FA5165596": {
+  "name": "hazard_signs",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "998EF0CCEC72": {
+  "name": "barn_big_american_roof_gray",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8AED0FE70657": {
+  "name": "mainhouse_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "27945B4BD8F2": {
+  "name": "bowling_pin",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F9FA04EFC5F8": {
+  "name": "roadsign_1",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B32F43FA29A8": {
+  "name": "generic_wood_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6025473087DD": {
+  "name": "garbagetruck",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6E9D825BC879": {
+  "name": "desertshopone_walls",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "3EAE2A49ACE0": {
+  "name": "wreckedcar",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "A990ECA7BC7E": {
+  "name": "rac_bridge_over_blue_sidewall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "99D9C2A32047": {
+  "name": "metal_pipe",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AC93548D498C": {
+  "name": "alpha_bushbranch",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "59BAE8F7C83E": {
+  "name": "barrels",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6FF23106CD07": {
+  "name": "pipe_system",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5B0CF927F693": {
+  "name": "rac_billboard_racing_a_advertisement",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "83BBAFF63036": {
+  "name": "cliffs_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E6763793D3E2": {
+  "name": "watermill_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A8C43214C380": {
+  "name": "theater_sign",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A8EBBF301C1A": {
+  "name": "alpha_treebranch",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "23BBE1D97C99": {
+  "name": "bowling_ball",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "382892FE2B5F": {
+  "name": "rac_fire_truck",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "A2F3AC02B7E8": {
+  "name": "newspaper_stand",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3058BA759AD0": {
+  "name": "rac_big_truck_three",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "90A6829EA97F": {
+  "name": "lightpole",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "39A8417E49AE": {
+  "name": "ranchgate_sign",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "EB1DDDEDF880": {
+  "name": "basketball_court",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "AF87631B33B6": {
+  "name": "shopscanal_shopd",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "C3F487C5751E": {
+  "name": "alpha_wirefence_b",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "41FDD0164110": {
+  "name": "yard_sign",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0FB541D925F9": {
+  "name": "underpass_stone_wallend",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "15296FE0AEFA": {
+  "name": "alpha_spuce_branch",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "E772C29AD7C9": {
+  "name": "generic_wood_b",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3BE548E791E6": {
+  "name": "parking_sign",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "2081839CC811": {
+  "name": "racingcartrucktwo_trailer",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "405165A80021": {
+  "name": "rac_construction_truck_cart",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A53893630334": {
+  "name": "gas_top",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D4A2A3506914": {
+  "name": "rac_tank_truck",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "01325B49CA19": {
+  "name": "rac_big_truck_two",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "DE9A17A6B80B": {
+  "name": "warehouse_g",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F341621F711D": {
+  "name": "fence_mainhouse_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "676ECB9409CF": {
+  "name": "gasstation_detail",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "68C03CEA081B": {
+  "name": "wood_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BB190A9CC1D5": {
+  "name": "tires",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "680C16AA0C25": {
+  "name": "rac_pit_door",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C493FCF1CB8C": {
+  "name": "sm_railroad_track",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6013685087E4": {
+  "name": "racingwatchtowertwo_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "91C7BFA55FDF": {
+  "name": "ws_lamppost",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F666BE18F898": {
+  "name": "cardboard_box",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3AB7625E4F60": {
+  "name": "danger_stripe",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A542E10993B4": {
+  "name": "carthreeb",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "FB27CAE0026D": {
+  "name": "sdm_road_cement_tile_mark",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A99F664C0846": {
+  "name": "americanmarket_details",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "252B370F822E": {
+  "name": "warehousetwo_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3F0BB56F785C": {
+  "name": "beam",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BFA74891B6D3": {
+  "name": "lightpole_metal",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "43C029BE7E56": {
+  "name": "train_car_log_txt",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "74DA501C203A": {
+  "name": "autorepair_roof",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0D761F34CDB2": {
+  "name": "tool_shed_txt",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0B9D39AAEAA5": {
+  "name": "game_chip",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "76E627BF1164": {
+  "name": "alpha_supportstructureb",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A79166A75F5C": {
+  "name": "drinkvending",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "5EA973DACD73": {
+  "name": "motorhomeone",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C99A8582C33D": {
+  "name": "airfield_sign",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "EFDA8AB7C015": {
+  "name": "watertower_hut",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7AC8B65E00F4": {
+  "name": "trashcancontainer",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "F38641AA2C12": {
+  "name": "concrete_block_small",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "2158BD234BBB": {
+  "name": "metal_plate_c",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "47ABED1FE87B": {
+  "name": "barrels",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CC9C1956212C": {
+  "name": "bridge_covered_a_main_pillar",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "B613ED9D2855": {
+  "name": "goalkeeper",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3577683DF3CF": {
+  "name": "sta_racingstand2",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "B20A081D1606": {
+  "name": "roof_a",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0C3CD3D46F0A": {
+  "name": "factory_border",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "A7CBDE57B55D": {
+  "name": "gas_pillar",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F40B7246A69A": {
+  "name": "rac_building_over_road_concrete_wall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "26367309B66A": {
+  "name": "mobilebarrack_texture",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "95886EE4F7D8": {
+  "name": "propane_tank",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "9457BCEF66EF": {
+  "name": "jet_side_plate",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "53F94CE33E21": {
+  "name": "metal_railing",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "8E3F0C22A51F": {
+  "name": "truck_crane",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "F0E242A9C573": {
+  "name": "harley_texture",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "7B93DFDA930B": {
+  "name": "advetisement_a",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "0E789094F80C": {
+  "name": "log_truck_texture",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "0636D056BCDA": {
+  "name": "alpha_bushbranch",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "8647CE20ADE1": {
+  "name": "lightpole_metal",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "F2469DD55501": {
+  "name": "warehouseone_walls",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D14A7E12DF18": {
+  "name": "small_garage_innerwall",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "3FAE6EAA562B": {
+  "name": "alpha_supportstructurea",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "F8F3A3C7B906": {
+  "name": "shoppingcart",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "CA09834A9C7C": {
+  "name": "traffic_light",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "4ACC5B648625": {
+  "name": "alpha_trash",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "6D93CB72F4B0": {
+  "name": "townsign",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "C6B28FCAE552": {
+  "name": "plastic_beam",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "622DA32C7612": {
+  "name": "advetisement_d",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "105507C12AA6": {
+  "name": "arena_jump_structure",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "3B13448E4131": {
+  "name": "lightpole_metal_white",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "D3B057E84C12": {
+  "name": "shopcart_shelter",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "BCD2C0A0498B": {
+  "name": "generic_metal_1",
+  "pick": "sdxl",
+  "checked": true
+ },
+ "E1E86BD4885E": {
+  "name": "trashbin",
+  "pick": "seedvr2",
+  "checked": true
+ },
+ "98B43114FB0E": {
+  "name": "market_trashbag",
+  "pick": "sdxl",
+  "checked": true
+ }
+}

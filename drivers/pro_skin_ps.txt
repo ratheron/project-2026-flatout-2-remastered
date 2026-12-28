@@ -1,0 +1,57 @@
+pixelshader pSdr =
+	asm
+	{
+		ps.2.0
+		def		c8, 0.5, 2.0, 1.0, -1.0
+		; middle of the corner of the skin that carries its number, number = green * 255/32
+		def		c9, 0.984375, 7.96875, 0.0, 0.0
+		def		c10, 0.45, 0.13, 0.0, 0.0
+		dcl		t0.xy
+		dcl		t1.xyz
+		dcl		v0
+		dcl_2d	s0
+		dcl_cube	s1
+		texld	r0, t0, s0		; the skin
+		texld	r1, t1, s1		; direct sun for this direction, in alpha
+
+		; the model holds every character, u is moved by his number (0 = always drawn):
+		; draw only the one whose number the skin has
+		mov		r6, c9.x
+		texld	r6, r6, s0
+		mul		r6, r6.g, c9.y
+		frc		r7, t0.x
+		sub		r7, t0.x, r7
+		sub		r6, r7.x, r6
+		abs		r6, r6
+		sub		r6, c8.x, r6
+		sub		r8, r7.x, c8.x
+		cmp		r6, r8, r6, c8.z
+		texkill	r6
+
+		; cut-out: texels with alpha below 0.5 are not drawn
+		sub		r2, r0.a, c8.x
+		texkill	r2
+
+		; the constants as ps.1.1 saw them (clamped to -1..1)
+		mov		r3, c2
+		max		r3, r3, c8.w
+		min		r3, r3, c8.z
+		mov		r4, c1
+		max		r4, r4, c8.w
+		min		r4, r4, c8.z
+
+		; the driver sits under a roof: part of the direct sun comes in as even light from all sides instead,
+		; so that arms and hands are not far brighter than the face (c10.x = direct, c10.y = even)
+		mad		r1.a, r1.a, c10.x, c10.y
+		; sun and even light together (halved, so that nothing is cut off yet)
+		mad		r5.rgb, r1.a, r3, v0
+		mul		r5.rgb, r5, c8.x
+		; the game's own ceiling for bright places
+		mul_sat	r5.rgb, r5, r4
+		mul_sat	r5.rgb, r5, r4.a
+		; light times skin
+		mul		r5.rgb, r5, r0
+		mul_sat	r5.rgb, r5, c8.y
+		mov		r5.a, r0.a
+		mov		oC0, r5
+	};

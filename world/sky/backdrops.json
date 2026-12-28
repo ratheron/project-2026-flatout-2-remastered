@@ -1,0 +1,23 @@
+{
+"arena/arena_one_background":{"prompt":"photo of a distant desert plain with red sandstone mesas and buttes, Monument Valley, dry grass and bushes, layered eroded rock, fine rock structure"},
+"arena/arena2_background_day":{"prompt":"photo of distant green hills covered with bushes and low trees under light haze, fine leaf structure"},
+"arena/arena2_background_night":{"strength":0.65,"cn":0.6,"prompt":"photo of dark distant hills covered with bushes and low trees at night, fine leaf structure"},
+"canal/canal_background_day":{"strength":0.7,"cn":0.6,"prompt":"aerial photo of a suburban city with office buildings, warehouses, flat roofs, trees and streets, wooded hills behind, crisp windows and roof edges"},
+"canal/canal_background_sunset":{"strength":0.7,"cn":0.6,"prompt":"aerial photo of a suburban city with office buildings, warehouses, flat roofs, trees and streets in the evening, wooded hills behind, crisp windows and roof edges"},
+"city/city_background":{"strength":0.7,"cn":0.6,"prompt":"photo of a big city skyline with skyscrapers in blue haze, office towers with rows of windows, dense buildings, crisp straight building edges"},
+"city/city_background_night":{"strength":0.6,"cn":0.6,"prompt":"photo of a big city skyline at night, dark skyscrapers with small lit windows and street lights, crisp straight building edges"},
+"city/city_background_sunset":{"strength":0.7,"cn":0.6,"prompt":"photo of a big city skyline in warm evening haze, skyscrapers with rows of windows, dense buildings, crisp straight building edges"},
+"derby/derby_background_sunset":{"strength":0.7,"cn":0.6,"prompt":"photo of a big city skyline in warm evening light, skyscrapers with rows of windows, dense buildings, crisp straight building edges"},
+"desert/desert_background_day":{"prompt":"photo of a distant desert plain with red sandstone mesas and buttes, Monument Valley, dry grass and bushes, layered eroded rock, fine rock structure"},
+"desert/desert_background_dusk":{"prompt":"photo of a distant desert plain with dark red sandstone mesas and buttes at dusk, Monument Valley, dry bushes, layered eroded rock, fine rock structure"},
+"fields/fields_background_day":{"prompt":"photo of rolling farmland with golden fields, hedges, bushes, distant wooded hills, country road, fine grass and leaf structure"},
+"fields/fields_background_morning_blue":{"prompt":"photo of rolling farmland in the early morning, golden fields, hedges, bushes, distant wooded hills, country road, fine grass and leaf structure"},
+"forest/forest_background_day":{"prompt":"photo of a steep mountain valley covered with conifer forest, single fir trees, rock faces, blue haze in the distance, fine needles and trunks"},
+"forest/forest_background_sunset":{"prompt":"photo of a steep mountain valley covered with conifer forest in warm evening light, single fir trees, rock faces, fine needles and trunks"},
+"forest/forest_background_sunset_red":{"prompt":"photo of a steep mountain valley covered with conifer forest in red evening light, single fir trees, rock faces, fine needles and trunks"},
+"nascar/nascar_background_day":{"prompt":"photo of distant dry rolling hills with scattered trees and bushes in light haze, green meadow in front, fine grass and leaf structure"},
+"nascar/nascar_background_night":{"strength":0.65,"cn":0.6,"prompt":"photo of dark distant rolling hills with scattered trees and bushes at night, fine structure"},
+"racing/racing_background_day":{"strength":0.7,"cn":0.6,"prompt":"photo of brown dry hills with a town, white apartment blocks, dense green trees in front, light haze, crisp windows and leaves"},
+"racing/racing_background_night":{"strength":0.6,"cn":0.6,"prompt":"photo of dark hills with a town at night, apartment blocks with small lit windows, dense dark trees in front, crisp windows and leaves"},
+"racing/racing_background_sunset":{"strength":0.7,"cn":0.6,"prompt":"photo of brown dry hills with a town in the evening, apartment blocks, dense green trees in front, light haze, crisp windows and leaves"}
+}

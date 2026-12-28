@@ -1,0 +1,51 @@
+The Online button works again: play FlatOut 2 with friends or in public games, up to 8 players. No port forwarding, no VPN.
+
+[b]Every player needs this plugin.[/b]
+
+[h2]Play[/h2]
+[list]
+[*][b]Host:[/b] Multiplayer > Online > create a game. The last row says who can join: public or friends only. Press F9 in the lobby to invite.
+[*][b]Friends:[/b] accept the invite, or pick "Join game" in the Steam friends list. You land in the host's lobby.
+[*][b]Everybody:[/b] Multiplayer > Online > join shows the games of your Steam friends and the public games.
+[*][b]AI drivers:[/b] the host can add up to six and set how good they are, in "create game" or in the options of the lobby. They race and drive derbies, not stunts. They only take free places and leave when somebody joins.
+[*][b]Kick and ban:[/b] the host picks "Player details" in the lobby and chooses the player. A ban holds as long as this lobby is open, also after a race, and can be lifted there. A new lobby starts without bans. A ban is on the Steam account, so somebody with a second account can come back. While somebody is banned, new players on the host's home network have to join through Online too. LAN games have only kick.
+[*]If the host quits a race, everybody goes back to the lobby.
+[/list]
+
+[h2]Install: run install.cmd once[/h2]
+[b]Subscribing or ticking it in the Mod Manager is not enough.[/b] The Mod Manager can only add data such as cars and textures; this is a plugin. Do this once:
+[olist]
+[*]Close the game and start the FlatOut 2 [b]Mod Manager[/b] once. It creates the folder for this mod. You don't need to tick anything.
+[*]In Steam, right-click FlatOut 2 > Manage > Browse local files. Open [b]mods[/b], then [b]fo2_steam[/b].
+[*]Double-click [b]install.cmd[/b]. Then start the game through Steam.
+[/olist]
+That's it. Updates install themselves the next time you start the game.
+
+No folder fo2_steam in mods? Steam's own download folder has the same files: [b]steamapps\workshop\content\2990\3862544616[/b] in the Steam library where the game is.
+
+Prefer to do it by hand? [b]readme.txt[/b] in the same folder has the two steps.
+
+[h2]Remove[/h2]
+Double-click [b]uninstall.cmd[/b] before you unsubscribe.
+
+[h2]Good to know[/h2]
+[list]
+[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and whether you were the host. A comment here is fine too.
+[*]All players need the same tracks and car classes. Other mods can differ.
+[*]AI drivers in LAN games are not tested yet. Set them to 0 there if something goes wrong.
+[*]Made for the Steam version of FlatOut 2. With any other version it does nothing.
+[/list]
+
+[h2]Update 1.2.1[/h2]
+If the host quit a race and started the next one within 20 seconds, a player who had not been in the first race was sent back to the lobby. That is fixed. Updates install themselves the next time you start the game.
+
+[h2]Update 1.2[/h2]
+AI drivers in your lobbies: the host picks how many (0 to 6) and how good. And the host can kick or ban players in the lobby. The others need nothing new. Also fixed: Esc in the game list while it was still searching stopped the game with an error.
+
+[h2]Update 1.1.1[/h2]
+Hardened against malformed packets. Everyone should update; updates install themselves the next time you start the game.
+
+[h2]Update 1.1[/h2]
+Safer online play. The plugin now drops malformed or oversized data from other players before it reaches the game, and only the host can send everyone back to the lobby. Honest games play exactly as before. Everyone should update; updates install themselves the next time you start the game.
+
+How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]

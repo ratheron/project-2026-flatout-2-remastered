@@ -1,0 +1,118 @@
+{
+  "_comment": [
+    "Pictures of the drivers: scripts/menu-portraits.ps1 builds them from the hand-made, cut-out full-body pictures",
+    "assets/data/drivers/portraits/<name>_<pick>.png (1:2, 3240x6480); the headshots are cut from the game ones (heads,",
+    "headshot).",
+    "pick: which full-body picture is used (game: lit and posed like the original portrait; neutral: front, even light).",
+    "atlases: cup and tournament screens, data/menu/character_images*.dds and their greyed _locked versions;",
+    "the two slots of each atlas, left and right, as in the game's .bed files (ai_portrait_N); null = empty.",
+    "poses: career main menu, data/menu/ai*_poses.dds, the figure standing with a shadow at the feet.",
+    "width and all positions in pixels of the game's own 1024-high atlases (scaled to -Size): x = the slot",
+    "(from the .bed: ai1_pose {0,32,263,480} in 512 units), cx = centre, feet = lowest row, height = head to feet,",
+    "measured on the original figures. shadow: the figure's own outline laid on the floor, as in the game's pictures:",
+    "lean and depth = how far to the right and back its head falls, in figure heights; near, far = darkness at the",
+    "feet and the head; blur (figure heights) at the head; contact = the dark line under the soles."
+  ],
+  "pick": {
+    "jack_benton": "game",
+    "sally_taylor": "game",
+    "sofia_martinez": "game",
+    "katie_jackson": "game",
+    "jason_walker": "game",
+    "ray_carter": "game",
+    "frank_malcov": "game"
+  },
+  "atlases": {
+    "character_images": ["jack_benton", "sally_taylor"],
+    "character_images_2": ["sofia_martinez", "katie_jackson"],
+    "character_images_3": ["jason_walker", "ray_carter"],
+    "character_images_4": ["frank_malcov", null]
+  },
+  "poses": {
+    "ai1_and_ai2_poses": { "width": 1024, "slots": [
+      { "name": "jack_benton", "x": [0, 526], "cx": 216, "feet": 810, "height": 490 },
+      { "name": "sally_taylor", "x": [526, 1024], "cx": 735, "feet": 808, "height": 458 } ] },
+    "ai3_and_ai4_poses": { "width": 1024, "slots": [
+      { "name": "sofia_martinez", "x": [0, 526], "cx": 243, "feet": 808, "height": 456 },
+      { "name": "katie_jackson", "x": [526, 1024], "cx": 740, "feet": 810, "height": 454 } ] },
+    "ai5_and_ai6_poses": { "width": 1024, "slots": [
+      { "name": "jason_walker", "x": [0, 526], "cx": 219, "feet": 808, "height": 482 },
+      { "name": "ray_carter", "x": [526, 1024], "cx": 733, "feet": 800, "height": 464 } ] },
+    "ai7_poses": { "width": 512, "slots": [
+      { "name": "frank_malcov", "x": [0, 512], "cx": 231, "feet": 802, "height": 464 } ] }
+  },
+  "shadow": { "lean": 0.36, "depth": 0.085, "near": 0.62, "far": 0.42, "blur": 0.014, "contact": 0.6 },
+  "heads": {
+    "_comment": [
+      "Where each face is in its full-body game picture (portraits/<name>_game.png, 3240x6480), in its pixels:",
+      "eyes = row of the pupils (the mean of both when the head tilts), mouth = row between the lips,",
+      "x = middle of the face (between the eyes, over the nose). Read off a grid, about 10 px accurate.",
+      "Used for the headshots below (standings icons, race HUD) and the loading screens (docs/loading-screens.json)."
+    ],
+    "jack_benton": { "eyes": 628, "mouth": 910, "x": 1688 },
+    "katie_jackson": { "eyes": 589, "mouth": 832, "x": 1747 },
+    "sofia_martinez": { "eyes": 523, "mouth": 774, "x": 1465 },
+    "sally_taylor": { "eyes": 528, "mouth": 758, "x": 1376 },
+    "jason_walker": { "eyes": 447, "mouth": 696, "x": 1552 },
+    "ray_carter": { "eyes": 747, "mouth": 1018, "x": 1868 },
+    "frank_malcov": { "eyes": 579, "mouth": 859, "x": 1618 },
+    "player_man": { "eyes": 565, "mouth": 808, "x": 1627 },
+    "player_woman": { "eyes": 612, "mouth": 867, "x": 1575 }
+  },
+  "headshot": {
+    "_comment": [
+      "The square headshot the icons and the HUD are cut from, taken from the full-body game picture: size eye-to-mouth",
+      "distances wide, the eyes at eyes of its height, the face in the middle (the earlier hand-made headshots averaged this)."
+    ],
+    "size": 5.9,
+    "eyes": 0.40
+  },
+  "signatures": {
+    "_comment": [
+      "Career main menu: the signatures under the figures. There are two styles, Classic and Metallic, each a full",
+      "atlas in the game's layout at 8x (data/drivers/signatures/<style>/Atlas); style picks the one packed into",
+      "data/menu/ai_signatures.dds. Both ship in the mod as raws."
+    ],
+    "atlas": "ai_signatures",
+    "bed": [256, 512],
+    "style": "Classic",
+    "source": "data/drivers/signatures/{style}/Atlas/ai_signatures_full_atlas.png"
+  },
+  "small": {
+    "_comment": [
+      "Standings and reward screens: the game's slanted black icon frames, inside them the plain fill (the old face",
+      "removed) and the headshot over it. bed and size: atlas and icon size in the .bed's units;",
+      "slots: [name, x, y] in those units, each the character the game's own icon in that place shows;",
+      "border: frame width in texels of the game's atlas; fill_alpha: the fill's opacity (black, measured: 102/255);",
+      "crop: the icon is crop.width headshots wide (13.5-90.5% of it with 1.3), the headshot centred plus crop.shift",
+      "icon widths to the right, its top at crop.top of the headshot. The frame leans right, so at the bottom its",
+      "inside reaches about 96% of the icon width; the headshots come from full-body pictures, so the shoulders",
+      "run on to the frame."
+    ],
+    "atlas": "character_images_small",
+    "bed": [512, 128],
+    "size": [94, 58],
+    "border": 3,
+    "fill_alpha": 0.4,
+    "crop": { "width": 1.3, "shift": 0.02, "top": 0.0 },
+    "slots": [
+      ["ray_carter", 0, 0], ["katie_jackson", 95, 0], ["jack_benton", 190, 0], ["sally_taylor", 285, 0], ["jason_walker", 380, 0],
+      ["sofia_martinez", 0, 59], ["frank_malcov", 95, 59], ["player_man", 190, 59], ["player_woman", 285, 59]
+    ]
+  },
+  "faces": {
+    "_comment": [
+      "Race HUD: the face beside an opponent's damage bar. file: the HUD atlas (the World build's, in assets);",
+      "bed: its size in the .bed's units; slots: [name, x, y, w, h] from ai_damage_meter.bed (ai_face_N), each the",
+      "character the game's own face in that place shows (the player's slot stays empty, as in the game);",
+      "crop: the slot shows crop.height of the headshot's height from crop.top, centred."
+    ],
+    "file": "data/global/overlay/ai_damage_meter.dds",
+    "bed": [256, 256],
+    "crop": { "height": 0.9, "top": 0.0 },
+    "slots": [
+      ["jack_benton", 1, 1, 63, 68], ["sally_taylor", 65, 1, 63, 68], ["sofia_martinez", 129, 1, 63, 68], ["katie_jackson", 193, 1, 63, 68],
+      ["jason_walker", 0, 71, 63, 68], ["ray_carter", 65, 71, 63, 68], ["frank_malcov", 129, 71, 63, 68]
+    ]
+  }
+}

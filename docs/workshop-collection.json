@@ -1,0 +1,15 @@
+{
+  "_comment": "The Steam collection made by scripts/workshop-collection.ps1. id: its number on Steam, 0 until it exists. items: its members, in this order.",
+  "id": "3864685953",
+  "name": "Project 2026: FlatOut 2 Remastered",
+  "text": "docs/workshop/collection.txt",
+  "items": [
+    { "id": "3863749946", "name": "4K World Textures" },
+    { "id": "3864569848", "name": "4K Cars" },
+    { "id": "3863782172", "name": "4K Drivers" },
+    { "id": "3863758443", "name": "4K Menus" },
+    { "id": "3862544616", "name": "Online Multiplayer over Steam" },
+    { "id": "3863174030", "name": "Split Screen for 2 to 4 Players" },
+    { "id": "3862394243", "name": "Free-Look Camera" }
+  ]
+}

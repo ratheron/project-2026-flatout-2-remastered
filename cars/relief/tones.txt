@@ -1,0 +1,11 @@
+5 TONE=30,102
+10 TONE=64,119
+12 TONE=112,187
+27 TONE=112,187
+33 TONE=30,119 RUST=1
+14 TONE=47,85
+3 TONE=50,136 RUST=1
+18 RUST=1
+41 SKINS=skin1,skin2,skin3,skin4,skin5
+42 SKINS=skin1,skin2,skin3,skin4,skin5
+43 SKINS=skin1,skin2,skin3,skin4,skin5

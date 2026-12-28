@@ -1,0 +1,43 @@
+{
+  "_comment": [
+    "The mod's parts. Each is its own Mod Manager mod (mods\\<dir>\\ with mod-info.json and <dir>.bfs) and later",
+    "its own Steam Workshop item. install.ps1 gives every file under assets/data to the first part with a matching",
+    "pattern (PowerShell -like on the path below data/, '/' separators, * also crosses folders) and stops at a file",
+    "no part takes. So no file is in two parts: the parts load in any order and any combination.",
+    "The game reads archives above 2 GB; the limit is 4 GB.",
+    "replaces: earlier parts whose lines install.ps1 takes out of the game's list; their folders stay until deleted by hand.",
+    "Pictures that show a driver belong to Drivers, not to Menus: portraits, the career loading screens, the choice of",
+    "man or woman with its outlines, the cup and stunt tips with a flying driver (tutorial_N) and single_player_images2.",
+    "Files next to an archive (assets/mods/<dir>/, e.g. the plugin's menu-pictures) are not in this list.",
+    "name and description go into a new part's mod-info.json (the Mod Manager shows them)."
+  ],
+  "parts": [
+    {
+      "dir": "flatout2026_drivers",
+      "name": "4K Drivers",
+      "description": "New driver models and skins, and every driver picture: career, cup, standings, race HUD, loading screens and the choice of man or woman.",
+      "paths": ["drivers/*", "shader/pro_skin.sha", "menu/character_images*", "menu/ai*_poses.dds", "menu/ai_signatures.dds", "menu/loading_ai*", "global/overlay/ai_damage_meter.dds",
+                "menu/gender_selection_bg*", "menu/backgrounds/gender_selection_bg.png", "menu/overlays/*/gender_outline_*", "menu/*track_racing_1.*", "scripts/*profilesmenu.bed",
+                "menu/single_player_images2.dds", "menu/tutorial_4.dds", "menu/tutorial_[6-9].dds", "menu/tutorial_1[0345].dds", "menu/tutorial_2[0345678].dds"]
+    },
+    {
+      "dir": "flatout2026_cars",
+      "name": "4K Cars",
+      "description": "Every car in high resolution: all paint jobs, clean and wrecked, tyres, lamps, glass and interior, with relief on body, engine and interior.",
+      "replaces": ["flatout2026_cars1", "flatout2026_cars2"],
+      "paths": ["cars/*", "shader/pro_car_body.sha", "shader/pro_default_dynamic.sha", "shader/pro_dynamic_specular.sha"]
+    },
+    {
+      "dir": "flatout2026_world",
+      "name": "4K World Textures",
+      "description": "Upscaled track textures, smoothed track props, sky, water, minimaps, particles and HUD.",
+      "paths": ["tracks/*", "global/*"]
+    },
+    {
+      "dir": "flatout2026_menu",
+      "name": "4K Menus",
+      "description": "4K menus: redrawn graphics, backgrounds up to 5120x2160 for every screen shape, a sharper intro and menu films. Run install.cmd in mods\\flatout2026_menu once: without its plugin the backgrounds are smaller.",
+      "paths": ["menu/*", "video/*", "scripts/*/careercupinfomenu.bed", "scripts/careercupinfomenu.bed"]
+    }
+  ]
+}

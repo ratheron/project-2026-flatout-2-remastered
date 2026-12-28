@@ -1,0 +1,101 @@
+# area/texture|t = has lettering (gentle), n = normal, s = strong|prompt
+city/plastered wall_grey_128x128|sw|photo of a grey rough plaster wall, fine grainy stucco, small stains
+forest/beam_txt|t|photo of a weathered metal warning sign, rusty bolts, peeling paint, blue painted steel beam
+fields/rac_basis_warehouse_walls|n|photo of light grey corrugated steel warehouse wall, trapezoidal sheet metal, dirt streaks, screws
+forest/gaspump_txt|t|photo of an old rusty red gas pump, peeling paint, rust, metal panels
+city/rac_wooden_box_big_crate|n|photo of a dark weathered wooden crate, planks with wood grain, nails, gaps
+city/styroxandstuffboxesc|t|photo of a yellow plastic wrapped package, glossy foil
+forest/spectator_stand_planks_b|n|photo of painted wooden bench planks, yellow and white peeling paint, wood grain, cracks
+city/wooden_roadblock|n|photo of a wooden road barrier, red chevron arrows painted on white boards, wood grain, scratched paint
+forest/rac_kiosk_trailer|t|photo of a red kiosk trailer, corrugated metal shutter, painted sheet metal, scratches
+racing/tool_shed2_txt|n|photo of a tool shed, painted corrugated metal with peeling green paint and rust, wooden boards, door
+arena/racingwatchtowerone|n|photo of blue painted corrugated steel panels, metal beams, scratches, dirt
+fields/market_cardboardboxes|n|photo of brown cardboard boxes, packing tape, corrugated cardboard, creases
+fields/logshed_wall|n|photo of old weathered wooden barn planks, vertical boards, wood grain, cracks
+city/shoppingcart|n|photo of a shopping cart, chrome wire grid, metal handle, plastic parts
+city/platform_ramp|n|photo of a steel loading ramp, ribbed metal, rusty edge
+fields/bighouse_door|n|photo of a dark red painted wooden door, scratched paint, wood grain
+racing/flap_with_light|n|photo of a road barrier part, red warning lamp with ribbed glass lens, grey metal, red and white stripes
+forest/metal_dark_rough|sw|photo of dark rough cast metal, grainy scale, rust specks
+city/dyn_lightpole|n|photo of weathered wood, grey metal and rusty red painted steel parts, lamp
+forest/watertower_alpha_rusty|n|photo of old wooden beams with rusty steel ladder and bolts, wood grain
+city/rac_wooden_box_a|n|photo of a light wooden crate, plywood boards with frame, nails, wood grain
+city/alpha_plantbox1_02|n|photo of a dense round green bush, small leaves
+arena/generic_metal_1|sw|photo of grey scratched galvanized metal, stains, fine scratches
+city/ticket_booth|t|photo of a yellow painted metal ticket booth, grey frame, scratches, rust
+canal/ticket_booth|t|photo of a yellow painted metal ticket booth, grey frame, scratches, rust
+fields/farm_workshop_wall|n|photo of ochre corrugated sheet metal wall, dirt, screws
+city/postbox|t|photo of a blue painted steel mailbox, rivets, scratches, chipped paint
+racing/rac_roadwork_tube|n|photo of grey plastic and metal tubes, scuffs
+city/alpha_cs_fence|n|photo of an orange plastic safety mesh fence with oval holes
+fields/metal_grey|sw|photo of dark grey rusty metal, flaking paint, pitted rust
+arena/dyn_boxes|n|photo of cardboard boxes and wooden crates, packing tape, labels
+city/bugburger_roof|n|photo of red painted roof tiles in rows, weathered
+fields/market_woodenbox|n|photo of a wooden crate with diagonal braces, boards, wood grain, nails
+fields/plasticchair|n|photo of white moulded plastic garden chair parts, scuffs, smooth plastic
+fields/plastictable|n|photo of a white round plastic garden table, scuffs, smooth plastic
+forest/spectator_stand_planks|n|photo of brown weathered wooden planks, wood grain, gaps, nails
+desert/desertgasstation_roof|sw|photo of dark roofing felt, tar paper, fine gravel
+fields/gate_driveway|n|photo of red painted metal with flaking paint and rust
+arena/scaffold_a|n|photo of yellow painted steel pipe and rusty steel, chipped paint, scratches
+city/beam|n|photo of yellow painted construction machine panels, vents, red and white warning stripes, scratches
+fields/barrels|n|photo of old steel barrels, rusty lids, coloured peeling paint
+fields/bridge_warning|t|photo of a road sign, scratched paint, bolts, metal
+fields/ground_sign_work|t|photo of a red wooden road work sign, white lettering, scratched paint
+fields/stonewall|n|photo of a dry stone wall, rough grey field stones, deep gaps, lichen
+desert/trashcan_metal|n|photo of a dark galvanized metal trash can, ribs, rust, dents
+desert/desert_overhang|n|photo of dark red wooden shingles and boards, weathered
+racing/trash_container_outer_a|n|photo of a blue grey steel trash container, welded panels, rust patches, scratches
+derby/metal_plateb|n|photo of diamond plate steel, tread pattern, scratches, dirt
+city/cableroll_full|n|photo of a wooden cable drum, planks, black cable windings
+fields/hay_bale|n|photo of a round hay bale, golden straw, single stalks
+city/gasstation_detail|n|photo of grey metal roof units, vents, ventilation grilles, rust stripe
+racing/gasbottle_3colors|n|photo of gas bottles, green yellow and red painted steel, rust, scratches
+fields/underpass_stone_fence|n|photo of wooden palisade above a rough grey stone wall, deep gaps
+forest/roadsign_1|n|photo of orange traffic lamp, concrete, weathered wood, black and yellow stripes
+fields/ranchgate|n|photo of weathered grey brown wooden boards, wood grain, rusty metal
+stunt/barrel_show_b|n|photo of painted steel barrels, blue and white stripes with peeling paint, rusty lids
+stunt/barrel_show_a|n|photo of painted steel barrels, yellow and white stripes with peeling paint, rusty lids
+city/mall_metalgrille|n|photo of blue grey metal louvres, horizontal slats
+desert/cowskeleton|n|photo of bleached cow bones and skull, cracks, pores
+racing/watertowertwo_new|n|photo of dark steel panels, ladder, rivets, scratches
+forest/rac_basic_warehouse_roof|n|photo of light grey corrugated sheet metal roof, dirt streaks
+fields/rac_basic_warehouse_roof|n|photo of light grey corrugated sheet metal roof, dirt streaks
+arena/garage_concrete_c|n|photo of concrete wall panels, fine pores, stains, joints
+forest/machineone|n|photo of yellow construction machine panels, black engine parts, vents, scratches
+canal/tyre|n|photo of a black rubber tyre, tread pattern, side wall
+desert/minecart_temp|sw|photo of dark red brown rusty iron, pitted rust
+forest/light_arrows|n|photo of electrical equipment, black casing, red and green parts, orange painted metal
+fields/light_arrows|n|photo of electrical equipment, black casing, red and green parts, orange painted metal
+city/construction_pipes|n|photo of old brass coloured concrete pipe, stains, rust streaks
+forest/ladder1|n|photo of a white painted steel ladder and diamond plate, scratches
+fields/beachoffice_boards|n|photo of light weathered wooden boards, wood grain, dark gaps
+forest/3_colours_barrel|n|photo of rusty corrugated painted steel, blue red green peeling paint
+city/newspapermachine|n|photo of a red newspaper vending box, painted metal, scratches, window
+fields/walking_bridge_wood|n|photo of brown weathered bridge planks, wood grain, cracks
+racing/rac_audience_stand_one_floor|n|photo of grey concrete floor slabs, joints, stains, ribbed edge
+canal/valve|n|photo of a round concrete drain pipe with rusty steel grille
+nascar/rac_audience_stand_one_walls|n|photo of blue corrugated sheet metal wall, door, dirt
+forest/watertower_tank_rusty|n|photo of an old wooden water tank with rusty orange metal hoops and roof
+fields/watertower_tank_rusty|n|photo of an old wooden water tank with rusty orange metal hoops and roof
+fields/watertower_alpha_rusty|n|photo of old wooden beams with rusty steel ladder and bolts, wood grain
+fields/barracks_detail|n|photo of dark metal door, wooden boards, moss, rust
+fields/watermill_a_wheel|n|photo of old dark wet wooden planks of a water wheel, wood grain, moss
+forest/plank|n|photo of light wood planks and split log ends, wood grain
+forest/gasbottle_cart|n|photo of red painted steel cart, chipped paint, rubber wheel, scratches
+fields/farmbuildingone_roof|n|photo of dark grey bitumen roof, metal ridge
+forest/tool_shed2_txt|n|photo of a tool shed, painted corrugated metal with peeling green paint and rust, wooden boards, door
+fields/lightpole_metal|n|photo of grey galvanized steel, fine spangle pattern, dirt
+racing/racingtrackbuildingtwo_roof|n|photo of a flat gravel roof with metal edges
+racing/rac_lamppost2|n|photo of grey galvanized steel lamp post parts
+racing/rac_lamppost3|n|photo of a flood light, glass lens, grey galvanized steel
+arena/rac_audience_stand_four_floor|n|photo of grey concrete floor slabs, joints, cracks, stains
+forest/nascar_stand_concrete|n|photo of concrete tiles, joints, brown stains, moss
+arena/nascar_stand_concrete|n|photo of concrete tiles, joints, brown stains
+city/traffic_light|n|photo of a yellow traffic light housing, dark round lenses, scratched paint
+fields/american_barn_door_gray|n|photo of old grey barn wood boards, wood grain, cracks, nail holes
+derby/metal_bar_a|n|photo of grey green painted steel bar, fine scratches
+fields/farmbuildingeight_roof|n|photo of grey corrugated sheet metal roof, rust, screws
+city/mall_ceiling2|n|photo of light brown wooden ceiling panels, joints, round spotlights
+derby/metal_bar_d|n|photo of rusty steel, flaking paint, pitted rust
+nascar/control_tower_balcony|n|photo of light blue grey corrugated sheet metal, gutter, dirt

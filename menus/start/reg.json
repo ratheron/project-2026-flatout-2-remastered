@@ -1,0 +1,433 @@
+{
+ "ram": {
+  "box": [
+   2540,
+   1060,
+   4460,
+   1860
+  ],
+  "p": "side view of a low long 1970s american muscle car, wrecked demolition derby race car, faded grey blue paint, dark red brown rust and burnt paint around the front wheel arch, dents, scratches, bare metal edges, dirt, rounded sloping nose with a tubular steel bull bar, torn open bonnet with engine parts sticking out, windscreen frame without glass, roll cage, steel wheels, flying low over rough asphalt, thin dust, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1600,
+  "st": 0.6,
+  "hold": 0.75,
+  "line": 0.35,
+  "bl": 3.0
+ },
+ "nose": {
+  "box": [
+   2540,
+   1160,
+   3340,
+   1800
+  ],
+  "p": "front of a low long 1970s american muscle car, wrecked demolition derby race car, faded grey blue paint, dark red brown rust and burnt paint around the front wheel arch, dents, scratches, bare metal edges, dirt, rounded sloping nose with a round steel tube bull bar, torn crumpled bonnet, engine parts, exhaust stubs, bright sparks under the front, steel wheel with worn tyre, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408
+ },
+ "fly": {
+  "box": [
+   1080,
+   780,
+   2640,
+   1700
+  ],
+  "p": "old wrecked demolition derby race car flying through the air on its side, warm off-white body with blue-black stripes, black bonnet, dents, scratches, chipped paint, rust, dirt, hand painted number 19 on the roof, roll cage, steel tube side protection bars, open radiator opening with two round headlamps, car in the air above the road, hard shadow below, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.55,
+  "hold": 0.75,
+  "line": 0.3,
+  "bl": 2.5
+ },
+ "front": {
+  "box": [
+   2140,
+   1040,
+   2680,
+   1680
+  ],
+  "p": "front end of an old wrecked demolition derby race car flying through the air on its side, warm off-white body with blue-black stripes, black bonnet, dents, scratches, chipped paint, rust, dirt, open grille with radiator, two round headlamps in square white housings, black opening frame, bent bumper beam, steel brackets, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1280
+ },
+ "a0": {
+  "box": [
+   0,
+   0,
+   1480,
+   760
+  ],
+  "p": "facade of an old concrete office building, projecting bays with slanted sides, deep window reveals, steel window frames, slightly dirty glass reflecting pale cool sky, stone ledge, concrete with fine cracks, water stains and joints, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.5,
+  "hold": 0.75,
+  "line": 0.45,
+  "le": 0.7,
+  "bl": 2.0,
+  "cl": 20.0,
+  "ck": 0.8
+ },
+ "b0": {
+  "box": [
+   0,
+   620,
+   1480,
+   1480
+  ],
+  "p": "dark stone wall band of an old city building, thin orange painted line, window with white frame, dark lower wall, road at its foot, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.5,
+  "hold": 0.65,
+  "line": 0.25,
+  "bl": 2.5
+ },
+ "c0": {
+  "box": [
+   0,
+   1300,
+   1480,
+   2160
+  ],
+  "p": "old rough asphalt road, coarse gravel grain, black tyre marks, small stones, glass splinters, long hard shadows, low evening sun, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.6,
+  "hold": 0.55,
+  "bl": 3.5,
+  "end": 0.75
+ },
+ "a1": {
+  "box": [
+   1210,
+   0,
+   2690,
+   760
+  ],
+  "p": "facade of an old concrete office building, projecting bays with slanted sides, deep window reveals, steel window frames, slightly dirty glass reflecting pale cool sky, stone ledge, concrete with fine cracks, water stains and joints, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.5,
+  "hold": 0.75,
+  "line": 0.45,
+  "le": 0.7,
+  "bl": 2.0,
+  "cl": 20.0,
+  "ck": 0.8
+ },
+ "b1": {
+  "box": [
+   1210,
+   620,
+   2690,
+   1480
+  ],
+  "p": "dark stone wall band of an old city building, thin orange painted line, wrecked old wrecked demolition derby race car flying through the air on its side, warm off-white body with blue-black stripes, black bonnet, dents, scratches, chipped paint, rust, dirt, another wrecked grey blue car behind it, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.5,
+  "hold": 0.65,
+  "line": 0.0,
+  "bl": 2.5
+ },
+ "c1": {
+  "box": [
+   1210,
+   1300,
+   2690,
+   2160
+  ],
+  "p": "old rough asphalt road, coarse gravel grain, black tyre marks, small stones, glass splinters, long hard shadows, low evening sun, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.6,
+  "hold": 0.55,
+  "bl": 3.5,
+  "end": 0.75
+ },
+ "a2": {
+  "box": [
+   2420,
+   0,
+   3900,
+   760
+  ],
+  "p": "facade of an old concrete office building, projecting bays with slanted sides, deep window reveals, steel window frames, slightly dirty glass reflecting pale cool sky, stone ledge, concrete with fine cracks, water stains and joints, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.5,
+  "hold": 0.75,
+  "line": 0.45,
+  "le": 0.7,
+  "bl": 2.0,
+  "cl": 20.0,
+  "ck": 0.8
+ },
+ "b2": {
+  "box": [
+   2420,
+   620,
+   3900,
+   1480
+  ],
+  "p": "dark stone wall band of an old city building, thin orange painted line, glass doors with metal frame, long light streaks of sparks, wrecked grey blue race car, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.5,
+  "hold": 0.65,
+  "line": 0.25,
+  "bl": 2.5
+ },
+ "c2": {
+  "box": [
+   2420,
+   1300,
+   3900,
+   2160
+  ],
+  "p": "old rough asphalt road, coarse gravel grain, black tyre marks, small stones, glass splinters, long hard shadows, low evening sun, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.6,
+  "hold": 0.55,
+  "bl": 3.5,
+  "end": 0.75
+ },
+ "a3": {
+  "box": [
+   3640,
+   0,
+   5120,
+   760
+  ],
+  "p": "facade of an old concrete office building, projecting bays with slanted sides, deep window reveals, steel window frames, slightly dirty glass reflecting pale cool sky, stone ledge, concrete with fine cracks, water stains and joints, light dust haze, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.5,
+  "hold": 0.75,
+  "line": 0.45,
+  "le": 0.7,
+  "bl": 2.0,
+  "cl": 20.0,
+  "ck": 0.8
+ },
+ "b3": {
+  "box": [
+   3640,
+   620,
+   5120,
+   1480
+  ],
+  "p": "long exposure light trails of sparks streaking through brown dust behind a speeding wrecked race car, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.5,
+  "hold": 0.65,
+  "line": 0.0,
+  "bl": 2.5
+ },
+ "c3": {
+  "box": [
+   3640,
+   1300,
+   5120,
+   2160
+  ],
+  "p": "old rough asphalt road, coarse gravel grain, black tyre marks, small stones, glass splinters, long hard shadows, low evening sun, light trails and thin dust, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.6,
+  "hold": 0.55,
+  "bl": 3.5,
+  "end": 0.75
+ },
+ "car2": {
+  "box": [
+   1660,
+   600,
+   2300,
+   1060
+  ],
+  "p": "bonnet and roof of a wrecked grey blue demolition derby car behind, crumpled sheet metal, torn edges, bent wires, scratches, dirt, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.5,
+  "hold": 0.7
+ },
+ "z_nose": {
+  "box": [
+   2520,
+   1200,
+   3320,
+   1800
+  ],
+  "p": "close photo of the front of a low long 1970s american muscle car, wrecked demolition derby race car, faded grey blue paint, dark red brown rust and burnt paint around the front wheel arch, dents, scratches, bare metal edges, dirt, rounded sloping nose, bent round steel tube bull bar, torn crumpled bonnet, engine parts, scratched bare metal, steel wheel with worn tyre, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.4,
+  "hold": 0.6,
+  "line": 0.2,
+  "bl": 2.0,
+  "end": 0.8,
+  "ll": 40.0,
+  "lk": 0.7
+ },
+ "z_door": {
+  "box": [
+   3180,
+   1160,
+   4080,
+   1720
+  ],
+  "p": "close photo of the door and cabin of a low long 1970s american muscle car, wrecked demolition derby race car, faded grey blue paint, dark red brown rust and burnt paint around the front wheel arch, dents, scratches, bare metal edges, dirt, open side window without glass, black racing seat, roll cage tubes, windscreen frame without glass, scratched door, weld seams, rust edges, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.4,
+  "hold": 0.6,
+  "line": 0.2,
+  "bl": 2.0,
+  "end": 0.8,
+  "ll": 40.0,
+  "lk": 0.7
+ },
+ "z_rear": {
+  "box": [
+   3760,
+   1140,
+   4500,
+   1760
+  ],
+  "p": "close photo of the rear wing of a low long 1970s american muscle car, wrecked demolition derby race car, faded grey blue paint, dark red brown rust and burnt paint around the front wheel arch, dents, scratches, bare metal edges, dirt, peeling white paint, steel wheel with worn tyre, thin dust, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.4,
+  "hold": 0.6,
+  "line": 0.2,
+  "bl": 2.0,
+  "end": 0.8,
+  "ll": 40.0,
+  "lk": 0.7
+ },
+ "z_bon": {
+  "box": [
+   1080,
+   800,
+   1900,
+   1440
+  ],
+  "p": "close photo of the black bonnet of an old wrecked demolition derby race car flying through the air on its side, warm off-white body with blue-black stripes, black bonnet, dents, scratches, chipped paint, rust, dirt, painted white number and white painted ornament, bolted metal plate, torn sheet metal edges, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.4,
+  "hold": 0.6,
+  "line": 0.2,
+  "bl": 2.0,
+  "end": 0.8,
+  "ll": 40.0,
+  "lk": 0.7
+ },
+ "z_roof": {
+  "box": [
+   1660,
+   920,
+   2380,
+   1500
+  ],
+  "p": "close photo of the roof of an old wrecked demolition derby race car flying through the air on its side, warm off-white body with blue-black stripes, black bonnet, dents, scratches, chipped paint, rust, dirt, painted number 19, scratched chipped paint, dents, rust, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.4,
+  "hold": 0.6,
+  "line": 0.2,
+  "bl": 2.0,
+  "end": 0.8,
+  "ll": 40.0,
+  "lk": 0.7
+ },
+ "z_front": {
+  "box": [
+   2140,
+   1040,
+   2620,
+   1680
+  ],
+  "p": "close photo of the front of an old wrecked demolition derby race car flying through the air on its side, warm off-white body with blue-black stripes, black bonnet, dents, scratches, chipped paint, rust, dirt, open grille with radiator, two round lamp holes in square white housings, bent bumper beam, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.4,
+  "hold": 0.6,
+  "line": 0.2,
+  "bl": 2.0,
+  "end": 0.8,
+  "ll": 40.0,
+  "lk": 0.7
+ },
+ "z_side": {
+  "box": [
+   1460,
+   1300,
+   2440,
+   1720
+  ],
+  "p": "close photo of the side of an old wrecked demolition derby race car flying through the air on its side, warm off-white body with blue-black stripes, black bonnet, dents, scratches, chipped paint, rust, dirt, steel side protection bar, open side windows without glass, underside, hard shadow on the road below, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.4,
+  "hold": 0.6,
+  "line": 0.2,
+  "bl": 2.0,
+  "end": 0.8,
+  "ll": 40.0,
+  "lk": 0.7
+ },
+ "arch": {
+  "box": [
+   3780,
+   1330,
+   4340,
+   1760
+  ],
+  "p": "close photo of the rear wheel in the dark wheel arch of a low long 1970s american muscle car, wrecked demolition derby race car, faded grey blue paint, dark red brown rust and burnt paint around the front wheel arch, dents, scratches, bare metal edges, dirt, peeling white paint, spinning steel wheel with worn tyre, deep black shadow in the wheel arch, thin dust, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.5,
+  "hold": 0.6,
+  "line": 0.2,
+  "bl": 2.5,
+  "end": 0.8,
+  "ll": 40.0,
+  "lk": 0.7
+ },
+ "cab": {
+  "box": [
+   3250,
+   1132,
+   3730,
+   1402
+  ],
+  "p": "photo of a young man with a buzz cut, black t-shirt and thin gold chain driving a wrecked demolition derby race car, both hands on the black steering wheel, seen through the open side window, black racing seat, roll cage tube, dark dusty cabin, warm side light, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1536,
+  "st": 0.3,
+  "hold": 0.75,
+  "line": 0.0,
+  "bl": 1.0,
+  "end": 0.9,
+  "ll": 14.0,
+  "lk": 0.8,
+  "cl": 8.0,
+  "ck": 0.8
+ },
+ "seam": {
+  "box": [
+   520,
+   1440,
+   1760,
+   2160
+  ],
+  "p": "old rough asphalt road, even coarse gravel grain, small stones, soft edge of a long shadow, low evening sun, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.62,
+  "hold": 0.5,
+  "bl": 9.0,
+  "end": 0.6,
+  "ll": 70.0,
+  "lk": 0.9,
+  "cl": 40.0,
+  "ck": 0.9
+ },
+ "seam2": {
+  "box": [
+   520,
+   1440,
+   1760,
+   2160
+  ],
+  "p": "old rough asphalt road surface, uniform grain, soft edge of a long shadow, low evening sun, RAW photo, warm low evening light, brown dusty air, fine detail, film grain",
+  "size": 1408,
+  "st": 0.48,
+  "hold": 0.62,
+  "bl": 9.0,
+  "end": 0.6,
+  "ll": 70.0,
+  "lk": 0.9,
+  "cl": 40.0,
+  "ck": 0.9
+ }
+}

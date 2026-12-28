@@ -1,0 +1,26 @@
+{
+  "_comment": [
+    "Career loading screens, data/menu/loading_ai1-7*.tga: scripts/loading-screens.ps1 puts each driver's",
+    "cut-out full-body picture (driver, {name}) over the hand-made 21:9 background (background, {n} = slot)",
+    "and cuts every size the game and Zoom use from that one picture, centred: variants (aspect; size when it",
+    "is scaled, else the crop's own pixels). The plain 4:3 file is loaded by the game itself and stays at its",
+    "original 1024x768 (bigger menu .tga files crash or render as stripes); the others come from Zoom.",
+    "slots: who is in loading_ai1..7 (the game's own names; the blonde is Sally).",
+    "frame: where the face goes, as in the original screens (measured on Jack's and Sally's, averaged), in",
+    "fractions of the 4:3 middle of the picture: eyes and mouth of its height, face_x of its width. The face's",
+    "eyes, mouth and middle in the driver picture are the heads entries of docs/menu-portraits.json.",
+    "The game writes the driver's name at 47% across, 29% down, and a short bio from 42% down, right of the face",
+    "(data/scripts/loadingscreens/ai1.bed); 'loading' at 80% and the bar at 86-93%. No tip panel on these."
+  ],
+  "background": "data/drivers/loading/loading_ai{n}_*.png",
+  "driver": "data/drivers/portraits/{name}_game.png",
+  "slots": ["jack_benton", "katie_jackson", "sofia_martinez", "sally_taylor", "jason_walker", "ray_carter", "frank_malcov"],
+  "frame": { "eyes": 0.407, "mouth": 0.566, "face_x": 0.30 },
+  "variants": [
+    { "suffix": "", "aspect": [4, 3], "size": [1024, 768] },
+    { "suffix": "_169", "aspect": [16, 9] },
+    { "suffix": "_1610", "aspect": [16, 10] },
+    { "suffix": "_219", "aspect": [64, 27] },
+    { "suffix": "_720", "aspect": [16, 9], "size": [1280, 720] }
+  ]
+}

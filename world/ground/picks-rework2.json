@@ -1,0 +1,44 @@
+{
+ "9A28BA97E654": {
+  "name": "basketball_scores",
+  "area": "stunt",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "A8D5F2472137": {
+  "name": "cone",
+  "area": "arena",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "1FAFE5227D0C": {
+  "name": "rac_startgate",
+  "area": "racing",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "78E62A579B7D": {
+  "name": "stoning_signs",
+  "area": "stunt",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ },
+ "CA09834A9C7C": {
+  "name": "traffic_light",
+  "area": "desert",
+  "pick": "redo",
+  "checked": true,
+  "remark": "The quality of new is good, but if you look closely, the caps/sun shade are slightly angled, not straight. FIx this. "
+ },
+ "41FDD0164110": {
+  "name": "yard_sign",
+  "area": "stunt",
+  "pick": "a",
+  "checked": true,
+  "remark": ""
+ }
+}

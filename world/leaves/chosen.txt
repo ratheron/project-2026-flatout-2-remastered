@@ -1,0 +1,15 @@
+forest alpha_treebranch calm
+fields alpha_treebranch w10
+racing alpha_treebranch w10
+arena alpha_treebranch w10
+canal alpha_treebranch calm
+desert alpha_treebranch calm
+stunt alpha_spuce_branch w12
+desert alpha_bushbranch w12
+fields alpha_bushbranch w10
+racing alpha_bushbranch w12
+derby alpha_bushbranch w10
+forest alpha_bushbranch w10
+fields alpha_forestwall w10
+forest alpha_forestwall w10
+arena alpha_forestwall w10
