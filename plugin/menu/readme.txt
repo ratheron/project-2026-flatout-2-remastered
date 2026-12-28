@@ -3,7 +3,8 @@
 4K menus, redrawn for today's screens: backgrounds up to 5120x2160 pixels for
 16:9, 16:10, 21:9 and 4:3, sharp icons, maps and pictures, and a sharper intro,
 menu films and cup films. The cars in the garage are no longer stretched on wide
-screens. Driver portraits and the choice of your driver are not in this mod.
+screens, and with the mod 4K Cars they wear its sharp paint there too. Driver
+portraits and the choice of your driver are not in this mod.
 
 
 INSTALL

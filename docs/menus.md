@@ -37,6 +37,8 @@ took them: [`menus/track-shots/README.md`](../menus/track-shots/README.md). Then
 ## Films (`menus/films`)
 
 1. `ffmpeg` cuts the film into lossless pieces, SeedVR2 enlarges them (`full.sh` menu film and flag, `intro.sh` intro).
+   The four cup films `cong[a-d]inl` were made the way of the intro, at 25 frames per second. In classes 2 and 3 noise of the original's
+   compression became teeth on the cup's edge: the source was smoothed first, then `edges.py` smoothed the edge along its own direction.
 2. The game plays VP3.1 in an AVI file. `vp31enc.c` writes that with libtheora's VP3 mode: `gcc -O2 vp31enc.c -ltheoraenc -ltheoradec -logg`.
    Tested up to 1920 x 1440. At quality 36 fast scenes smear, at 48 they do not.
 3. The sound is the original one.

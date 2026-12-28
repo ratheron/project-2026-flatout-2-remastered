@@ -17,8 +17,8 @@ them from your own copy of the game.**
 |---|---|---|---|
 | [4K World Textures](https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946) | 1.0 | all tracks and arenas, skies, skylines, race display | [docs/world.md](docs/world.md) |
 | [4K Cars](https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848) | 1.0 | every paint job, clean and wrecked, relief, round wheels | [docs/cars.md](docs/cars.md) |
-| [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.0.1 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
-| [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.0 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |
+| [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.0.2 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
+| [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.1 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |
 | [Online Multiplayer over Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862544616) | 1.2.1 | the Online button works again, up to 8 players | [plugin/](plugin/README.md) |
 | [Split Screen for 2 to 4 Players](https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030) | 1.1.1 | races, arenas and derbies on one PC | [plugin/](plugin/README.md) |
 | [Free-Look Camera](https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243) | 1.1 | look around the car with the stick or the mouse | [plugin/](plugin/README.md) |
@@ -75,7 +75,7 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 
 - The exe is not large address aware: a race has to stay below 2 GB.
 - A BFS archive must stay below 4 GB, and its size must not be a multiple of 131,072 bytes ("BFS: Fatal read I/O error (38)").
-- The menu reads backgrounds into a buffer of 3.75 MiB; more ends with "BFS: Fatal I/O error (998)". Car pictures in the garage must not be larger than 1024 x 1024.
+- The menu reads backgrounds into a buffer of 3.75 MiB; more ends with "BFS: Fatal I/O error (998)". Car pictures in the garage must not be larger than 1024 x 1024; `fo2_menu.asi` goes round both.
 - Alpha is often gloss or a mask, not transparency. Scale colour and alpha apart (texconv `-sepalpha`), or small levels turn black.
 - Smooth pictures like skies need dithering in DXT1, or you see bands.
 - Of a driver model only the first surface is drawn, up to 65,535 points and triangles. The point colours hold bones and weights.
@@ -89,9 +89,8 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 
 - **World:** grass, fuller trees and relief for the forest, then plants for fields, racing and desert ([plants/](plants/README.md)); later short grass on the lawns
   of the stunts, the dirt arenas and the canal. The package is then called "4K World Textures & Sprites".
-  Dark edges around some particles. The cube maps for reflections are still the small original ones.
+  Dark edges around some particles. The game shrinks every reflection to 128 x 128 when loading; a plugin for sharper ones is in work.
 - **Menus:** new track pictures once the plants are in. Forest and desert still use the game's own tournament pictures.
-  Still in low resolution: the film of the cup final and the backgrounds of the radio.
 - **Cars:** damaged opponents' cars 41 to 43 have no relief. Rounder bodies would need new `crash.dat` data. Big hair against car roofs is checked on 4 of 46 cars.
 - **Drivers:** some pictures for cups and standings are built but not yet seen in a real career.
 - **Online:** test kick and ban, and version 1.2.1, with two real Steam accounts; more than two players over Steam.

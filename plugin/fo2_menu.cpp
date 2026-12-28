@@ -69,6 +69,12 @@ static const unsigned VA_CALL_START  = 0x4a3cad, VA_START       = 0x4a3d40;     
 static const unsigned VA_READ        = 0x4a3e2c, GAME_BUFFER    = 0x3C0000;         // ebx = menu backgrounds (+0x28 the buffer), ecx = the open file
 static const unsigned VA_CALL_BAR    = 0x460314, VA_TEXTURE     = 0x54d8d0;         // the box with the song title: loads data/menu/musicbar
 static const unsigned VA_BAR_SIZE    = 0x460407, VA_EXISTS      = 0x54d6f0;         // its size in pixels becomes its size on the screen; is there such a picture (esi = path)
+static const unsigned VA_CAR_NAME    = 0x4a460c, VA_CAR_FORMAT  = 0x6715c0;         // garage and car choice: push "data/menu/cars/car_%i/skin%i.dds"
+static const unsigned VA_CAR_READ    = 0x4a4711, CAR_BUFFER     = 1398256;          // ebp+0x20 the buffer for the car's paint, esi+0x20 the open file; every paint of the game has this size
+static const unsigned VA_CAR_POLL    = 0x4a49ee, VA_CAR_POLL2 = 0x4a4946, VT_ARCHIVE_FILE = 0x67baa8;         // "has it been read?"; the table of methods of a file in an archive (+0x4070 packed, +0x4074 packed size)
+static const unsigned VA_Z_START = 0x5f7fe0, VA_Z_RUN = 0x5f8000, VA_Z_END = 0x5f7e90, VA_Z_VERSION = 0x67bb48;   // the game's zlib
+static const unsigned VA_LENS        = 0x4aca92, VA_LENS_FN     = 0x551970;         // every frame: call that makes the frustum of the menu's 3D car
+static const unsigned VA_SCENE       = 0x4acac7, VA_SCENE_FN = 0x4cbd10, VA_FRUSTUM = 0x4cbdfd, VA_FRUSTUM_FN = 0x5920b0;   // the menu draws its scene; in there the frustum is made again
 static const unsigned VA_CALL_POLL1  = 0x4a6410, VA_CALL_POLL2  = 0x4a9399, VA_POLL = 0x4a3cc0;   // edi = menu background
 
 // ---- the half pixel --------------------------------------------------------
@@ -195,7 +201,7 @@ static const char* wanted(const unsigned char* bg) { return *(const unsigned*)(b
 
 extern "C" {
     void *g_loadFile, *g_loadMemory, *g_tiles, *g_start, *g_poll; unsigned char* g_bg;
-    void load_file(); void load_memory(); void tiles(); void start(); void poll(); void room(); void bar_load(); void bar_size();
+    void load_file(); void load_memory(); void tiles(); void start(); void poll(); void room(); void bar_load(); void bar_size(); void car_room(); void car_poll(); void menu_lens(); void menu_scene(); void scene_frustum();
 }
 extern "C" __attribute__((force_align_arg_pointer)) int __cdecl file_wanted(const char* path, Image* img) {
     int w, h; if (!path || !img || !screen(&w, &h)) return 0;
@@ -281,6 +287,105 @@ static void sharp_bar() {
     g_texture = va(VA_TEXTURE); g_exists = va(VA_EXISTS); g_barLike[0x38 / 4] = 512; g_barLike[0x3c / 4] = 64;
     unsigned char call[6] = { 0xE8, 0, 0, 0, 0, 0x90 }; *(int*)(call + 1) = (int)((unsigned char*)bar_size - (p + 5));
     if (write_code(p, call, sizeof call)) put_call(VA_CALL_BAR, (void*)bar_load);
+}
+
+// The cars in the garage and in the car choice have their own paint files, byte for byte the ones of the races. With 4K Cars
+// ticked the garage takes the race's paint, and the buffer grows to the file.
+extern "C" { static const char CAR_PAINT[] = "data/cars/car_%i/skin%i.dds"; }
+// The garage reads the file as it lies in the archive, without unpacking it (its own pictures lie there unpacked).
+// A packed paint is therefore read into a buffer of its own and unpacked by a thread; the garage waits for both.
+struct CarJob { unsigned char *packed, *out; unsigned have, size; volatile LONG done; bool started, good; CarJob* next; };
+static CarJob *g_car, *g_car_old;
+static void* __cdecl z_new(void*, unsigned n, unsigned size) { return calloc(n, size); }
+static void __cdecl z_free(void*, void* p) { free(p); }
+static __attribute__((force_align_arg_pointer)) DWORD WINAPI unpack_car(void* arg) {
+    CarJob* j = (CarJob*)arg; unsigned z[14] = { (unsigned)j->packed, j->have, 0, (unsigned)j->out, j->size, 0, 0, 0, (unsigned)z_new, (unsigned)z_free };   // zlib's z_stream
+    if (((int(__cdecl*)(void*, const char*, int))va(VA_Z_START))(z, (const char*)va(VA_Z_VERSION), sizeof z) == 0) {
+        j->good = ((int(__cdecl*)(void*, int))va(VA_Z_RUN))(z, 4) == 1 && z[5] == j->size; ((int(__cdecl*)(void*))va(VA_Z_END))(z);
+    }
+    InterlockedExchange(&j->done, 1); return 0;
+}
+static void game_delete(void* p) { if (p) ((void(__cdecl*)(void*))va(VA_DELETE))(p); }
+static void forget_cars() {                            // the player went on to another car before this one was ready
+    if (g_car) { g_car->next = g_car_old; g_car_old = g_car; g_car = NULL; }
+    for (CarJob** p = &g_car_old; *p; ) {
+        CarJob* j = *p; if (j->started && !j->done) { p = &j->next; continue; }
+        *p = j->next; free(j->packed); game_delete(j->out); free(j);
+    }
+}
+extern "C" __attribute__((force_align_arg_pointer)) void* __cdecl make_car_room(void** buffer, unsigned char* file, unsigned* length) {
+    forget_cars();
+    unsigned n = ((unsigned(__thiscall*)(void*))(*(void***)file)[7])(file); bool packed = *(unsigned char**)file == va(VT_ARCHIVE_FILE) && file[0x4070];
+    if (n == 0xffffffff || (!packed && n <= CAR_BUFFER)) return *buffer;
+    void* px = ((void*(__cdecl*)(size_t))va(VA_NEW))(n + 4096);
+    if (!packed && px) { game_delete(*buffer); return *buffer = px; }
+    CarJob* j = (CarJob*)calloc(1, sizeof(CarJob)); if (!j) { game_delete(px); *length = 128; return *buffer; } j->out = (unsigned char*)px; j->size = n; j->have = *(unsigned*)(file + 0x4074); g_car = j;
+    if (packed && px) j->packed = (unsigned char*)malloc(j->have + 4096);
+    if (!j->packed) { logln("no memory for a car's paint of %u bytes", n); j->started = true; j->done = 1; *length = 128; return *buffer; }
+    *length = j->have; return j->packed;
+}
+extern "C" __attribute__((force_align_arg_pointer)) int __cdecl car_ready(void* file, unsigned char* garage) {
+    void** buffer = (void**)(garage + 0x20);
+    if (!(((unsigned(__thiscall*)(void*))(*(void***)file)[12])(file) & 0xff)) return 0;
+    CarJob* j = g_car; if (!j || (*(int*)(garage + 0x1eb8) == 1 && *(int*)(garage + 0x1ebc) == 1)) return 1;           // 1, 1: that was the car's shape, its paint comes next
+    if (!j->started) {
+        j->started = true; HANDLE t = CreateThread(NULL, 0, unpack_car, j, 0, NULL); if (t) CloseHandle(t); else unpack_car(j);
+    }
+    if (!j->done) return 0;
+    if (j->good) { game_delete(*buffer); *buffer = j->out; j->out = NULL; }
+    else {                                             // a small grey picture; the game stops with a message if it gets none
+        logln("a car's paint could not be unpacked (%u of %u bytes)", j->have, j->size);
+        unsigned* d = (unsigned*)*buffer; memset(d, 0, 136); d[0] = 0x20534444; d[1] = 124; d[2] = 0x81007; d[3] = d[4] = 4; d[5] = 8; d[19] = 32; d[20] = 4; d[21] = 0x31545844; d[27] = 0x1000; d[32] = 0x84108410;
+    }
+    free(j->packed); j->packed = NULL; game_delete(j->out); free(j); g_car = NULL; return 1;
+}
+asm(".globl _car_room\n_car_room:\n"                   // instead of: movl 0x20(%ebp), %eax; movl $1, 0x18(%ebp); 4(%esp): how much to read, 0: all
+    "  pushal\n  leal 36(%esp), %eax\n  pushl %eax\n  pushl 0x20(%esi)\n  leal 0x20(%ebp), %eax\n  pushl %eax\n  call _make_car_room\n  addl $12, %esp\n  movl %eax, 28(%esp)\n  popal\n"
+    "  movl $1, 0x18(%ebp)\n  ret\n"
+    ".globl _car_poll\n_car_poll:\n"                   // instead of: movl (%ecx), %edx or %eax; call *0x30(...); ebx: the garage
+    "  pushl %ebx\n  pushl %ecx\n  call _car_ready\n  addl $8, %esp\n  ret\n");
+static bool sharp_cars_ticked() {
+    char path[2 * MAX_PATH], line[MAX_PATH]; snprintf(path, sizeof path, "%sfilesystem", g_dir); FILE* f = fopen(path, "r"); if (!f) return false; bool yes = false;
+    while (fgets(line, sizeof line, f)) { line[strcspn(line, "\r\n")] = 0; if (strstr(line, "flatout2026_cars")) { snprintf(path, sizeof path, "%s%s", line[1] == ':' ? "" : g_dir, line); yes = yes || file_there(path); } }
+    fclose(f); return yes;
+}
+static void sharp_cars() {
+    if (!sharp_cars_ticked()) return;
+    static const unsigned char now[] = { 0x8B,0x45,0x20, 0xC7,0x45,0x18, 1,0,0,0, 0x8B,0x4E,0x20 }, poll[] = { 0x8B,0x11, 0x8D,0xB3, 0x90,0x1E,0,0, 0xFF,0x52,0x30 }, poll2[] = { 0x8B,0x01, 0x8D,0xB3, 0x90,0x1E,0,0, 0xFF,0x50,0x30 };
+    unsigned char *p = va(VA_CAR_READ), *q = va(VA_CAR_NAME), *w = va(VA_CAR_POLL), *w2 = va(VA_CAR_POLL2);
+    if (memcmp(p, now, sizeof now) || memcmp(w, poll, sizeof poll) || memcmp(w2, poll2, sizeof poll2) || *q != 0x68 || *(unsigned char**)(q + 1) != va(VA_CAR_FORMAT)) { logln("unexpected bytes at 0x%x (other game build?): the cars in the garage stay the game's own", VA_CAR_READ); return; }
+    unsigned char call[10] = { 0xE8, 0, 0, 0, 0, 0x90, 0x90, 0x90, 0x90, 0x90 }; *(int*)(call + 1) = (int)((unsigned char*)car_room - (p + 5)); const char* name = CAR_PAINT;
+    unsigned char wait[11] = { 0x8D,0xB3, 0x90,0x1E,0,0, 0xE8 }; *(int*)(wait + 7) = (int)((unsigned char*)car_poll - (w + 11));
+    unsigned char wait2[11]; memcpy(wait2, wait, 11); *(int*)(wait2 + 7) = (int)((unsigned char*)car_poll - (w2 + 11));
+    if (write_code(p, call, sizeof call) && write_code(w, wait, sizeof wait) && write_code(w2, wait2, sizeof wait2) && write_code(q + 1, &name, 4)) logln("garage: the cars wear the race's paint");
+}
+
+// ---- the menu's 3D car is drawn for a 4:3 screen and then stretched --------
+static bool g_in_menu; static float* g_car_place;
+extern "C" { unsigned g_lens_eax, g_lens_ret, g_lens_fn, g_scene_ret, g_scene_fn, g_scene2_fn; }
+extern "C" __attribute__((force_align_arg_pointer)) void __cdecl true_lens(unsigned char* camera, unsigned char* device, float* car) {                        // car: menu + 0x500, where the menu puts it
+    g_car_place = car; float *f = (float*)(camera + 0xf0), *m = (float*)(camera + 0x40);                        // f: left, right, bottom, top, near, far; m: the camera's right, up, forward, place
+    int w = *(int*)(device + 8), h = *(int*)(device + 12); if (h <= 0 || w * 3 <= h * 4) return;   // 4:3 and narrower: as the game draws it
+    float half = f[1], k = f[3] * w / (half * h); if (!(half > 0 && k > 0.5f && k < 6)) return;   // k: how much too wide the car is (its surface is 5:4); the height stays
+    float d[3] = { car[0] - m[12], car[1] - m[13], car[2] - m[14] }, x = d[0] * m[0] + d[1] * m[1] + d[2] * m[2], z = d[0] * m[8] + d[1] * m[9] + d[2] * m[10];
+    float place = z > 0.5f ? x * f[4] / (z * half) : 0; place = place > 1 ? 1 : place < -1 ? -1 : place;           // where on the screen: -1 left edge, 1 right edge; it stays there
+    float shift = half * place * (1 - k); f[0] = -half * k + shift; f[1] = half * k + shift;
+    static int said; if (said != w * 10000 + h) { said = w * 10000 + h; logln("menu car: %d x %d, no longer drawn %.2f times too wide", w, h, k); }
+}
+extern "C" void __cdecl in_menu(int on) { g_in_menu = on != 0; }
+extern "C" __attribute__((force_align_arg_pointer)) void __cdecl scene_lens(unsigned char* camera, unsigned char* device) { if (g_in_menu) true_lens(camera, device, g_car_place); }
+asm(".globl _menu_lens\n_menu_lens:\n"                 // eax: the frustum, esi: the device, ebx: the menu + 0x5a8, four values on the stack
+    "  movl %eax, _g_lens_eax\n  popl _g_lens_ret\n  call *_g_lens_fn\n  pushal\n  leal -0xa8(%ebx), %eax\n  pushl %eax\n  pushl %esi\n  movl _g_lens_eax, %eax\n  subl $0xf0, %eax\n  pushl %eax\n  call _true_lens\n  addl $12, %esp\n  popal\n  jmp *_g_lens_ret\n"
+    ".globl _menu_scene\n_menu_scene:\n"               // the menu draws its scene with the function that also draws the race
+    "  popl _g_scene_ret\n  pushal\n  pushl $1\n  call _in_menu\n  addl $4, %esp\n  popal\n  call *_g_scene_fn\n  pushal\n  pushl $0\n  call _in_menu\n  addl $4, %esp\n  popal\n  jmp *_g_scene_ret\n"
+    ".globl _scene_frustum\n_scene_frustum:\n"         // ebp: the camera, edi: the device; this function has made the frustum again
+    "  pushal\n  pushl %edi\n  pushl %ebp\n  call _scene_lens\n  addl $8, %esp\n  popal\n  jmp *_g_scene2_fn\n");
+static bool calls_to(unsigned at, unsigned to) { unsigned char* p = va(at); return *p == 0xE8 && p + 5 + *(int*)(p + 1) == va(to); }
+static void turn_call(unsigned at, void* to) { unsigned char* p = va(at); int d = (int)((unsigned char*)to - (p + 5)); write_code(p + 1, &d, 4); }
+static void true_cars() {
+    if (!calls_to(VA_LENS, VA_LENS_FN) || !calls_to(VA_SCENE, VA_SCENE_FN) || !calls_to(VA_FRUSTUM, VA_FRUSTUM_FN)) { logln("unexpected bytes at 0x%x (other game build?): the menu's cars stay stretched", VA_LENS); return; }
+    g_lens_fn = (unsigned)va(VA_LENS_FN); g_scene_fn = (unsigned)va(VA_SCENE_FN); g_scene2_fn = (unsigned)va(VA_FRUSTUM_FN);
+    turn_call(VA_LENS, (void*)menu_lens); turn_call(VA_SCENE, (void*)menu_scene); turn_call(VA_FRUSTUM, (void*)scene_frustum);
 }
 
 // Pauses every other thread; busy: one of them is inside the code from lo to hi right now.
@@ -371,7 +476,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
         for (const char* item : ITEMS) if (update_runs(inst, item)) return TRUE;      // the Workshop folder has a newer version
         update_folder(inst, g_dir);
         char log[MAX_PATH + 16]; snprintf(log, sizeof log, "%sfo2_menu.log", g_dir); DeleteFileA(log);
-        guard_buffer(); sharp_bar();
+        guard_buffer(); sharp_bar(); sharp_cars(); true_cars();
         if (!find_pictures()) { logln("no pictures: nothing changed"); return TRUE; }
         if (!take_calls()) return TRUE;
         if (!take_main(tell_scripts, NULL)) logln("menu scripts: another plugin's change is in the way");
