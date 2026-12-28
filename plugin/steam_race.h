@@ -6,6 +6,10 @@
 //   - The race is over as soon as everybody is finished, wrecked or gone. Then every PC shows the results and the way back to the lobby. The game looks at its
 //     list only when somebody arrives or drops out, and it hears about the drivers of its own PC through the network. If that word is held up, the list is
 //     complete, and there is still only "watch race". So this looks at the list itself. Each PC for its own list.
+//   - Nobody drives any more but computer drivers: the game would wait for them, without a limit as long as none of them has arrived. Now they are out a few seconds
+//     after the last player: 5, and 15 if a player has arrived, for those who are close behind. The game does it itself with everybody who is still on the way 60 seconds
+//     after the first one has arrived (in a derby: when the time is up), and this only moves its limit. So no times are made up, and the others hear of it as always.
+//     The host's game alone does that. As long as a player drives, on whichever PC, nothing changes.
 #pragma once
 
 static const unsigned VA_COUNTS = 0x4de6e4, VA_LIMIT = 0x4de8bc;       // where the 10 seconds begin; where they are asked for
@@ -23,16 +27,26 @@ static const unsigned G_RACE = 0x9b8;                           // game: the rac
 static const unsigned VA_LIST = 0x8da5d0, LIST_RACE = 0x66e3b4, LIST_DERBY = 0x66e1a0;
 static const unsigned L_FIRST = 0x8, L_RUNS = 0x18, L_LOOK = 0x28;               // list: entries (begin, end); the race runs; somebody has arrived or dropped out: look whether that was the last one
 static const unsigned E_DRIVER = 0x4, IS_FINISHED = 0x14, IS_OUT = 0x18, IS_GONE = 0x20;      // entry: his place among all drivers of the race; its functions
-static bool g_endWorks;
-static bool over_for(u8* e) { return (method(e, IS_FINISHED) | method(e, IS_OUT) | method(e, IS_GONE)) & 0xff; }
+static const unsigned L_TIME = 0x24, L_LIMIT = 0x2c;             // list: time of the race in ms; when it ends for everybody who is still driving, -1: never
+static bool g_endWorks, g_limitWorks;
+static bool says(u8* e, unsigned what) { return method(e, what) & 0xff; }
+static bool over_for(u8* e) { return says(e, IS_FINISHED) || says(e, IS_OUT) || says(e, IS_GONE); }
 
 static void look_at_list() {                                    // every frame of a race
-    static DWORD done; u8 *g = B_GAME, *race = g ? PTR(g, G_RACE) : NULL, *l = *(u8**)va(VA_LIST);
-    if (!g_endWorks || !race || !l || U32(g, G_MODE) != MODE_NET || (U32(l, 0) != num(va(LIST_RACE)) && U32(l, 0) != num(va(LIST_DERBY))) || !U32(l, L_RUNS)) { done = 0; return; }
-    u8 **e = (u8**)PTR(l, L_FIRST), **end = (u8**)PTR(l, L_FIRST + 4); int all = (int)(end - e), over = 0;
+    static DWORD done, alone; u8 *g = B_GAME, *race = g ? PTR(g, G_RACE) : NULL, *l = *(u8**)va(VA_LIST);
+    if (!g_endWorks || !race || !l || U32(g, G_MODE) != MODE_NET || (U32(l, 0) != num(va(LIST_RACE)) && U32(l, 0) != num(va(LIST_DERBY))) || !U32(l, L_RUNS)) { done = alone = 0; return; }
+    u8 **e = (u8**)PTR(l, L_FIRST), **end = (u8**)PTR(l, L_FIRST + 4); int all = (int)(end - e), over = 0, people = 0, driving = 0, arrived = 0, bots = 0;
     if (all < 1 || all > (int)(PTR(race, R_PLAYERS + 4) - PTR(race, R_PLAYERS)) / 4) return;
-    for (; e < end; e++) over += over_for(*e);
-    DWORD now = GetTickCount() | 1; if (over < all) { done = 0; return; }
+    for (; e < end; e++) {
+        unsigned at = U32(*e, E_DRIVER); if (at >= (unsigned)all || at >= BOT_PLACES) return;
+        bool o = over_for(*e), bot = U32(g, G_TABLE + at * T_SIZE + T_TYPE) == T_COMPUTER; over += o;
+        if (bot) bots += !o; else { people++; driving += !o; arrived += says(*e, IS_FINISHED); }
+    }
+    DWORD now = GetTickCount() | 1; int time = (int)U32(l, L_TIME), limit = (int)U32(l, L_LIMIT);
+    if (!g_limitWorks || !is_host() || !bots || !people || driving || time <= 0) alone = 0;
+    else if (!alone) alone = now;
+    else if (now - alone > (arrived ? 15000u : 5000u) && (limit == -1 || limit > time)) { U32(l, L_LIMIT) = (unsigned)time; logln("race: no player is driving any more, so it ends for the %d computer drivers still on the way", bots); }
+    if (over < all) { done = 0; return; }
     if (!done) done = now;
     else if (now - done > 1000 && !U32(l, L_LOOK)) { U32(l, L_LOOK) = 1; done = now; logln("race: all %d drivers are finished or out, but the game had not noticed: the results come now", all); }
 }
@@ -41,4 +55,7 @@ static void take_end() {
         { 0x47a1f0, { 0x8B, 0x4F, 0x0C, 0x53 } }, { LIST_RACE + 0x20, { 0x40, 0xD5, 0x47, 0x00 } }, { LIST_DERBY + 0x20, { 0xE0, 0xB2, 0x47, 0x00 } } };
     g_endWorks = true; for (auto& c : CODE) g_endWorks = g_endWorks && !memcmp(va(c.at), c.is, 4);
     if (!g_endWorks) logln("the end of a network race stays as the game has it: other code than expected");
+    static const struct { unsigned at; u8 is[6]; } LIMIT[] = { { 0x47d0f8, { 0x8B, 0x78, 0x2C, 0x83, 0xFF, 0xFF } }, { 0x47d100, { 0x39, 0x7C, 0x24, 0x3C, 0x7C, 0x58 } }, { 0x47acb5, { 0x8B, 0x41, 0x2C, 0x83, 0xF8, 0xFF } } };
+    g_limitWorks = g_endWorks; for (auto& c : LIMIT) g_limitWorks = g_limitWorks && !memcmp(va(c.at), c.is, 6);
+    if (g_endWorks && !g_limitWorks) logln("computer drivers drive on when all players are out: other code than expected");
 }
