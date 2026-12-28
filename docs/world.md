@@ -1,4 +1,4 @@
-# 4K World Textures
+# 4K World Textures & Sprites
 
 **Changes:** the pictures of all tracks, arenas and stunts, skies and skylines, water, smoke, minimaps and the race display; barrels, tanks,
 tyre stacks and pipes are round. Roads, obstacles and driving stay the same.

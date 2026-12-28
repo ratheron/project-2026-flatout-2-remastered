@@ -35,7 +35,7 @@
     },
     {
       "dir": "flatout2026_world",
-      "name": "4K World Textures",
+      "name": "4K World Textures & Sprites",
       "description": "Upscaled track textures, smoothed track props, sky, water, minimaps, particles and HUD.",
       "paths": ["tracks/*", "global/*"]
     },
