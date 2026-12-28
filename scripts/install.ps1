@@ -13,6 +13,9 @@
     - under 4 GB (BFS offsets are 32 bit)
     - no menu background above 3.75 MiB: the game reads data/menu/*.tga into a buffer of that size and
       stops with the same error (998). Loading screens (loading_*) are read another way, any size.
+    - no loading_default*.tga in the archive: the game stores this picture as DXT1, whose sides must be
+      multiples of 4. Ours for 16:9 is 1520x855; the game got no texture and ended when the main menu opened.
+      The plugin loads the large ones from menu-pictures; without it the game shows its own.
   The raw pictures under assets\data (.png, .svg, ...) are packed as well, on purpose,
   although the game reads none of them.
   Files in assets\mods\<dir>\ go next to the part's archive (not into it): the large
@@ -48,6 +51,7 @@ foreach ($src in $sources) {
     if (-not (Test-Path $src)) { continue }
     Get-ChildItem $src -Recurse -File | ForEach-Object {
         $rel = $_.FullName.Substring($src.Length + 1).Replace('\', '/')
+        if ($rel -like 'menu/loading_default*.tga') { return }      # only beside the archive (menu-pictures), see the top
         $owner = $null
         foreach ($p in $allParts) { foreach ($pat in $p.paths) { if ($rel -like $pat) { $owner = $p.dir; break } }; if ($owner) { break } }
         if (-not $owner) { throw "no part in docs\parts.json takes data/$rel" }

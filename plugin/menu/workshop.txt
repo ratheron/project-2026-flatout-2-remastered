@@ -16,7 +16,7 @@
 [*]Start the FlatOut 2 [b]Mod Manager[/b], tick this mod and save.
 [*]Run [b]install.cmd[/b] once: in Steam, right-click FlatOut 2 > Manage > Browse local files. Open [b]mods[/b], then [b]flatout2026_menu[/b], and double-click [b]install.cmd[/b]. Close the game first.
 [/olist]
-The second step adds a small plugin. The game itself can only read small backgrounds; the plugin shows the large ones. Without it everything works, but the backgrounds are less sharp, and most of them are stretched on wide screens, like the cars in the garage.
+The second step adds a small plugin. The game itself can only read small backgrounds; the plugin shows the large ones. Without it the backgrounds are less sharp, and most of them are stretched on wide screens, like the cars in the garage.
 
 Updates install themselves the next time you start the game.
 

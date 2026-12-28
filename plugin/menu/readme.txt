@@ -12,9 +12,9 @@ INSTALL
   2. Close the game and double-click install.cmd in this folder, once.
   3. Start the game.
   Step 2 adds a small plugin. The game itself can only read small backgrounds;
-  the plugin shows the large ones. Without it everything works, but the
-  backgrounds are less sharp, and most of them are stretched on wide screens, like
-  the cars in the garage.
+  the plugin shows the large ones. Without it you get smaller backgrounds, most
+  of them stretched on wide screens like the cars in the garage, and the game's
+  own loading screen. Icons, small pictures and films are the new ones either way.
   Updates install themselves the next time you start the game.
 
 INSTALL BY HAND
@@ -35,7 +35,7 @@ YOUR OWN PICTURES
   files. Each has the name of the game's picture, so garage_bg.jpg is the garage.
   Put your own there under the same name. Wide pictures work best (5120x2160): each
   screen shows the middle part that fits its shape. A picture you delete is
-  replaced by the smaller one in the mod.
+  replaced by the smaller one in the mod, the loading screen by the game's own.
 
 
 GOOD TO KNOW
