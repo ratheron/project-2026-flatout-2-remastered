@@ -32,7 +32,7 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]The pictures were made from the game's own textures with AI image models and checked car by car.
 [*]It only changes how the game looks. Your savegames stay as they are, and you can untick it at any time.
 [*]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443]4K Menus[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url] and their plugin, the cars wear the new paint in the garage and the car shop too. Without it the game shows its own small pictures there.
-[*]FlatOut 2 can use 2 GB of memory. This mod stays below that, together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443]4K Menus[/url]. With other large texture mods on top the game can run out of memory.
+[*]FlatOut 2 can use 2 GB of memory. This mod stays below that, together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures & Sprites[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443]4K Menus[/url]. With other large texture mods on top the game can run out of memory.
 [*]Made for the Steam version of FlatOut 2. With any other version the plugin stays off.
 [/list]
 

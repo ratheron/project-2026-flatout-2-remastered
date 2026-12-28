@@ -2,7 +2,7 @@ FlatOut 2 lays a yellow colour filter over almost every track. This mod removes 
 
 Roads, concrete and clouds are grey and white again, the sky is blue, plants are green. Brightness and contrast stay as they were. Sunsets stay warm, because their colour comes from the sky and the light.
 
-The pictures show the game with 4K World Textures on both sides, so only the filter is different.
+The pictures show the game with 4K World Textures & Sprites on both sides, so only the filter is different.
 
 [h2]Install[/h2]
 [olist]
@@ -13,7 +13,7 @@ To get the yellow look back, untick it and save.
 
 [h2]Good to know[/h2]
 [list]
-[*]It works alone with the original game, and together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848]4K Cars[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443]4K Menus[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030]Split Screen[/url]. The order in the Mod Manager does not matter.
+[*]It works alone with the original game, and together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures & Sprites[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848]4K Cars[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443]4K Menus[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030]Split Screen[/url]. The order in the Mod Manager does not matter.
 [*]Menus and the race display look the same as before.
 [*]It replaces 18 small colour tables (data/global/filters). There is no plugin, and it costs no frames.
 [*]Your savegames stay as they are.

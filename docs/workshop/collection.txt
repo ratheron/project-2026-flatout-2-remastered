@@ -4,7 +4,7 @@ Every mod works on its own. Take all of them or only the ones you like.
 
 [h2]What is in it[/h2]
 [list]
-[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures[/url]: all tracks, arenas and stunts in high resolution, with skies and skylines.
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures & Sprites[/url]: all tracks, arenas and stunts in high resolution, with grass, fuller trees, skies and skylines.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3865150595]No Yellow Filter[/url]: natural colours. Roads and clouds are grey and white again, the sky is blue.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848]4K Cars[/url]: every car and every paint job, clean and wrecked.
 [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url]: nine new driver models, and new driver pictures in the menus.
@@ -21,7 +21,7 @@ Every mod works on its own. Take all of them or only the ones you like.
 [*]In Steam, right-click FlatOut 2 > Manage > Browse local files and open the folder [b]mods[/b]. The game must be closed.
 [*]Double-click [b]install.cmd[/b] once in each of these folders: [b]flatout2026_cars[/b], [b]flatout2026_drivers[/b], [b]flatout2026_menu[/b], [b]fo2_steam[/b], [b]fo2_split[/b] and [b]fo2_freelook[/b].
 [/olist]
-4K World Textures and No Yellow Filter need no install.cmd. The three plugins (online, split screen, camera) need no tick in the Mod Manager. Each mod's own page tells you more.
+4K World Textures & Sprites and No Yellow Filter need no install.cmd. The three plugins (online, split screen, camera) need no tick in the Mod Manager. Each mod's own page tells you more.
 
 [h2]Remove[/h2]
 Double-click [b]uninstall.cmd[/b] in the same folders before you unsubscribe.

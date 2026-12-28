@@ -24,7 +24,7 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [list]
 [*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which driver, and what you see. A screenshot helps. A comment here is fine too.
 [*]It only changes how the drivers look. Your savegames stay as they are.
-[*]The cars and streets in the race pictures come from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848]4K Cars[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures[/url].
+[*]The cars and streets in the race pictures come from [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848]4K Cars[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946]4K World Textures & Sprites[/url].
 [*]Want to look around your driver? [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243]Free-Look Camera[/url] works with it.
 [*]Made for the Steam version of FlatOut 2. With any other version the plugin stays off.
 [/list]
