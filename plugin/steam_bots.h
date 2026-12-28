@@ -213,10 +213,11 @@ static const unsigned T_CAR = 0x20, T_SKIN = 0x24, T_TYPE = 0x2c, T_CHARACTER = 
 static const unsigned R_PLAYERS = 0x14, R_LOCAL = 0x20, D_CAR = 0x33c, D_TYPE = 0x36c, D_SENDER = 0x6b4;   // race: all drivers, this PC's (begin, end, room each); driver
 static const unsigned VA_SKIN[] = { 0x42fcb1, 0x430fc0 };       // "is it a computer driver (4)?": those have paint files of their own
 static int g_raceBots; static unsigned t_car, t_skin;
+#include "steam_sync.h"
 extern "C" {
 void *g_botCount, *g_botMake, *g_botSend, *g_botHandicap;
 void __cdecl bots_grid(u8* g) {                                 // before the game counts this PC's players, which gives each of them a part of the screen
-    g_raceBots = 0;
+    g_raceBots = 0; real_laps(false);
     if (U32(g, G_MODE) == MODE_NET && U32(g, G_RULES) != 2)
         for (int i = 0, here = 0; i < BOT_PLACES; i++) { unsigned& type = U32(g, G_TABLE + i * T_SIZE + T_TYPE); if (type == T_HERE && here++) { type = T_COMPUTER; g_raceBots++; } }
     u8 now = g_raceBots ? 0x7f : 4;                             // here they have a player's paint, as the others see them
@@ -250,10 +251,11 @@ struct Wide {                                                   // the list of t
 static void __stdcall bots_send(u8* race) {
     Wide w; w.on(race); static unsigned turn;                   // the game sends the damage of the first one in the list only: they take turns
     if (w.n) for (unsigned k = ++turn % w.n; k; k--) { u8* first = w.l[0]; memmove(w.l, w.l + 1, (w.n - 1) * sizeof first); w.l[w.n - 1] = first; }
+    if (w.n) steer_bots(race);
     ((void(__stdcall*)(u8*))g_botSend)(race); w.off();
 }
 static void __thiscall bots_start(u8* race, unsigned again) {
-    ((void(__thiscall*)(u8*, unsigned))va(0x4de960))(race, again); if (!g_raceBots || again) return;
+    real_laps(g_raceBots > 0); ((void(__thiscall*)(u8*, unsigned))va(0x4de960))(race, again); if (!g_raceBots || again) return;
     u8* g = B_GAME;
     for (u8** p = (u8**)PTR(race, R_PLAYERS); p < (u8**)PTR(race, R_PLAYERS + 4); p++) if (U32(*p, D_TYPE) == T_COMPUTER) {
         unsigned one = 1; game_fn(0x43b840, { 0, 0, 0, 0, U32(*p, D_CAR), 0 }, 1, &one); int i = 0;        // from here on its sender is there
@@ -264,7 +266,7 @@ static void __thiscall bots_start(u8* race, unsigned again) {
         }
     }
 }
-static void __thiscall bots_stop(u8* race) { Wide w; w.on(race); ((void(__thiscall*)(u8*))va(0x4df2d0))(race); w.off(); }
+static void __thiscall bots_stop(u8* race) { Wide w; w.on(race); ((void(__thiscall*)(u8*))va(0x4df2d0))(race); w.off(); real_laps(false); }
 static void __stdcall bots_handicap(u8* race, void* a, void* b) {
     ((void(__stdcall*)(u8*, void*, void*))g_botHandicap)(race, a, b); if (g_raceBots) set_handicap(race, g_botLevel);
 }
@@ -287,7 +289,7 @@ static void take_bots() {
     for (auto& f : FN) ok = ok && !memcmp(va(f.at), f.is, 4);
     ok = ok && put_call(COUNT, (void*)bots_count) && put_call(MAKE, (void*)bots_make) && put_call(SEND, (void*)bots_send) && put_call(VA_CALL_HANDICAP, (void*)bots_handicap) && put_call(CUT_OFF, (void*)bots_cut_off) &&
          put(START, &start, &my_start, 4) && put(STOP, &stop, &my_stop, 4) && put(LET_IN[0], &in, &my_in, 4) && put(LET_IN[1], &in, &my_in, 4) && put(MAY_JOIN[0], &WAS_JOIN[0], &my_may, 4) && put(MAY_JOIN[1], &WAS_JOIN[1], &my_may, 4);
-    g_botsWork = ok; if (!ok) logln("no computer drivers in network games: other code than expected");
+    g_botsWork = ok; if (ok) take_sync(); else logln("no computer drivers in network games: other code than expected");
 }
 static int __cdecl lua_bots(lua_State* L) {                    // FO2Bots(what [, number]) -> see below
     const char *s = lua_gettop(L) ? lua_tostring(L, 1) : NULL, *v = lua_gettop(L) > 1 ? lua_tostring(L, 2) : NULL;
