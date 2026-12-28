@@ -7,9 +7,9 @@ The Online button works again: play FlatOut 2 with friends or in public games, u
 [*][b]Host:[/b] Multiplayer > Online > create a game. The last row says who can join: public or friends only. Press F9 in the lobby to invite.
 [*][b]Friends:[/b] accept the invite, or pick "Join game" in the Steam friends list. You land in the host's lobby.
 [*][b]Everybody:[/b] Multiplayer > Online > join shows the games of your Steam friends and the public games.
-[*][b]AI drivers:[/b] the host can add up to six and set how good they are, in "create game" or in the options of the lobby. They race and drive derbies, not stunts. They only take free places and leave when somebody joins.
+[*][b]AI drivers:[/b] the host can add up to six and set how good they are, in "create game" or in the options of the lobby. With [b]AI catch-up[/b] off they no longer speed up when they are behind and wait when they are ahead. They race and drive derbies, not stunts. They only take free places and leave when somebody joins.
 [*][b]Kick and ban:[/b] the host picks "Player details" in the lobby and chooses the player. A ban holds as long as this lobby is open, also after a race, and can be lifted there. A new lobby starts without bans. A ban is on the Steam account, so somebody with a second account can come back. While somebody is banned, new players on the host's home network have to join through Online too. LAN games have only kick.
-[*]If the host quits a race, everybody goes back to the lobby.
+[*][b]The race starts when the host presses the button.[/b] If the host quits a race, everybody goes back to the lobby.
 [/list]
 
 [h2]Install: run install.cmd once[/h2]
@@ -35,6 +35,17 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]AI drivers in LAN games are not tested yet. Set them to 0 there if something goes wrong.
 [*]Made for the Steam version of FlatOut 2. With any other version it does nothing.
 [/list]
+
+[h2]Update 1.3[/h2]
+[list]
+[*]The race starts when the host presses the button, no longer by itself after 10 seconds.
+[*]The way back to the lobby is always there after a race. When every player is finished or wrecked, the AI drivers still on the track are out after a few seconds.
+[*]New for the host: AI catch-up on or off. Off, the AI drivers no longer speed up when they are behind and wait when they are ahead. Your settings are kept for the next time.
+[*]AI drivers no longer jitter on the other players' screens, and their lap times are the same for everybody.
+[*]AI drivers look like the characters they are named after.
+[*]Choosing a car has two rows, CAR and PAINT, as in split screen. The host sees a picture of each map.
+[/list]
+[b]The host needs 1.3[/b] for the start, the end of the race, the catch-up, the smooth AI cars and their lap times. [b]Each player needs 1.3[/b] on their own PC for the characters and the rows CAR and PAINT. 1.2.1 and 1.3 can play together. Updates install themselves the next time you start the game.
 
 [h2]Update 1.2.1[/h2]
 If the host quit a race and started the next one within 20 seconds, a player who had not been in the first race was sent back to the lobby. That is fixed. Updates install themselves the next time you start the game.

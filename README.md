@@ -19,7 +19,7 @@ them from your own copy of the game.**
 | [4K Cars](https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848) | 1.1 | every paint job, clean and wrecked, relief, round wheels, sharp reflections | [docs/cars.md](docs/cars.md) |
 | [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.0.2 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
 | [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.1.1 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |
-| [Online Multiplayer over Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862544616) | 1.2.1 | the Online button works again, up to 8 players | [plugin/](plugin/README.md) |
+| [Online Multiplayer over Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862544616) | 1.3 | the Online button works again, up to 8 players | [plugin/](plugin/README.md) |
 | [Split Screen for 2 to 4 Players](https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030) | 1.2 | races, arenas and derbies on one PC | [plugin/](plugin/README.md) |
 | [Free-Look Camera](https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243) | 1.2 | look around the car with the stick or the mouse, freely or where the stick points | [plugin/](plugin/README.md) |
 | [No Yellow Filter](https://steamcommunity.com/sharedfiles/filedetails/?id=3865150595) | 1.0 | natural colours: no yellow tint over the tracks | [docs/world.md](docs/world.md#no-yellow-filter) |
@@ -93,7 +93,7 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 - **Menus:** new track pictures once the plants are in. Forest and desert still use the game's own tournament pictures.
 - **Cars:** damaged opponents' cars 41 to 43 have no relief. Rounder bodies would need new `crash.dat` data. Big hair against car roofs is checked on 4 of 46 cars.
 - **Drivers:** some pictures for cups and standings are built but not yet seen in a real career.
-- **Online:** test kick and ban, and version 1.2.1, with two real Steam accounts; more than two players over Steam.
+- **Online:** test kick and ban, and version 1.3, with two real Steam accounts; more than two players over Steam.
 - **Split screen:** test with real controllers. One report of the camera going through the ground could not be repeated.
 - **Ideas:** the 4 GB patch would double the memory for textures (untested); new light, by tuning sun and bloom or by baking new light maps.
 

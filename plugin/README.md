@@ -84,8 +84,22 @@ the stick. `g++ -DFO2_TEST` makes a build for tests: the stick comes from `fo2_s
 - The game's LAN mode still works. Every Steam player gets a made-up address `240.a.b.c` from the account number. The plugin
   replaces five entries of the game's import table; packets to 240.x go through Steam's relays, broadcasts to everybody in the
   Steam lobby. The Online button opens the LAN screens in this mode.
-- `fo2_steam.txt`: `lobby friends|public|private|off`, `bots 0..6`, `difficulty easy|normal|hard`.
-- AI drivers (`steam_bots.h`): one more player of the host's PC, made the way the game makes its own. Only the host needs them.
+- `fo2_steam.txt`: `lobby friends|public|private|off`, `bots 0..6`, `difficulty easy|normal|hard`, `catchup on|off`. The plugin writes the
+  last three when the host changes them in the menu.
+- AI drivers (`steam_bots.h`): one more player of the host's PC, made the way the game makes its own. Only the host needs them. The driver in
+  the car is the one the name says: the number is in the id that goes around anyway (`0x45dc3c`), so each PC picks the model itself.
+- Their cars (`steam_sync.h`): the game sends the steering from the driver (`+0x684`, change per second `+0x6b8`), but a computer driver turns
+  the wheels directly (`0x409774`) and leaves both at 0. The host fills them in before each packet. It also keeps the laps as they were
+  driven; the game makes up times for laps far under the best one (`0x47ce7a`).
+- Catch-up (`handicap.h`): the game changes a computer driver's throttle with the distance to the first player and pushes it when it is far
+  behind (read at `0x470d70`). Off, it is one value per difficulty at any distance, without the push. Races only; a derby has none.
+- Start (`steam_race.h`): the game starts a network race 10 seconds after all PCs have loaded (`0x4de6e4` sets the clock going, `0x4de8bc`
+  asks for it). Now it waits for the host's button. In a stunt event every PC starts its own turns, so there the 10 seconds stay.
+- End (`steam_race.h`): the way back to the lobby comes when the game's list of the race is complete, but the game looks only when somebody
+  arrives or drops out (`+0x28`). The plugin looks as well, on each PC. When no player drives any more, the host's plugin moves the game's own
+  limit (`+0x2c`) to 5 seconds from then, 15 if a player has arrived; the game does the rest as always.
+- Pages (`steam_pages.h`): rows CAR and PAINT where a car is chosen for a network game, and the map's picture where the host chooses maps
+  (`single_player_track_images1` to `30`, two maps to a file, one file loaded at a time). Nothing of it goes over the network.
 - Kick and ban (`steam_kick.h`, `steam_out.h`): the host decides, in the lobby. A ban holds as long as the lobby is open.
 - What other PCs send is checked before the game reads it (`steam_guard.h`): hardened against malformed packets.
 - The host quits a race: all are back in the lobby and the game stays open.
