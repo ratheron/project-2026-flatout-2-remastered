@@ -75,6 +75,16 @@
       "summary": "Nine new driver models and all their pictures. Tick it here, then run install.cmd in mods\\flatout2026_drivers once: that adds the plugins for the detailed models and the large pictures.",
       "text": "docs/workshop/drivers.txt",
       "files": ["plugin/build/fo2_drivers.asi", "plugin/build/fo2_menu.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/drivers/readme.txt"]
+    },
+    {
+      "dir": "flatout2026_nofilter",
+      "part": true,
+      "id": "3865150595",
+      "name": "No Yellow Filter",
+      "version": "1.0",
+      "summary": "Removes the yellow colour filter of the game: grey roads, white clouds, blue sky. Nothing else changes.",
+      "text": "docs/workshop/nofilter.txt",
+      "files": []
     }
   ]
 }

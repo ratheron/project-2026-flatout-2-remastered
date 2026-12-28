@@ -22,7 +22,7 @@ them from your own copy of the game.**
 | [Online Multiplayer over Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862544616) | 1.2.1 | the Online button works again, up to 8 players | [plugin/](plugin/README.md) |
 | [Split Screen for 2 to 4 Players](https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030) | 1.1.1 | races, arenas and derbies on one PC | [plugin/](plugin/README.md) |
 | [Free-Look Camera](https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243) | 1.1 | look around the car with the stick or the mouse | [plugin/](plugin/README.md) |
-| No Yellow Filter | coming | takes away the yellow colour filter | |
+| [No Yellow Filter](https://steamcommunity.com/sharedfiles/filedetails/?id=3865150595) | 1.0 | natural colours: no yellow tint over the tracks | [docs/world.md](docs/world.md#no-yellow-filter) |
 
 ## How it was done
 

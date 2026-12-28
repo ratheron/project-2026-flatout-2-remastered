@@ -28,6 +28,12 @@
       "paths": ["cars/*", "shader/pro_car_body.sha", "shader/pro_default_dynamic.sha", "shader/pro_dynamic_specular.sha"]
     },
     {
+      "dir": "flatout2026_nofilter",
+      "name": "No Yellow Filter",
+      "description": "Removes the yellow colour filter of the game: grey roads, white clouds, blue sky. Nothing else changes.",
+      "paths": ["global/filters/*"]
+    },
+    {
       "dir": "flatout2026_world",
       "name": "4K World Textures",
       "description": "Upscaled track textures, smoothed track props, sky, water, minimaps, particles and HUD.",

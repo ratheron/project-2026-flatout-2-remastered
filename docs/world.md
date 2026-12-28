@@ -75,6 +75,18 @@ Copy the result to `assets\data\tracks`.
 
 The finished files: subscribe to the package on Steam, then `.\scripts\get-packages.ps1 -Part world` unpacks them to `assets\`.
 
+## No Yellow Filter
+
+A small package of its own. After the scene is drawn, the game looks up a colour by each pixel's brightness and adds it: the 18 pictures
+`data/global/filters/*_add.tga` and `*_sub.tga` (256 x 1). They carry the yellow tint. `world/filter/no_yellow_filter.py` turns each colour into the grey of the
+same brightness, so brightness and contrast stay. The glow of bright places has a tint of its own; it was left alone, because it makes the sunsets.
+
+```bash
+python world/filter/no_yellow_filter.py <data folder of the game> assets/data
+```
+
+Then `.\scripts\install.ps1 -Part nofilter`. In `docs/parts.json` it stands before the World package, whose pattern `global/*` would take the files too.
+
 ## Gaps
 
 - Choices were made by eye: running it again gives pictures of the same kind, not the same files.
