@@ -22,7 +22,7 @@ def drop():                                              # gives back the large 
         if isinstance(v, types.FunctionType) and v.__module__ == "__main__": used |= names_of(v.__code__)
     for n in [n for n, v in G_.items() if isinstance(v, np.ndarray) and v.nbytes > 1.5e7 and n not in used]: gone += G_[n].nbytes; del G_[n]
     print("given back", gone >> 20, "MB")
-rng = np.random.default_rng(2006); C = .25; FOOT, TOP, SPREAD, LONG, DEEP = [float(v) for v in os.environ.get("TUFT", ".80,1.40,.08,0,0").split(",")]      # short tufts: light at foot and tip (as in shader/grass2.hlsl), how much one differs from the next, longer blades from 2 m on (0 to 1), how much darker the lying cards are than the tufts on them
+rng = np.random.default_rng(2006); C = .25; FOOT, TOP, SPREAD, LONG, DEEP = [float(v) for v in os.environ.get("TUFT", ".80,1.40,.08,0,0").split(",")]      # short tufts: light at foot and tip (as in shader/grass.hlsl), how much one differs from the next, longer blades from 2 m on (0 to 1), how much darker the lying cards are than the tufts on them
 SHORT, TALL, TIP = [float(v) for v in os.environ.get("LEVEL", "1,1,1").split(",")];      # brightness of short grass against the ground under it, of tall grass against the plants of the original, and how much of its colour comes from them
 TALLER = float(os.environ.get("TALLER", "1")); lo, h, mat, oh, names = gnd["lo"], gnd["h"], gnd["mat"], gnd["oh"], [str(x) for x in gnd["names"]]; kind_, su, st = gm["kind"], gm["u"], gm["strokes"]; ramp = lambda x, a, b: np.clip((x - a) / (b - a), 0, 1).astype(np.float32)
 LONGER = bool(os.environ.get("LONGER")); SHADE = float(os.environ.get("SHADE", "0"))      # LONGER: blades grow from 1.5 m beside the road itself, also inside the route corridor | SHADE: short grass that much lighter where the ground is dark
@@ -75,6 +75,7 @@ if MOWN[0]: tall_d *= ramp(D, MOWN[0], MOWN[0] + 5); low_d = np.maximum(low_d, M
 if COVER and "edge" in COVER: e_ = COVER["edge"] * (h > -1e8) * ~np.isin(mat, ROADS) * ~cor * (road < 100); tall_d, low_d = np.maximum(tall_d, 15 * e_ * free_), np.maximum(low_d, 26 * e_); grass = np.maximum(grass, e_ * .9); raw = np.maximum(raw, e_)
 if 1: pass      # cards per m2, three to a tuft
 drop()
+if os.environ.get("BREAK"): gap_ = noise(1.7, 61) * .6 + noise(5.0, 62) * .4; tall_d = tall_d * np.clip((gap_ - .43) * 5, 0, 1) * float(os.environ["BREAK"]); del gap_      # tall stalks in loose groups, no straight rows along edges
 bands = ((0, .3), (.3, 3), (3, 12), (12, 24), (24, 40), (40, 95)); want = float((low_d.sum() + tall_d.sum() + lie_d.sum()) * C * C); F = N_ - len(p.rec); far_ = float(((low_d + tall_d + lie_d) * (D > 12)).sum() * C * C); print("cards wanted", int(want), "of them beyond 12 m", int(far_))
 FAR = float(np.clip(N_ / 3.0e6, .5, 1)); low_d *= np.where(D > 12, FAR, 1); tall_d *= np.where(D > 12, FAR, 1); lie_d *= np.where(D > 12, FAR, 1); far_ *= FAR; want = far_ + (want - far_ / FAR)
 FN = float(os.environ['LONGER']) if LONGER else min((F - far_) / (want - far_), 1.9) if F < want else min((F - far_) / (want - far_), 1.9); low_d *= np.where(D <= 12, FN, 1); lie_d *= np.where(D <= 12, max(FN, .95 * FAR), 1); tall_d *= np.where(D <= 12, max(FN, .8 * FAR), 1)      # more or fewer cards: beside the road, the far ones stay
@@ -144,7 +145,7 @@ def pack(c):                                            # 4, 5 and 4 bits hold t
 def means(im, x0, y0, w, h, foot, tip):                 # mean colour of a picture as the shader shows it
     a = im[y0:y0 + h, x0:x0 + w].astype(float); al = a[..., 3:] / 255; g = np.linspace(tip, foot, h)[:, None, None]; return (a[..., :3] * al * g).sum((0, 1)) / al.sum()
 S_ = np.asarray(Image.open(sys.argv[7]).convert("RGBA")); O_ = np.asarray(Image.open(sys.argv[8]).convert("RGBA")); PM = np.array([[means(S_, 2048 + q % 4 * 512, 512 * k + q // 4 * (128, 384)[k], 512, (128, 384)[k], *((1.1, 1.1) if k and q > 11 else ((FOOT, TOP), (.55, 1.20))[k])) for q in range(16)] for k in (0, 1)]); q4 = O_.shape[0] // 4; OT = np.array([[means(O_, c * q4, r_ * q4, q4, q4, 1, 1) for c in range(4)] for r_ in range(4)])
-cntw = np.array([[((ok_ == r_) & (ov == c)).sum() for c in range(4)] for r_ in range(4)]); wsel = np.array([[r_ in (0, 3) or (r_ == 2 and c > 0) for c in range(4)] for r_ in range(4)]); pool = [(OT[s], cntw[s] / cntw[s].sum()) for s in (~wsel, wsel)]; plant = np.empty((n, 3))
+cntw = np.array([[((ok_ == r_) & (ov == c)).sum() for c in range(4)] for r_ in range(4)]); wsel = np.array([[r_ in (0, 3) or (r_ == 2 and c > 0) for c in range(4)] for r_ in range(4)]); pool = [(OT[s], cntw[s] / cntw[s].sum()) for s in [q if cntw[q].sum() else ~q for q in (~wsel, wsel)]]; plant = np.empty((n, 3))
 for s, (o, w_) in enumerate(pool): m = warm == bool(s); plant[m] = o[rng.choice(len(o), m.sum(), p=w_)] * .6 + (o * w_[:, None]).sum(0) * .4
 plant = plant * grey[:, None] * 2 / 255; g = TIP * ramp(hgt, .18, .55)[:, None]; ul = under.mean(1); lit = ramp(ul, np.percentile(ul, 35), np.percentile(ul, 85)); lift = SHORT * (1 + SHADE * (1 - lit)); earthy = 1 - ramp(under[:, 0] / np.maximum(under[:, 1], 1e-6), 1.02, 1.22); goal = under * lift[:, None] * (1 - g) + plant * np.where(warm, .86, .95)[:, None] * TALL * g; tone = rng.normal(0, 1, n) * .7 + (noise(1.2, 11)[i, j] - .5) * 2; hue = np.where(warm, .9, -.7) + rng.normal(0, .5, n); goal *= np.where(lie, .97 - DEEP, np.where(tall, 1, 1.05 + DEEP * .8))[:, None] * np.exp(tone * np.where(lie, .03, SPREAD))[:, None] * np.exp((hue[:, None] * np.array([.075, .02, -.11]) + (np.where(warm, 0, rng.random(n)) * (.25 + .75 * earthy))[:, None] * np.array([-.03, .04, -.06])) * (1 - .5 * g) * np.where(lie, .3, .8)[:, None])
 W_ = np.array([.3, .59, .11]); own = OT[~wsel & (OT[..., 1] > OT[..., 0])].mean(0) if (~wsel & (OT[..., 1] > OT[..., 0])).any() else np.array([.8, 1.1, .5]); lean = lambda e, d: (lambda v: v / (v @ W_))(own * [float(q_) for q_ in os.environ.get(e, d).split(",")]); own2 = lean("OWN2", os.environ.get("OWN", ".90,1.03,1.20")); own = lean("OWN", ".90,1.03,1.20")      # leaning of the new green against the game's own plants; own2: clover and the places in TONED
@@ -259,18 +260,20 @@ while todo:
     nodes[k] = ("split", cut, ax); todo += [(2 * k + 1, q[~l]), (2 * k, q[l])]
 nn = max(nodes); cmin = np.array([[(x[q] - hw[q]).min() - .7, y[q].min() - .25, (z[q] - hw[q]).min() - .7] for q in cells]); cmax = np.array([[(x[q] + hw[q]).max() + .7, (y[q] + hgt[q]).max() + .35, (z[q] + hw[q]).max() + .7] for q in cells])
 # ---- visibility: which zones see which number
-S = (src / "geometry/track_spvs.gen").read_bytes(); su4 = np.frombuffer(S, "<u4", 32); o1, o2, o5, o6, o7 = (int(su4[k]) for k in (1, 2, 5, 6, 7)); zone = np.frombuffer(S, "<i2", (o2 - o1) // 2, o1); remap = np.frombuffer(S, "<i2", (o5 - o2) // 2, o2); off = np.frombuffer(S, "<u4", (o6 - o5) // 4, o5); huff = np.frombuffer(S, "<i2", (o7 - o6) // 2, o6); bits = np.unpackbits(np.frombuffer(S, np.uint8, -1, o7), bitorder="little")
-nb = (int(remap.max()) + 8) // 8; sets = np.zeros((len(off), nb), np.uint8); H_ = huff.tolist(); bl = bits.tolist()
-for a in range(len(off)):
-    at = int(off[a])
-    for byte in range(nb):
-        t = 0; v = H_[0]
-        while v >= 0:
-            b1 = bl[at]; at += 1; t += 1
-            if b1: t = v
-            v = H_[t]
-        sets[a, byte] = v & 255
-seen = np.unpackbits(sets, axis=1, bitorder="little")[:, np.maximum(remap, 0)] | (remap < 0); used = zone[zone >= 0]; share = seen[used].mean(0); nobj = int(len(remap) - len(p.groups)) ; print("zones", len(zone), "sets", len(off), "numbers", len(remap), "seen from a zone on average", float(share.mean().round(3)))
+if (src / "geometry/track_spvs.gen").exists():
+    S = (src / "geometry/track_spvs.gen").read_bytes(); su4 = np.frombuffer(S, "<u4", 32); o1, o2, o5, o6, o7 = (int(su4[k]) for k in (1, 2, 5, 6, 7)); zone = np.frombuffer(S, "<i2", (o2 - o1) // 2, o1); remap = np.frombuffer(S, "<i2", (o5 - o2) // 2, o2); off = np.frombuffer(S, "<u4", (o6 - o5) // 4, o5); huff = np.frombuffer(S, "<i2", (o7 - o6) // 2, o6); bits = np.unpackbits(np.frombuffer(S, np.uint8, -1, o7), bitorder="little")
+    nb = (int(remap.max()) + 8) // 8; sets = np.zeros((len(off), nb), np.uint8); H_ = huff.tolist(); bl = bits.tolist()
+    for a in range(len(off)):
+        at = int(off[a])
+        for byte in range(nb):
+            t = 0; v = H_[0]
+            while v >= 0:
+                b1 = bl[at]; at += 1; t += 1
+                if b1: t = v
+                v = H_[t]
+            sets[a, byte] = v & 255
+    seen = np.unpackbits(sets, axis=1, bitorder="little")[:, np.maximum(remap, 0)] | (remap < 0); used = zone[zone >= 0]; share = seen[used].mean(0); nobj = int(len(remap) - len(p.groups)) ; print("zones", len(zone), "sets", len(off), "numbers", len(remap), "seen from a zone on average", float(share.mean().round(3)))
+else: remap = np.arange(len(read_cells(src)[1]) + int(np.frombuffer((src / "geometry/plant_vdb.gen").read_bytes(), "<u4", 8, 16)[6])); share = np.ones(len(remap)); nobj = int(len(remap) - len(p.groups)); print("no visibility table in this layout: everything counts as seen")
 bv = (src / "geometry/track_bvh.gen").read_bytes(); nbv = struct.unpack_from("<3I", bv, 0)[2]; B = np.frombuffer(bv, "<f4", 8 * nbv, 12).reshape(nbv, 8); bid = B.view("<u4")[:, 6].astype(int); _, ob = read_cells(src); cid = np.arange(len(ob)) + np.frombuffer((src / "geometry/plant_vdb.gen").read_bytes(), "<u4", 8, 16)[6]
 bc = np.r_[B[:, :3], ob[:, :3]]; bh = np.r_[B[:, 3:6], ob[:, 3:]]; ids = np.r_[bid, cid]; good = (bh[:, [0, 2]].max(1) < 60) & (ids < len(remap)); bc, bh, ids = bc[good], bh[good], ids[good]; pick = np.zeros(len(cells), int)
 for c in range(len(cells)):                            # of the things that overlap the cell, the one that is seen from the most places

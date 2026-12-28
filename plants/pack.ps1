@@ -2,5 +2,5 @@
 param([Parameter(Mandatory)][string]$Stage, [Parameter(Mandatory)][string]$Out)
 $ErrorActionPreference = 'Stop'; . "$PSScriptRoot\..\scripts\config.ps1"
 if (Test-Path $Out) { Remove-Item $Out }
-& $BfsTool archive -f v2a --file-version 05050420 --filter none --copy-filter none -q $Out $Stage; if ($LASTEXITCODE) { throw 'bfstool failed' }
+& $BfsTool archive -f v2a --file-version 05050420 --filter fo2 --copy-filter none -l 9 -q $Out $Stage; if ($LASTEXITCODE) { throw 'bfstool failed' }
 Add-BfsPadding $Out; "$Out $((Get-Item $Out).Length)"

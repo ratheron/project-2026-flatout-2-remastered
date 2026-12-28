@@ -30,7 +30,7 @@ if __name__ == "__main__":
     bad |= sha("pro_ground_bump.sha", "PosTex2", here / "ground.hlsl", 2, ("HAS_NORMAL 0", "RANGE 0.045"))
     bad |= sha("pro_static_bump.sha", "PosColorTex1", here / "static.hlsl", 1, ("RANGE 0.95", "DETAIL 7.0"))
     bad |= sha("pro_trunk_bump.sha", "PosColorTex1", here / "static.hlsl", 1, ("RANGE 0.06",))
-    bad |= sha("pro_leaf_branch.sha", "PosColorTex1", here / "leaf.hlsl", 1, ("REACH 0.10", "SIDE 0.8", "INNER 0.42", "GLOW 0.08", "SAT 1.0", "LEVEL 0.97", "KNEE 0.42", "SOFT 1.1", "DEEP 0.75", "RANGE " + os.environ.get("RELIEF", "32")))      # branch cards
+    bad |= sha("pro_leaf_branch.sha", "PosColorTex1", here / "leaf.hlsl", 1, ("REACH 0.10", "SIDE 0.8", "INNER 0.42", "GLOW 0.08", "SAT 1.0", "LEVEL 0.97", "KNEE 0.42", "SOFT 1.1", "DEEP 0.75", "MARKED 1", "RANGE " + os.environ.get("RELIEF", "32")))      # branch cards
     bad |= sha("pro_leaf_sprite.sha", "PosColorTex1", here / "leaf.hlsl", 1, ("REACH 0.10", "SIDE 0.45", "INNER 0.36", "GLOW 0.12", "SAT 1.0", "LEVEL 0.98", "KNEE 0.42", "SOFT 1.1", "DEEP 0.68", "EDGE 0, .04", "TINT .98, .98, 1.10", "RANGE " + os.environ.get("RELIEF", "32")))     # leaf sprites and distance pictures
     bad |= sha("pro_grass.sha", "PosColorTex1", here / "grass2.hlsl", 1, tuple(filter(None, os.environ.get("GRASS", "").split(","))), keep_ps=True)       # plants; without the mark of our layout the same as pro_static2x.sha
     sys.exit(bad)

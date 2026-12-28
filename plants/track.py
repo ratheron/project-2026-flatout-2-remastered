@@ -62,6 +62,7 @@ def ai_routes(folder):
     b = (Path(folder) / "data/trackai.bin").read_bytes(); u = np.frombuffer(b[:len(b) // 4 * 4], "<u4"); f = u.view("<f4"); out = []
     for k in np.nonzero(u == 0x290276)[0]:
         if k > 2 and u[k - 1] != 0x260276: continue        # the last one is another table
+        if not u[k + 1]: continue                           # racing1/b has a fork without a single point
         r = np.stack([f[i:i + 52] for i in k + 2 + 52 * np.arange(int(u[k + 1]))]); out.append((r[:, 14:17].copy(), r[:, 17:20].copy(), r[:, 26:29].copy()))
     return out
 
