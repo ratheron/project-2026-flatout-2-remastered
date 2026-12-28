@@ -1,13 +1,17 @@
-Every track of FlatOut 2 in high resolution: roads, walls, ground, plants, signs, skies and skylines.
+Every track of FlatOut 2 in high resolution: roads, walls, ground, signs, skies and skylines. New in 1.1: grass and plant sprites and much fuller trees beside the track in the forest, the fields, the desert and at the race tracks.
+
+The second picture above shows the same place in the forest without and with the new plants.
 
 [h2]What is in it[/h2]
 [list]
 [*][b]Tracks:[/b] asphalt, sand, grass, buildings, fences and signs on all tracks, arenas and stunts.
+[*][b]Plant sprites (new):[/b] short grass wherever the ground is grass, longer grass, flowers, young trees and dry stalks further away from the track, and trees and bushes with many more branches. On all 21 layouts of the forest, the fields, the desert and the race tracks.
 [*][b]Skies and skylines:[/b] sharp clouds, and a skyline with real detail in the city, the canal, the desert, the forest, the fields and at the race tracks.
 [*][b]Things you crash into:[/b] tyre stacks, barrels, signs, shop windows and porta potties. Barrels, tanks and pipes are round now.
+[*][b]Start lights and cacti (new):[/b] the start gate at the race tracks has real lamps with housing and glass, and the cacti in the desert are round and weathered.
 [*][b]Water, smoke, minimaps and race display.[/b]
 [/list]
-The tracks themselves are the same: same roads, same obstacles, same shortcuts.
+The tracks themselves are the same: same roads, same obstacles, same shortcuts. You can drive through all the new plants, and players with and without them should be able to race each other online.
 
 [h2]Install[/h2]
 [olist]
@@ -19,6 +23,7 @@ The tracks themselves are the same: same roads, same obstacles, same shortcuts.
 [list]
 [*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which track, and where. A screenshot helps. A comment here is fine too.
 [*]The pictures were made from the game's own textures with AI image models, then checked and corrected track by track.
+[*]The new plants give your graphics card more to do, most of all in the forest. If a track gets slow for you, you can have fewer of them or none: with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243]Free-Look Camera[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030]Split Screen[/url] installed (both 1.2), the game has a page for it under Options > Project 2026.
 [*]It only changes how the game looks. Your savegames stay as they are, and you can untick it at any time.
 [*]FlatOut 2 can use 2 GB of memory. This mod stays below that, also together with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848]4K Cars[/url], [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443]4K Menus[/url]. With other large texture mods on top the game can run out of memory.
 [*]If two mods change the same picture, the one further down in the Mod Manager wins.
