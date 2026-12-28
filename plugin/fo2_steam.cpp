@@ -830,6 +830,7 @@ static DWORD WINAPI worker(LPVOID) {
 #include "steam_bots.h"
 #include "steam_kick.h"
 #include "steam_race.h"
+#include "steam_pages.h"
 
 static int g_saved[3];                                          // what the file says: bots, difficulty, catchup
 static void settings_now(int* s) { s[0] = g_botWish; s[1] = g_botLevel; s[2] = g_botCatch; }
@@ -1565,6 +1566,7 @@ static void after_menu(lua_State* L) {              // main.bed has run
     char err[200]; bool ok = lua_run(L, "@fo2_steam", MENU_SCRIPT, err, sizeof err);
     if (!ok) { logln("menu: the Online button stays as it is (%s)", err); InterlockedExchange(&g_online, 0); }
     else if (!g_menu) logln("menu: Online goes over Steam; players need the same track and car class lists, here %08lx", (unsigned long)g_sum[0]);
+    pages_script(L);
     choose_sum();
     InterlockedExchange(&g_menu, ok);
 }
