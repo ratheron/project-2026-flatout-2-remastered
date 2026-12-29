@@ -15,6 +15,7 @@
 
 static const int BOTS_MAX = 6, BOT_PLACES = 8;
 static int g_botWish, g_botNow, g_botLevel = NORMAL;            // what "Create game" starts with; what this lobby has; how good
+static bool g_botCatch = true;                                  // they get faster when they are behind the host and slower when they are ahead, as in the game
 static bool g_botsWork;
 
 typedef unsigned char u8;
@@ -213,15 +214,16 @@ static const unsigned T_CAR = 0x20, T_SKIN = 0x24, T_TYPE = 0x2c, T_CHARACTER = 
 static const unsigned R_PLAYERS = 0x14, R_LOCAL = 0x20, D_CAR = 0x33c, D_TYPE = 0x36c, D_SENDER = 0x6b4;   // race: all drivers, this PC's (begin, end, room each); driver
 static const unsigned VA_SKIN[] = { 0x42fcb1, 0x430fc0 };       // "is it a computer driver (4)?": those have paint files of their own
 static int g_raceBots; static unsigned t_car, t_skin;
+#include "steam_sync.h"
 extern "C" {
 void *g_botCount, *g_botMake, *g_botSend, *g_botHandicap;
 void __cdecl bots_grid(u8* g) {                                 // before the game counts this PC's players, which gives each of them a part of the screen
-    g_raceBots = 0;
+    g_raceBots = 0; real_laps(false);
     if (U32(g, G_MODE) == MODE_NET && U32(g, G_RULES) != 2)
         for (int i = 0, here = 0; i < BOT_PLACES; i++) { unsigned& type = U32(g, G_TABLE + i * T_SIZE + T_TYPE); if (type == T_HERE && here++) { type = T_COMPUTER; g_raceBots++; } }
     u8 now = g_raceBots ? 0x7f : 4;                             // here they have a player's paint, as the others see them
     for (unsigned at : VA_SKIN) if (u8 was = *va(at); was != now) put(at, &was, &now, 1);
-    if (g_raceBots) logln("race with %d computer drivers, %s", g_raceBots, g_botLevel == EASY ? "easy" : g_botLevel == HARD ? "hard" : "normal");
+    if (g_raceBots) logln("race with %d computer drivers, %s%s", g_raceBots, g_botLevel == EASY ? "easy" : g_botLevel == HARD ? "hard" : "normal", g_botCatch ? "" : ", no catch-up");
 }
 void __cdecl bot_before(u8* g, int i) { u8* t = g + G_TABLE + i * T_SIZE; t_car = U32(t, T_CAR); t_skin = U32(t, T_SKIN); }
 u8* __cdecl bot_after(u8* p, u8* g, int i) {                    // the game has given the driver a car of its own choice: back to the one from the lobby
@@ -229,8 +231,22 @@ u8* __cdecl bot_after(u8* p, u8* g, int i) {                    // the game has 
     u8* t = g + G_TABLE + i * T_SIZE; U32(p, 0x340) = U32(t, T_CAR) = t_car; U32(p, 0x344) = U32(t, T_SKIN) = t_skin;
     U32(p, 0x34c) = U32(t, T_CHARACTER); U32(p, 0x350) = 1; U32(p, 0x6bc) = U32(t, T_ID); return p;
 }
+// Everybody in a network race gets the driver no. 1, the man or the woman of the players. A computer driver looks like the one he is named after instead. Every PC does that for its
+// own picture: the number is in the id that goes around anyway, so it also works with a host who has an older version, and a guest with an older version sees what he saw before.
+static const unsigned D_MODEL = 0x350, P_OBJECT = 0x96;
+static int bot_among(const u8* p) {                             // the number of a computer driver on whichever PC: he came after his host, and their ids belong together
+    int n = 0; guard::each_player([&](u8* q) { unsigned k = U32(q, P_UID) ^ U32(p, P_UID) ^ BOT_ID; if (k >= 1 && k <= (unsigned)BOTS_MAX && U32(q, P_UID + 4) == U32(p, P_UID + 4) && U32(q, P_PEER) == U32(p, P_PEER) && U16(q, P_OBJECT) < U16(p, P_OBJECT)) n = (int)k; });
+    return n;
+}
+void* g_botDress; void bots_dress();
+void __cdecl bot_looks(u8* d, u8* g) {                          // the game has just filled in who sits in this car
+    static const u8 MODEL[BOTS_MAX + 1] = { 1, 2, 3, 2, 4, 3, 4 };       // Jack, Katie, Sofia, Sally, Jason, Ray
+    if (U32(g, G_MODE) != MODE_NET || U32(g, G_RULES) == 2 || U32(d, D_TYPE) == T_HERE) return;
+    if (const u8* p = guard::player_of(d)) if (int n = bot_among(p)) U32(d, D_MODEL) = MODEL[n];
+}
 void bots_count(); void bots_make();
 }
+asm(".globl _bots_dress\n_bots_dress:\n pushal\n pushl %ebp\n pushl %ebx\n call _bot_looks\n addl $8, %esp\n popal\n jmp *_g_botDress\n");       // ebx = the driver, ebp = the game
 asm(".globl _bots_count\n_bots_count:\n pushal\n pushl %edx\n call _bots_grid\n addl $4, %esp\n popal\n jmp *_g_botCount\n"
     // eax = number of the driver, one argument: the game. Gives the driver
     ".globl _bots_make\n_bots_make:\n pushl %eax\n pushl %eax\n pushl 12(%esp)\n call _bot_before\n addl $8, %esp\n movl (%esp), %eax\n pushl 8(%esp)\n call *_g_botMake\n"
@@ -250,10 +266,11 @@ struct Wide {                                                   // the list of t
 static void __stdcall bots_send(u8* race) {
     Wide w; w.on(race); static unsigned turn;                   // the game sends the damage of the first one in the list only: they take turns
     if (w.n) for (unsigned k = ++turn % w.n; k; k--) { u8* first = w.l[0]; memmove(w.l, w.l + 1, (w.n - 1) * sizeof first); w.l[w.n - 1] = first; }
+    if (w.n) steer_bots(race);
     ((void(__stdcall*)(u8*))g_botSend)(race); w.off();
 }
 static void __thiscall bots_start(u8* race, unsigned again) {
-    ((void(__thiscall*)(u8*, unsigned))va(0x4de960))(race, again); if (!g_raceBots || again) return;
+    real_laps(g_raceBots > 0); ((void(__thiscall*)(u8*, unsigned))va(0x4de960))(race, again); if (!g_raceBots || again) return;
     u8* g = B_GAME;
     for (u8** p = (u8**)PTR(race, R_PLAYERS); p < (u8**)PTR(race, R_PLAYERS + 4); p++) if (U32(*p, D_TYPE) == T_COMPUTER) {
         unsigned one = 1; game_fn(0x43b840, { 0, 0, 0, 0, U32(*p, D_CAR), 0 }, 1, &one); int i = 0;        // from here on its sender is there
@@ -264,13 +281,19 @@ static void __thiscall bots_start(u8* race, unsigned again) {
         }
     }
 }
-static void __thiscall bots_stop(u8* race) { Wide w; w.on(race); ((void(__thiscall*)(u8*))va(0x4df2d0))(race); w.off(); }
+static void __thiscall bots_stop(u8* race) { Wide w; w.on(race); ((void(__thiscall*)(u8*))va(0x4df2d0))(race); w.off(); real_laps(false); }
 static void __stdcall bots_handicap(u8* race, void* a, void* b) {
-    ((void(__stdcall*)(u8*, void*, void*))g_botHandicap)(race, a, b); if (g_raceBots) set_handicap(race, g_botLevel);
+    ((void(__stdcall*)(u8*, void*, void*))g_botHandicap)(race, a, b); if (!g_raceBots) return;
+    set_handicap(race, g_botLevel); if (!g_botCatch && U32(B_GAME, G_RULES) != 3) no_catch_up(race, g_botLevel);      // in a derby nobody has to catch up with anybody
 }
 
 // The host leaves: everybody else takes his drivers off the count of players too, although they were never on it.
 static void bots_bye() { if (is_host() && local_n() > 1) { u8* sh = shared(); set_people(sh, U32(sh, SH_PEOPLE + 8) + local_n() - 1); } }
+
+static void take_looks() {
+    static const unsigned DRESS = 0x45dc3c; static const u8 IS[17] = { 0xB8, 1, 0, 0, 0, 0x89, 0x93, 0x4C, 0x03, 0, 0, 0x89, 0x83, 0x50, 0x03, 0, 0 };
+    g_botDress = call_now(DRESS, 0x45dfa0); if (!g_botDress || memcmp(va(0x45dc11), IS, sizeof IS) || !put_call(DRESS, (void*)bots_dress)) logln("computer drivers all look like the player's driver: other code than expected");
+}
 
 // ---- in and out ---------------------------------------------------------------
 // When all plugins are loaded: fo2_split.asi changes two of these calls as well and wants to find them untouched.
@@ -287,11 +310,12 @@ static void take_bots() {
     for (auto& f : FN) ok = ok && !memcmp(va(f.at), f.is, 4);
     ok = ok && put_call(COUNT, (void*)bots_count) && put_call(MAKE, (void*)bots_make) && put_call(SEND, (void*)bots_send) && put_call(VA_CALL_HANDICAP, (void*)bots_handicap) && put_call(CUT_OFF, (void*)bots_cut_off) &&
          put(START, &start, &my_start, 4) && put(STOP, &stop, &my_stop, 4) && put(LET_IN[0], &in, &my_in, 4) && put(LET_IN[1], &in, &my_in, 4) && put(MAY_JOIN[0], &WAS_JOIN[0], &my_may, 4) && put(MAY_JOIN[1], &WAS_JOIN[1], &my_may, 4);
-    g_botsWork = ok; if (!ok) logln("no computer drivers in network games: other code than expected");
+    take_looks(); g_botsWork = ok; if (ok) take_sync(); else logln("no computer drivers in network games: other code than expected");
 }
+static void save_settings();                                    // fo2_steam.cpp
 static int __cdecl lua_bots(lua_State* L) {                    // FO2Bots(what [, number]) -> see below
     const char *s = lua_gettop(L) ? lua_tostring(L, 1) : NULL, *v = lua_gettop(L) > 1 ? lua_tostring(L, 2) : NULL;
-    static int points[BOTS_MAX + 1]; static char cars[32]; int n = v ? atoi(v) : 0, r = -1;
+    static int points[BOTS_MAX + 1]; static char cars[32], told[64]; int n = v ? atoi(v) : 0, r = -1;
     auto is = [s](const char* w) { return s && !strcmp(s, w); };
     if (is("able")) { if (!g_botsWork) return 0; r = 1; }
     else if (is("most")) r = BOTS_MAX;
@@ -299,8 +323,11 @@ static int __cdecl lua_bots(lua_State* L) {                    // FO2Bots(what [
     else if (is("now")) r = g_botNow;                           // what this lobby has
     else if (is("set") && v) { g_botNow = g_botWish = n < 0 ? 0 : n > BOTS_MAX ? BOTS_MAX : n; return 0; }
     else if (is("guest")) { g_botNow = g_botsOut = 0; cars[0] = 0; return 0; }      // in somebody else's lobby
-    else if (is("new")) { memset(points, 0, sizeof points); cars[0] = 0; g_botsOut = 0; return 0; }
+    else if (is("new")) { memset(points, 0, sizeof points); cars[0] = told[0] = 0; g_botsOut = 0; return 0; }
     else if (is("level")) { if (v) { g_botLevel = n < EASY || n > HARD ? NORMAL : n; return 0; } r = g_botLevel; }
+    else if (is("catch")) { if (v) { g_botCatch = n != 0; return 0; } r = g_botCatch; }
+    else if (is("save")) { save_settings(); return 0; }
+    else if (is("told")) { if (v) { snprintf(told, sizeof told, "%s", v); return 0; } lua_pushstring(L, told); return 1; }      // what the chat says about them, and to how many people
     else if (is("add")) r = add_bot();
     else if (is("remove")) r = remove_bot(n);
     else if (is("out")) { r = 0; for (int i = local_n() - 1; i > 0; i--) if (g_botsOut >> (bot_at(i) & 7) & 1) r = i; }     // whom the host has thrown out: his place among this PC's players
@@ -308,6 +335,7 @@ static int __cdecl lua_bots(lua_State* L) {                    // FO2Bots(what [
     else if (is("bye")) { bots_bye(); return 0; }
     else if (is("woman")) { n = bot_at(n); r = n >= 2 && n <= 4; }                 // the game's names in their order: Jack, Katie, Sofia, Sally, Jason, Ray
     else if (is("dice")) r = rand();
+    else if (is("clock")) r = (int)(GetTickCount() & 0xffffff);  // milliseconds; as a Lua number exact to the last one
     else if (is("points") && (n = bot_at(n)) >= 1 && n <= BOTS_MAX) { const char* p = lua_gettop(L) > 2 ? lua_tostring(L, 3) : NULL; if (p) { points[n] = atoi(p); return 0; } r = points[n]; }
     else if (is("cars")) { if (v) { snprintf(cars, sizeof cars, "%s", v); return 0; } lua_pushstring(L, cars); return 1; }      // which cars the lobby allowed when they chose theirs
     char out[16]; snprintf(out, sizeof out, "%d", r); lua_pushstring(L, out); return 1;

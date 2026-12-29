@@ -21,6 +21,12 @@ PLAY
   middle of a race: with eight cars in it, wait until the race is over.) They
   race and they drive derbies, but not the stunts. Only the host needs version
   1.2 for this.
+  AI CATCH-UP off (version 1.3): they no longer get faster when they are far
+  behind and slower when they are ahead. The host sets it for the whole lobby.
+
+  A race starts when the host presses the button. When all players are finished
+  or wrecked, the AI drivers still on the way are out after a few seconds, and
+  everybody can go back to the lobby.
 
   Kick and ban: only the host can, in the lobby. Pick "Player details", choose
   the player, then Kick or Ban. If the player's name on Steam is another one
