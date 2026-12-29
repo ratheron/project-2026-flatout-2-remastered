@@ -50,9 +50,9 @@
       "part": true,
       "id": "3863749946",
       "name": "4K World Textures & Sprites",
-      "version": "1.1",
-      "summary": "Every track in high resolution, with real grass and fuller trees in the forest, the fields, the desert and at the race tracks.",
-      "note": "Plant sprites: short grass beside the road, longer grass, flowers and young trees further away. On all 21 layouts of the forest, the fields, the desert and the race tracks.\nTrees and bushes there have many more branches and look round from every side.\nThe start gate at the race tracks has real lamps with housing and glass. The traffic lights in the desert have new glasses.\nThe cacti are round and weathered.\nRoads, obstacles and the lines of the computer drivers are exactly the same as in 1.0.",
+      "version": "1.2",
+      "summary": "Every track in high resolution, with relief on rock, stone and brick, real grass and fuller trees in the forest, the fields, the desert and at the race tracks.",
+      "note": "Relief: rock, stone walls, brick, concrete and roads look deeper now. Colours and brightness stay the same.\nCity Central 2 needs a little less memory than with 1.1.\nRoads, obstacles and the lines of the computer drivers are exactly the same as in 1.1.",
       "text": "docs/workshop/world.txt",
       "files": []
     },

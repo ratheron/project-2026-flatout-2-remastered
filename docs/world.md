@@ -67,11 +67,49 @@ python -m fo2.check_props --orig <data/tracks of the game> --new props-out
 ```
 Copy the result to `assets\data\tracks`.
 
-## 6. Pack
+## 6. Relief (`world/relief`, `shaders`)
+
+Rock, stone walls, brick, concrete and roads get a light and a shaded side. The game has no place for a normal map: the height lies in the alpha of the
+colour picture, our shaders work out the slope from it and scale the baked light with it. Colours stay as they are; a surface may become at most
+about 2 % lighter or darker.
+
+Work folder `FO2_RELIEF` (default `work\relief`): `src/data` = unpacked `data.bfs`, `src/world` = unpacked archive of the World package with the plants.
+
+| Step | Command (in `world/relief`) | Does |
+|---|---|---|
+| tile sizes | `python tiles.py desert city ...` | metres per tile of every surface, over all layouts |
+| slopes | `python export.py desert/new_rock ...`, `python normals.py desert_new_rock ...` on the Linux PC (`tmp/tx` to `in`, `out` to `tmp/nm`) | estimated with Marigold normals, once over the whole tile and once in crops |
+| pictures | `python areas.py build desert city ...` | `hmap.py` turns the slopes into heights, `pack_relief.py` writes them into the alpha (DXT1 to DXT5, twice the memory). Pictures whose alpha holds the gloss only get a mark; their relief comes from their own brightness, for no memory at all |
+| materials | `python areas.py geo desert city ...` | other shader numbers in `track_geom.w32` (0 to 31, 1 to 29, 2 to 28), nothing else |
+| shaders | `python shaders/make_sha.py out/data/shader relief` | `relief_ground.hlsl`, `relief_static.hlsl` |
+| check | `python compare.py src/world out` | same colours, same geometry |
+| brightness | `python rend.py even desert` | every surface before and after, along all layouts. More than 2 % off: `light=` in `areas.py` |
+| light | `python gamelight.py <folder>`, `python brightness.py desert1c ...` | takes the sun and the colour of the shine from the game's draw log (`plants/fo2_look.cpp`), then compares road, ground, walls and sky with and without relief in every view along the road. Within 3 % everywhere |
+| look | `python rend.py view desert1a 5,12` | pictures without the game (`plants/view.cpp`) |
+
+The game moves every point 5 m along the view before it works out the shine of a road (`c9` and `c32` in `pro_lightmapped_spec.sha`), so that large triangles close to the
+camera shine evenly. A shader without this step makes roads near the camera up to half again as bright, or a quarter darker against the sun. The game's filter for
+brightness and contrast comes after the relief and makes differences larger: 2 % in the renderer can be 5 % on dark rock in the game. So the last check is in the game.
+
+Which surfaces, how steep, and what stays flat (windows, doors, signs, painted metal): the tables `H` and `M` in `areas.py`. Left out after a look at them:
+painted or smooth concrete, corrugated metal, signs, shop windows, snow. The estimate invents wrinkles there.
+
+**Less memory in the city and the canal.** City Central 2 needs the most of all tracks. `lods.py` draws every layout from the road in four directions and notes how fine
+each picture is needed at 3840 x 2160; `far.py` does the sum for loose things far from the road. `small.py` then leaves out the largest level of pictures that are
+practically never needed in full size on that layout. The rest is the same bytes, so the picture stays the same. The files go into the `textures` folder of the layout, where the game looks first.
+
+```bash
+DIRS=4 python lods.py city city2a; DIRS=4 ALPHAS=1 python lods.py city city2a      # all nine layouts of city1, city2 and canal1, one by one
+WORLD=<package with the relief> python small.py out-small
+```
+
+`world/splice.py` puts `out` and `out-small` into a new archive.
+
+## 7. Pack
 
 `.\scripts\install.ps1 -Part world` packs the archive and lists it in the game (`-To <folder>` only packs). `world/splice.py` makes a new archive from an old one and only the changed files.
 
-**Plants, fuller trees and relief on the ground** are the next step: [`plants/README.md`](../plants/README.md).
+**Plants and fuller trees:** [`plants/README.md`](../plants/README.md). They come before step 6.
 
 The finished files: subscribe to the package on Steam, then `.\scripts\get-packages.ps1 -Part world` unpacks them to `assets\`.
 
@@ -90,4 +128,5 @@ Then `.\scripts\install.ps1 -Part nofilter`. In `docs/parts.json` it stands befo
 ## Gaps
 
 - Choices were made by eye: running it again gives pictures of the same kind, not the same files.
+- `warehouse_c` in the canal is put together from two builds: above the base strip the first one, below it the last.
 - The settings of the canal's lawn were not written down; it is a version of `blades.py`.

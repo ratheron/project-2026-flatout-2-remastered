@@ -1,12 +1,15 @@
 """Builds the game's .sha files (shader assembler inside a D3DX effect) from the HLSL here and checks them with the game's own d3dx9_30.dll.
 usage: make_sha.py out-folder cars                 body (pro_car_body), interior and engine (pro_default_dynamic, pro_dynamic_specular)
+       make_sha.py out-folder relief               ground with and without highlight, things with baked light: World 1.2, over the first two and pro_static_bump of "plants"
        make_sha.py out-folder plants game-data      ground, trunks, leaves and grass; game-data = unpacked data.bfs (the pixel shader of the grass stays the game's own)
 env    D3DX = path of the game's d3dx9_30.dll, SHA_TOOL = sha_tool.exe (sha_tool.cpp), RELIEF = how far the leaves have relief (metres / 1.6), GRASS / CAR = extra defines"""
 import os, subprocess, sys, tempfile
 from pathlib import Path
 here = Path(__file__).resolve().parent; tool = os.environ.get("SHA_TOOL") or str(here / "sha_tool.exe")
 def asm(src, entry, profile, defs=()):
-    text = src.read_text().replace('#include "bump.hlsli"', (here / "bump.hlsli").read_text()); t = Path(tempfile.mkdtemp()) / "x.hlsl"; t.write_text("".join(f"#define {d}\n" for d in defs) + text)
+    text = src.read_text()
+    for i in ("bump.hlsli", "relief.hlsli"): text = text.replace(f'#include "{i}"', (here / i).read_text())
+    t = Path(tempfile.mkdtemp()) / "x.hlsl"; t.write_text("".join(f"#define {d}\n" for d in defs) + text)
     r = subprocess.run([tool, "asm", str(t), entry, profile], capture_output=True, text=True)
     if r.returncode: raise SystemExit(f"{src.name} {entry}: {r.stderr or r.stdout}")
     if r.stderr.strip(): print(r.stderr.strip())
@@ -25,6 +28,11 @@ if __name__ == "__main__":
         bad |= sha("pro_car_body.sha", "PosNormColorTex1", here / "car.hlsl", 4, ("STEEP 0.9", "FORCE 1.4", "DENT 0.012") + tuple(filter(None, os.environ.get("CAR", "CLEAN 1.5").split(","))), extra="\t\tVertexShaderConstantF[32] = float4(0.15f, 1.00f, 1.0f, 0.0f);\n")
         bad |= sha("pro_default_dynamic.sha", "PosNormTex1", here / "dynamic.hlsl", 2, ("STEEP 0.9", "FORCE 2.1"))
         bad |= sha("pro_dynamic_specular.sha", "PosNormTex1", here / "dynamic.hlsl", 2, ("STEEP 0.9", "FORCE 2.1", "SPEC"), extra="\t\tVertexShaderConstantF[32] = float4(5.0f, 0.0f, 0.0f, 0.0f);\n")
+        sys.exit(bad)
+    if sys.argv[2:3] == ["relief"]:                            # trunks keep static.hlsl
+        bad |= sha("pro_ground_bump_spec.sha", "PosNormTex2", here / "relief_ground.hlsl", 2, ("HAS_NORMAL 1", "RANGE 0.045"))
+        bad |= sha("pro_ground_bump.sha", "PosTex2", here / "relief_ground.hlsl", 2, ("HAS_NORMAL 0", "RANGE 0.045"))
+        bad |= sha("pro_static_bump.sha", "PosColorTex1", here / "relief_static.hlsl", 1, ("RANGE 0.95", "DETAIL 7.0"))
         sys.exit(bad)
     bad |= sha("pro_ground_bump_spec.sha", "PosNormTex2", here / "ground.hlsl", 2, ("HAS_NORMAL 1", "RANGE 0.045"))
     bad |= sha("pro_ground_bump.sha", "PosTex2", here / "ground.hlsl", 2, ("HAS_NORMAL 0", "RANGE 0.045"))

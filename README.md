@@ -15,7 +15,7 @@ them from your own copy of the game.**
 
 | Package | Version | What it changes | How it was made |
 |---|---|---|---|
-| [4K World Textures & Sprites](https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946) | 1.1 | all tracks and arenas, grass and fuller trees, skies, skylines, race display | [docs/world.md](docs/world.md) |
+| [4K World Textures & Sprites](https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946) | 1.2 | all tracks and arenas, relief, grass and fuller trees, skies, skylines, race display | [docs/world.md](docs/world.md) |
 | [4K Cars](https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848) | 1.1 | every paint job, clean and wrecked, relief, round wheels, sharp reflections | [docs/cars.md](docs/cars.md) |
 | [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.0.2 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
 | [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.1.2 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |
@@ -65,7 +65,7 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 | Folder | Content |
 |---|---|
 | `world` `cars` `menus` `drivers` | the picture and model tools of these packages |
-| `plants` `shaders` | plants, fuller trees and relief (for a later World version); our versions of game shaders |
+| `plants` `shaders` | plants, fuller trees and relief; our versions of game shaders |
 | `python/fo2` | readers and writers for the game's formats (`.w32`, `.bgm`), coverage, upscaling |
 | `plugin` | the six plugins, C++ |
 | `scripts` `docs` | packing, encoding, Workshop; settings, page texts and one page per package |
@@ -87,7 +87,7 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 
 ## Open
 
-- **World:** relief for the ground and the rocks (desert first); later short grass on the lawns of the stunts, the dirt arenas and the canal ([plants/](plants/README.md)).
+- **World:** later short grass on the lawns of the stunts, the dirt arenas and the canal ([plants/](plants/README.md)).
   Dark edges around some particles.
 - **Menus:** new track pictures once the plants are in. Forest and desert still use the game's own tournament pictures.
 - **Cars:** damaged opponents' cars 41 to 43 have no relief. Rounder bodies would need new `crash.dat` data. Big hair against car roofs is checked on 4 of 46 cars.
