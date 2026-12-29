@@ -115,7 +115,8 @@ WORLD=<package with the relief> python small.py out-small
 `.\scripts\install.ps1 -Part world` packs the archive and lists it in the game (`-To <folder>` only packs). `world/splice.py` makes a new archive from an old one and only the changed files.
 
 **Plants and fuller trees:** [`plants/README.md`](../plants/README.md). They come before step 6.
-**Grass on the lawns of the stunts, the dirt arenas and the canal:** the same file, last part.
+**Grass on the lawns of the stunts, the dirt arenas and the canal:** the same file, last part. The artificial pitch with the yard lines and the lawns in the derby arenas have none.
+Where the camera turns onto the open stunt field, one picture takes 35 to 50 ms at 4K while the game loads the cells. The slowest 1 % of the pictures: 13.6 ms there, 15.0 ms in arena 5, 14.0 ms on the canal.
 
 The finished files: subscribe to the package on Steam, then `.\scripts\get-packages.ps1 -Part world` unpacks them to `assets\`.
 
