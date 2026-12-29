@@ -227,7 +227,7 @@ local function show_map(self, window, level)
 	local old = shown
 	shown = mine and { mine, from[1] .. '.tga' }
 	if old and old[1] ~= mine then drop(old[1], old[2]) end
-	return true
+	return pic
 end
 
 -- choosing a map: the frame is there, with one picture for all maps of a kind
@@ -266,7 +266,17 @@ local function look(self)
 	local is = Events[at] and Events[at].trackid
 	if is == level and edit == marked then return end
 	level, marked = is, edit
-	if is and show_map(self, pic, is) then pic:ShowWindow() else pic:HideWindow() end
+	local shows = is and show_map(self, pic, is)
+	if shows then
+		local size = wm.GetResourceSize(shows)     -- in the page's units, which are as wide as the screen: other numbers at 4:3
+		local k = math.min(200 / size[2], 270 / size[1])
+		pic:SetSize(size[1] * k, size[2] * k)
+		pic:SetPosition(485 - size[1] * k / 2, 88)
+		W('fo2_map_name'):SetPosition(485, 92 + size[2] * k)
+		pic:ShowWindow()
+	else
+		pic:HideWindow()
+	end
 	W('fo2_map_name'):SetTitle(is and not edit and L(Levels[is].Name) or L"")
 end
 function cup.init(self)
