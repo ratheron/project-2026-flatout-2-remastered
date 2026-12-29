@@ -26,13 +26,14 @@ static void lua_register(lua_State* L, const char* n, lua_CFunction f) {
     ((void(__cdecl*)(lua_State*, lua_CFunction, int))va(VA_LUA_PUSHCCLOSURE))(L, f, 0);
     ((void(__cdecl*)(lua_State*, int, const char*))va(VA_LUA_SETFIELD))(L, -10002, n);          // a global
 }
-struct ScriptText { const char* s; size_t n; };
+struct ScriptText { const char* s[2]; int at; };
 static const char* __cdecl script_reader(lua_State*, void* d, size_t* n) {
-    ScriptText* t = (ScriptText*)d; const char* s = t->n ? t->s : NULL; *n = t->n; t->n = 0; return s;
+    ScriptText* t = (ScriptText*)d; const char* s = NULL; while (t->at < 2 && !(s && *s)) s = t->s[t->at++];
+    *n = s ? strlen(s) : 0; return *n ? s : NULL;
 }
-// Runs a piece of Lua. false: it failed, and the reason is in err.
-static bool lua_run(lua_State* L, const char* name, const char* text, char* err, size_t en) {
-    int top = lua_gettop(L); ScriptText t = { text, strlen(text) };
+// Runs a piece of Lua. false: it failed, and the reason is in err. first: goes in front of it, so that its locals can be used
+static bool lua_run(lua_State* L, const char* name, const char* text, char* err, size_t en, const char* first = NULL) {
+    int top = lua_gettop(L); ScriptText t = { { first, text }, 0 };
     bool ok = !((int(__cdecl*)(lua_State*, lua_reader_t, void*, const char*))va(VA_LUA_LOAD))(L, script_reader, &t, name) && !lua_pcall(L, 0, 0, 0);
     if (!ok) { const char* e = lua_tostring(L, -1); strncpy(err, e ? e : "?", en - 1); err[en - 1] = 0; }
     lua_settop(L, top); return ok;

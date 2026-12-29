@@ -18,7 +18,8 @@
 // The number of computer drivers and how good they are is set in the menu, on the screen where the players are set
 // up. How good: the game has a "handicap" profile per track (handicap.bed) that slows the drivers down when they are
 // ahead of player 1 and pushes them when they are behind, and a level for the upgrades of their cars. "Normal" leaves
-// both alone, the others change the values the game has just loaded. In no other mode than split screen.
+// both alone, the others change the values the game has just loaded. Without "catch-up" they are measured against nobody
+// (handicap.h). In no other mode than split screen.
 //
 // Settings: fo2_split.txt next to FlatOut2.exe, written at the first start, see SETTINGS below.
 //
@@ -36,6 +37,8 @@
 #include <stdlib.h>
 #include <initializer_list>
 #include "menuscript.h"
+#include "handicap.h"
+#include "map_pictures.h"
 #include "missing.h"
 #include "split_menu.h"
 #include "update.h"
@@ -47,7 +50,6 @@ static const unsigned VA_GAME = 0x8e8410, GAME_MODE = 0x464, GAME_RULES = 0x4ac,
 static const unsigned VA_CALL_COUNT = 0x45cd2a, VA_COUNT = 0x45dc80;     // race start: count the human players (ecx = type, edx = game)
 static const unsigned VA_ADD_AI = 0x45d980;                              // stdcall(game, how many): computer drivers after the human ones
 static const unsigned GAME_UPGRADES = 0x61c, PLAYER_SIZE = 0x44;         // per player in the race: upgrades of the car. 0 = what the mode has, 1 none, 2 half, 3 all
-static const unsigned VA_CALL_HANDICAP = 0x4786b8, VA_HANDICAP = 0x470d70;   // stdcall(race, ?, ?): reads the track's profile into the race
 static const unsigned VA_DEVICES = 0x8e844c;                             // -> the controller manager:
 static const unsigned DEV_N = 0x4, DEV_CONNECTED = 0x8, DEV_ACTIVE = 0x18, DEV_LIST = 0x1c, DEV_OWNER = 0x28, DEV_MAX = 3;
 // A pad, 0x8ec bytes. Its settings on the PC have no OK and no pause button, and whatever it is asked
@@ -71,14 +73,16 @@ static void logln(const char* fmt, ...) {
 
 // ---- settings ---------------------------------------------------------------
 // Up to 1.0 the menu wrote the laps chosen last into the file, and then every track had them. Such a line is known by its note
-static const char LAPS_1_0[] = "or track (as many as the track has)";
+static const char LAPS_1_0[] = "or track (as many as the track has)", RACES_1_2[] = "how many in a row";       // up to 1.2 a number
 #define LAPS_NOTE "# track: each track has its own number. Or 1 to 10, for all of them\n"
+#define RACES_NOTE "# single, or cup: as many tracks as you like, every place gives points\n"
+#define CATCH_NOTE "# off: they drive at their own pace, wherever player 1 is\n"
 static const char SETTINGS[] =
     "# FlatOut 2 split screen (fo2_split.asi). Keep this file next to FlatOut2.exe.\n"
     "# Changes count from the next start of the game.\n\n"
     "# What the menu remembers. All of it can be changed there: Multiplayer > Local > Split screen.\n"
     "event      race                      # race, arena or derby\n"
-    "races      1                         # how many in a row, 1 to 12; from 2 on every place gives points\n"
+    "races      single                    " RACES_NOTE
     "cars       derby race street bonus   # the classes to choose from\n"
     "upgrades   100                       # 0, 50 or 100, for every car\n"
     "refill     100                       # how fast nitro comes back: 0, 50, 100 or 200\n"
@@ -86,7 +90,8 @@ static const char SETTINGS[] =
     "laps       track                     " LAPS_NOTE
     "players    2                         # how many play, 2 to 4\n"
     "drivers    6                         # computer drivers, 0 to 6; eight cars at most in all\n"
-    "difficulty normal                    # how good they are: easy, normal (as the game has them) or hard\n\n"
+    "difficulty normal                    # how good they are: easy, normal (as the game has them) or hard\n"
+    "catchup    on                        " CATCH_NOTE "\n"
     "# Keys of the second keyboard player. The first player has the keys from the game's options.\n"
     "# A letter, a digit, or: tab shift ctrl space enter backspace left right up down\n"
     "# insert delete home end pageup pagedown num0 ... num9\n"
@@ -94,13 +99,12 @@ static const char SETTINGS[] =
     "# \"ok\" joins and confirms where the cars are chosen; the handbrake key goes back there\n"
     "ok        G\n";
 static const int PLAYERS = 4;
-enum { EASY, NORMAL, HARD };
-enum { EVENT, RACES, CARS_ALLOWED, UPGRADES, NITRO, DAMAGE, LAPS, PEOPLE, DRIVERS, LEVEL, SETTING_N };
+enum { EVENT, RACES, CARS_ALLOWED, UPGRADES, NITRO, DAMAGE, LAPS, PEOPLE, DRIVERS, LEVEL, CATCH_UP, SETTING_N };
 // name in the file, name in the menu; the words that stand for 0, 1, 2 ... (NULL: the number itself), highest value; many: each word is a bit
 struct Setting { const char *name, *menu; const char* words[6]; int most, value; bool many; int saved; };
 static Setting g_set[SETTING_N] = {
     { "event", "event", { "race", "arena", "derby" }, 2, 0 },
-    { "races", "races", { NULL }, 12, 1 },
+    { "races", "races", { "single", "cup" }, 1, 0 },
     { "cars", "cars", { "derby", "race", "street", "bonus" }, 15, 15, true },
     { "upgrades", "upgrades", { "0", "50", "100" }, 2, 2 },
     { "refill", "nitro", { "0", "50", "100", "200" }, 3, 2 },
@@ -108,7 +112,8 @@ static Setting g_set[SETTING_N] = {
     { "laps", "laps", { "track" }, 10, 0 },
     { "players", "players", { NULL }, PLAYERS, 2 },
     { "drivers", "drivers", { NULL }, 6, 6 },                   // two of the eight cars are players
-    { "difficulty", "level", { "easy", "normal", "hard" }, HARD, NORMAL } };
+    { "difficulty", "level", { "easy", "normal", "hard" }, HARD, NORMAL },
+    { "catchup", "catch-up", { "off", "on" }, 1, 1 } };
 static int setting(int i) { return g_set[i].value; }
 struct Key { const char* name; int slot, vk; char text[16]; };     // slot: place in the game's key table
 static Key g_keys[] = { { "gas", 0xa, 'W' }, { "brake", 0xb, 'S' }, { "left", 0xc, 'A' }, { "right", 0xd, 'D' },
@@ -137,7 +142,7 @@ static bool read_setting(Setting& s, char* text) {
     if (v < 0 || (s.many && !v)) return false;
     s.value = v; return true;
 }
-static bool g_oldLaps;
+static bool g_oldLines;                                         // the file has lines from an older version
 static void read_settings() {
     char path[MAX_PATH]; snprintf(path, sizeof path, "%sfo2_split.txt", g_dir);
     FILE* f = fopen(path, "r"); if (!f) { if ((f = fopen(path, "w"))) { fputs(SETTINGS, f); fclose(f); } return; }
@@ -149,8 +154,9 @@ static void read_settings() {
         for (Setting& s : g_set) if (!_stricmp(name, s.name)) { known = true; ok = read_setting(s, line + at); }
         int vk = known ? 0 : key_code(val);
         for (Key& k : g_keys) if (!known && !_stricmp(k.name, name)) { known = true; if (vk) { ok = true; k.vk = vk; snprintf(k.text, sizeof k.text, "%s", val); CharUpperA(k.text); } }
+        if (known && !ok && !_stricmp(name, g_set[RACES].name) && atoi(val) >= 1 && atoi(val) <= 12) { ok = g_oldLines = true; g_set[RACES].value = atoi(val) > 1; }
         if (!known || !ok) logln("fo2_split.txt: cannot use '%s %s'", name, val);
-        if (old && !_stricmp(name, g_set[LAPS].name)) { g_oldLaps = true; if (g_set[LAPS].value) logln("fo2_split.txt: laps %d came from the menu, now every track has its own number again", g_set[LAPS].value); g_set[LAPS].value = 0; }
+        if (old && !_stricmp(name, g_set[LAPS].name)) { g_oldLines = true; if (g_set[LAPS].value) logln("fo2_split.txt: laps %d came from the menu, now every track has its own number again", g_set[LAPS].value); g_set[LAPS].value = 0; }
     }
     fclose(f);
 }
@@ -169,17 +175,17 @@ static void save_settings() {
     if (FILE* in = fopen(path, "r")) {
         char line[256], name[64];
         while (fgets(line, sizeof line, in)) {
-            int which = -1; if (sscanf(line, "%63s", name) == 1) for (int i = 0; i < SETTING_N; i++) if (!done[i] && !_stricmp(name, g_set[i].name)) which = i;
+            int which = -1; if (sscanf(line, "%63s", name) == 1) for (int i = 0; i < SETTING_N; i++) if (!_stricmp(name, g_set[i].name)) which = i;   // a line that stands twice: both, the last one counts
             ended = strchr(line, '\n') != NULL;
             if (which < 0) { fputs(line, out); continue; }
             done[which] = true; setting_line(g_set[which], mine, sizeof mine);
-            const char* note = strchr(line, '#'); if (note && which == LAPS && strstr(note, LAPS_1_0)) note = LAPS_NOTE;
+            const char* note = strchr(line, '#'); if (note && which == LAPS && strstr(note, LAPS_1_0)) note = LAPS_NOTE; if (note && which == RACES && strstr(note, RACES_1_2)) note = RACES_NOTE;
             if (note) fprintf(out, "%-36s %s", mine, note); else { fprintf(out, "%s\n", mine); ended = true; }
         }
         fclose(in);
     }
     if (!ended) fputc('\n', out);
-    for (int i = 0; i < SETTING_N; i++) if (!done[i]) { setting_line(g_set[i], mine, sizeof mine); fprintf(out, "%s\n", mine); }
+    for (int i = 0; i < SETTING_N; i++) if (!done[i]) { setting_line(g_set[i], mine, sizeof mine); if (i == CATCH_UP) fprintf(out, "%-36s %s", mine, CATCH_NOTE); else fprintf(out, "%s\n", mine); }
     if (fclose(out) || !MoveFileExA(to, path, MOVEFILE_REPLACE_EXISTING)) { DeleteFileA(to); logln("cannot write fo2_split.txt"); return; }
     for (Setting& s : g_set) s.saved = s.value;
 }
@@ -462,7 +468,6 @@ static void split_off() {
 // ---- computer drivers -------------------------------------------------------------
 extern "C" { void* g_count; }
 static const int CARS = 8;
-static const float EASY_THROTTLE = 0.8f, EASY_SPEED = 0.85f, EASY_LIMIT = 40, HARD_TURBO[] = { 2, 6 };
 static void look_take();
 extern "C" void __cdecl split_grid(unsigned char* game) {
     g_newRace = true; if (*(unsigned*)(game + GAME_MODE) == MODE_SPLIT) look_take();
@@ -472,23 +477,11 @@ extern "C" void __cdecl split_grid(unsigned char* game) {
     static const int BOTS[] = { 1, 0, 3 };
     for (int i = humans; i < humans + ai; i++) *(int*)(game + GAME_UPGRADES + i * PLAYER_SIZE) = BOTS[setting(LEVEL)];
 }
-// The profile in the race: one part each for player 1 in the air, off the track, racing; then what counts for all.
-struct Handicap { float throttle[3], range[3], turnRange[2], aheadRange[2], behindRange[2], less, turn, ahead, behind; };   // most throttle by distance ahead, minus less; turbo when behind
-struct HandicapAll { int position[2]; float turboRange[2], turbo[2], profile[3], friction[2], speed; };                     // turbo when far behind; top speed in m/s, 0: the car's
-static const unsigned RACE_HANDICAP = 0x208ac, RACE_HANDICAP_ALL = 0x2096c;
-static_assert(sizeof(Handicap) == 0x40 && sizeof(HandicapAll) == 0x30, "as in the game");
 static void __stdcall load_handicap(unsigned char* race, void* a, void* b) {
     ((void(__stdcall*)(unsigned char*, void*, void*))va(VA_HANDICAP))(race, a, b);
-    unsigned char* game = *(unsigned char**)va(VA_GAME);
-    if (!game || *(unsigned*)(game + GAME_MODE) != MODE_SPLIT || setting(LEVEL) == NORMAL) return;
-    Handicap* h = (Handicap*)(race + RACE_HANDICAP); HandicapAll& all = *(HandicapAll*)(race + RACE_HANDICAP_ALL);
-    for (int i = 0; i < 3; i++) {
-        for (float& t : h[i].throttle) t = setting(LEVEL) == HARD ? 1 : (t - h[i].less) * EASY_THROTTLE;
-        h[i].less = 0;
-        h[i].behind = setting(LEVEL) == EASY ? 0 : h[i].behind > 1 ? h[i].behind : 1;
-    }
-    if (setting(LEVEL) == EASY) { all.turbo[0] = all.turbo[1] = 0; all.speed = all.speed > 0 ? all.speed * EASY_SPEED : EASY_LIMIT; }
-    else { if (all.turbo[0] < HARD_TURBO[0]) all.turbo[0] = HARD_TURBO[0]; if (all.turbo[1] < HARD_TURBO[1]) all.turbo[1] = HARD_TURBO[1]; all.speed = 0; }
+    unsigned char* game = *(unsigned char**)va(VA_GAME); if (!game || *(unsigned*)(game + GAME_MODE) != MODE_SPLIT) return;
+    set_handicap(race, setting(LEVEL));
+    if (!setting(CATCH_UP) && *(unsigned*)(game + GAME_RULES) != RULES_DERBY) no_catch_up(race, setting(LEVEL));      // in a derby nobody has to catch up with anybody
 }
 extern "C" void count_players();
 asm(".globl _count_players\n_count_players:\n"
@@ -705,47 +698,20 @@ extern "C" { void* g_readList; void __cdecl open_pictures() {
 asm(".globl _read_list\n_read_list:\n"
     "    call *_g_readList\n    pushal\n    call _open_pictures\n    popal\n    ret\n");
 
-// A menu's textures: the game loads them when it opens the menu and frees them when it leaves it. This does both for
-// single ones in between. A set is a ring: { previous, next, texture }, its head ends with the number of textures.
-static const unsigned VA_TEXTURES = 0x8e8428, SET_SIZE = 0x14, SET_N = 0xc, VA_LOAD_NEXT = 0x54dc20, VA_BEFORE_LOAD = 0x8da6e8, VA_AFTER_LOAD = 0x8da6ec, VA_FREE_NODES = 0x69d2fc;
-static const unsigned TEX_USERS = 0x4, TEX_LOADED = 0x10, TEX_NAME = 0x20, TEX_NAME_ROOM = 0x34;
-static const int MENU_SETS[] = { 0, 0xe, 0xf };
-struct TexNode { TexNode *prev, *next; unsigned char* tex; };
-static TexNode* texture_set(int i) { return (TexNode*)(*(unsigned char**)va(VA_TEXTURES) + i * SET_SIZE); }
-static void load_textures() {
-    void (*before)() = *(void(**)())va(VA_BEFORE_LOAD), (*after)() = *(void(**)())va(VA_AFTER_LOAD);
-    for (int i : MENU_SETS) {
-        TexNode* set = texture_set(i); int n = 0; for (TexNode* t = set->next; t != set; t = t->next) if (!(t->tex[TEX_LOADED] & 1)) n++;
-        while (n--) { if (before) before(); int a = i; void *c = *(void**)va(VA_TEXTURES), *next = va(VA_LOAD_NEXT); asm volatile("call *%2" : "+a"(a), "+c"(c) : "r"(next) : "edx", "cc", "memory"); if (after) after(); }
-    }
-}
-static void free_texture(const char* name) {
-    for (int i : MENU_SETS) {
-        TexNode* set = texture_set(i);
-        for (TexNode* t = set->next; t != set; t = t->next) {
-            const char* own = *(unsigned*)(t->tex + TEX_NAME_ROOM) >= 16 ? *(const char**)(t->tex + TEX_NAME) : (const char*)t->tex + TEX_NAME; if (_stricmp(own, name)) continue;
-            unsigned char* tex = t->tex; t->prev->next = t->next; t->next->prev = t->prev; --*(int*)((unsigned char*)set + SET_N);
-            *(void**)t = *(void**)va(VA_FREE_NODES); *(void**)va(VA_FREE_NODES) = t;
-            if (--*(int*)(tex + TEX_USERS) <= 0) ((void(__thiscall*)(void*, int))**(void***)tex)(tex, 1);
-            return;
-        }
-    }
-}
-
 // ---- the menus --------------------------------------------------------------------
 // The texts the game does not have, in its languages (one byte per letter, so only letters of Western Europe). What
 // else it can speak gets English.
 static const char* word(const char* what) {
-    static const char* const NAMES[] = { "local", "drivers", "level", "easy", "normal", "hard", "about drivers", "about level", "starts in", "about players", "missing", "about races", "winner", "leave series", "keyboard", "controller", "car", "paint", "pad keys", "arrow keys" };
+    static const char* const NAMES[] = { "local", "drivers", "level", "easy", "normal", "hard", "about drivers", "about level", "starts in", "about players", "missing", "winner", "leave series", "keyboard", "controller", "car", "paint", "pad keys", "arrow keys", "catch-up", "off", "on", "catch-up off", "catch-up on" };
     static const int N = sizeof NAMES / sizeof NAMES[0];
     static const struct { const wchar_t* back; const char* text[N]; } W[] = {
-        { L"", { "LOCAL", "AI DRIVERS", "AI DIFFICULTY", "EASY", "NORMAL", "HARD", "How many cars the computer drives. There is room for eight cars in all.", "How fast the computer drives. Normal is how the game has it.", "STARTS IN %d", "How many people play on this PC.", "PLAYERS MISSING: %d", "How many races in a row. The places give points, the most points win.", "WINNER:", "End the series? The points are lost.", "KEYBOARD", "CONTROLLER", "CAR", "PAINT", "D-PAD, PAINT ALSO WITH %s", "ARROW KEYS" } },
-        { L"ZURÜCK", { "LOKAL", "KI-FAHRER", "KI-ST\xc4RKE", "LEICHT", "NORMAL", "SCHWER", "So viele Wagen f\xe4hrt der Computer. Platz ist f\xfcr acht Wagen insgesamt.", "Wie schnell der Computer f\xe4hrt. Normal ist wie im Spiel vorgesehen.", "START IN %d", "So viele spielen an diesem PC.", "ES FEHLEN NOCH: %d", "So viele Rennen hintereinander. Jeder Platz gibt Punkte, die meisten Punkte gewinnen.", "SIEGER:", "Serie beenden? Die Punkte gehen verloren.", "TASTATUR", "CONTROLLER", "WAGEN", "LACK", "STEUERKREUZ, LACK AUCH MIT %s", "PFEILTASTEN" } },
-        { L"RETOUR", { "LOCAL", "PILOTES IA", "NIVEAU IA", "FACILE", "NORMAL", "DIFFICILE", "Nombre de voitures conduites par l'ordinateur. Huit voitures au maximum en tout.", "Rapidit\xe9 des pilotes de l'ordinateur. Normal : comme le jeu le pr\xe9voit.", "D\xc9PART DANS %d", "Nombre de joueurs sur ce PC.", "JOUEURS MANQUANTS : %d", "Nombre de courses \xe0 la suite. Chaque place donne des points, le plus grand total gagne.", "VAINQUEUR :", "Arr\xea" "ter la s\xe9rie ? Les points seront perdus.", "CLAVIER", "MANETTE", "VOITURE", "PEINTURE", "CROIX, PEINTURE AUSSI AVEC %s", "FL\xc8" "CHES" } },
-        { L"INDIETRO", { "LOCALE", "PILOTI IA", "LIVELLO IA", "FACILE", "NORMALE", "DIFFICILE", "Quante auto guida il computer. In tutto c'\xe8 posto per otto auto.", "Quanto \xe8 veloce il computer. Normale \xe8 come previsto dal gioco.", "VIA TRA %d", "Quanti giocano su questo PC.", "GIOCATORI MANCANTI: %d", "Quante gare di fila. Ogni posto d\xe0 punti, vince chi ne ha di pi\xf9.", "VINCITORE:", "Terminare la serie? I punti andranno persi.", "TASTIERA", "CONTROLLER", "AUTO", "VERNICE", "CROCE, VERNICE ANCHE CON %s", "FRECCE" } },
-        { L"VOLVER", { "LOCAL", "PILOTOS IA", "NIVEL IA", "F\xc1" "CIL", "NORMAL", "DIF\xcd" "CIL", "Cu\xe1ntos coches conduce el ordenador. Caben ocho coches en total.", "Lo r\xe1pido que conduce el ordenador. Normal es como lo tiene el juego.", "SALIDA EN %d", "Cu\xe1ntos juegan en este PC.", "FALTAN JUGADORES: %d", "Cu\xe1ntas carreras seguidas. Cada puesto da puntos, gana quien tenga m\xe1s.", "GANADOR:", "\xbfTerminar la serie? Los puntos se perder\xe1n.", "TECLADO", "MANDO", "COCHE", "PINTURA", "CRUCETA, PINTURA TAMBI\xc9N CON %s", "FLECHAS" } },
-        { L"WSTECZ", { "LOKALNIE", "KIEROWCY SI", "POZIOM SI", "NISKI", "NORMALNY", "WYSOKI", "Ile aut prowadzi komputer. Razem jest miejsce na osiem aut.", "Jak szybki jest komputer.", "START ZA %d", "Ilu graczy gra na tym komputerze.", "BRAKUJE GRACZY: %d", "Liczba rund w serii. Punkty za miejsce na mecie.", "WYGRYWA:", "Koniec serii? To kasuje punkty.", "KLAWIATURA", "KONTROLER", "AUTO", "LAKIER", "D-PAD, LAKIER: %s", "KURSORY" } },
-        { L"VISSZA", { "HELYI", "ELLENFELEK", "SZINT", "ALACSONY", "K\xd6ZEPES", "MAGAS", "Ennyi aut\xf3t vezet a g\xe9p. \xd6sszesen nyolc aut\xf3nak van hely.", "Milyen gyors a g\xe9p.", "RAJT: %d", "Ennyien j\xe1tszanak ezen a g\xe9pen.", "HI\xc1NYZ\xd3 J\xc1T\xc9KOSOK: %d", "Ennyi futam k\xf6veti egym\xe1st. Minden hely pontot \xe9r, a legt\xf6" "bb pont nyer.", "NYERTES:", "V\xe9ge a sorozatnak? A pontok elvesznek.", "KLAVIATURA", "KONTROLLER", "AUT\xd3", "FEST\xc9S", "D-PAD, FEST\xc9S: %s", "NYILAK" } } };
+        { L"", { "LOCAL", "AI DRIVERS", "AI DIFFICULTY", "EASY", "NORMAL", "HARD", "How many cars the computer drives. There is room for eight cars in all.", "How fast the computer drives. Normal is how the game has it.", "STARTS IN %d", "How many people play on this PC.", "PLAYERS MISSING: %d", "WINNER:", "End the series? The points are lost.", "KEYBOARD", "CONTROLLER", "CAR", "PAINT", "D-PAD, PAINT ALSO WITH %s", "ARROW KEYS", "AI CATCH-UP", "OFF", "ON", "Off: they always drive at their own pace, wherever player 1 is.", "On: they get faster behind player 1 and slower far ahead. That is how the game has it." } },
+        { L"ZURÜCK", { "LOKAL", "KI-FAHRER", "KI-ST\xc4RKE", "LEICHT", "NORMAL", "SCHWER", "So viele Wagen f\xe4hrt der Computer. Platz ist f\xfcr acht Wagen insgesamt.", "Wie schnell der Computer f\xe4hrt. Normal ist wie im Spiel vorgesehen.", "START IN %d", "So viele spielen an diesem PC.", "ES FEHLEN NOCH: %d", "SIEGER:", "Serie beenden? Die Punkte gehen verloren.", "TASTATUR", "CONTROLLER", "WAGEN", "LACK", "STEUERKREUZ, LACK AUCH MIT %s", "PFEILTASTEN", "KI-AUFHOLHILFE", "AUS", "AN", "Aus: Sie fahren immer ihr eigenes Tempo, egal, wo Spieler 1 ist.", "An: Hinter Spieler 1 werden sie schneller, weit davor langsamer. So ist es im Spiel vorgesehen." } },
+        { L"RETOUR", { "LOCAL", "PILOTES IA", "NIVEAU IA", "FACILE", "NORMAL", "DIFFICILE", "Nombre de voitures conduites par l'ordinateur. Huit voitures au maximum en tout.", "Rapidit\xe9 des pilotes de l'ordinateur. Normal : comme le jeu le pr\xe9voit.", "D\xc9PART DANS %d", "Nombre de joueurs sur ce PC.", "JOUEURS MANQUANTS : %d", "VAINQUEUR :", "Arr\xea" "ter la s\xe9rie ? Les points seront perdus.", "CLAVIER", "MANETTE", "VOITURE", "PEINTURE", "CROIX, PEINTURE AUSSI AVEC %s", "FL\xc8" "CHES", "RATTRAPAGE IA", "NON", "OUI", "Non : ils roulent toujours \xe0 leur propre rythme, o\xf9 que soit le joueur 1.", "Oui : plus rapides derri\xe8re le joueur 1, plus lents loin devant. C'est ce que le jeu pr\xe9voit." } },
+        { L"INDIETRO", { "LOCALE", "PILOTI IA", "LIVELLO IA", "FACILE", "NORMALE", "DIFFICILE", "Quante auto guida il computer. In tutto c'\xe8 posto per otto auto.", "Quanto \xe8 veloce il computer. Normale \xe8 come previsto dal gioco.", "VIA TRA %d", "Quanti giocano su questo PC.", "GIOCATORI MANCANTI: %d", "VINCITORE:", "Terminare la serie? I punti andranno persi.", "TASTIERA", "CONTROLLER", "AUTO", "VERNICE", "CROCE, VERNICE ANCHE CON %s", "FRECCE", "RECUPERO IA", "NO", "S\xcc", "No: guidano sempre al proprio ritmo, ovunque sia il giocatore 1.", "S\xec: pi\xf9 veloci dietro al giocatore 1, pi\xf9 lenti molto avanti. Cos\xec \xe8 previsto dal gioco." } },
+        { L"VOLVER", { "LOCAL", "PILOTOS IA", "NIVEL IA", "F\xc1" "CIL", "NORMAL", "DIF\xcd" "CIL", "Cu\xe1ntos coches conduce el ordenador. Caben ocho coches en total.", "Lo r\xe1pido que conduce el ordenador. Normal es como lo tiene el juego.", "SALIDA EN %d", "Cu\xe1ntos juegan en este PC.", "FALTAN JUGADORES: %d", "GANADOR:", "\xbfTerminar la serie? Los puntos se perder\xe1n.", "TECLADO", "MANDO", "COCHE", "PINTURA", "CRUCETA, PINTURA TAMBI\xc9N CON %s", "FLECHAS", "RECUPERACI\xd3N IA", "NO", "S\xcd", "No: conducen siempre a su propio ritmo, est\xe9 donde est\xe9 el jugador 1.", "S\xed: m\xe1s r\xe1pidos detr\xe1s del jugador 1, m\xe1s lentos muy por delante. As\xed lo tiene el juego." } },
+        { L"WSTECZ", { "LOKALNIE", "KIEROWCY SI", "POZIOM SI", "NISKI", "NORMALNY", "WYSOKI", "Ile aut prowadzi komputer. Razem jest miejsce na osiem aut.", "Jak szybki jest komputer.", "START ZA %d", "Ilu graczy gra na tym komputerze.", "BRAKUJE GRACZY: %d", "WYGRYWA:", "Koniec serii? To kasuje punkty.", "KLAWIATURA", "KONTROLER", "AUTO", "LAKIER", "D-PAD, LAKIER: %s", "KURSORY", "DOGANIANIE SI", "NIE", "TAK", "Nie: komputer jedzie zawsze swoim tempem.", "Tak: za graczem 1 jedzie szybciej, daleko przed nim wolniej." } },
+        { L"VISSZA", { "HELYI", "ELLENFELEK", "SZINT", "ALACSONY", "K\xd6ZEPES", "MAGAS", "Ennyi aut\xf3t vezet a g\xe9p. \xd6sszesen nyolc aut\xf3nak van hely.", "Milyen gyors a g\xe9p.", "RAJT: %d", "Ennyien j\xe1tszanak ezen a g\xe9pen.", "HI\xc1NYZ\xd3 J\xc1T\xc9KOSOK: %d", "NYERTES:", "V\xe9ge a sorozatnak? A pontok elvesznek.", "KLAVIATURA", "KONTROLLER", "AUT\xd3", "FEST\xc9S", "D-PAD, FEST\xc9S: %s", "NYILAK", "FELZ\xc1RK\xd3Z\xc1S", "NEM", "IGEN", "Nem: a g\xe9p mindig a saj\xe1t temp\xf3j\xe1" "ban vezet.", "Igen: az 1. j\xe1t\xe9kos m\xf6g\xf6tt gyorsabb, messze el\xf6l lassabb." } } };
     const uint32_t* t = *(const uint32_t**)va(VA_TEXTS); const wchar_t* back = t && t[0] > TEXT_BACK ? (const wchar_t*)t[1 + 2 * TEXT_BACK] : NULL;
     auto* mine = &W[0]; if (back) for (auto& w : W) if (!wcscmp(back, w.back)) mine = &w;
     for (int i = 0; i < N; i++) if (!strcmp(what, NAMES[i])) return mine->text[i];
@@ -754,7 +720,7 @@ static const char* word(const char* what) {
 
 // Where everybody joins and chooses at the same time, the menu needs to know which device a key came from. Numbers
 // there: 0 the keyboard, 1 its second half, 2 to 5 the controllers.
-enum { K_OK, K_BACK, K_LEFT, K_RIGHT, K_UP, K_DOWN, K_LB, K_RB, K_N };
+enum { K_OK, K_BACK, K_LEFT, K_RIGHT, K_UP, K_DOWN, K_LB, K_RB, K_N, K_DELETE = K_N };
 static const int WHO_HALF = 1, WHO_PAD = 2, WHO_N = WHO_PAD + PLAYERS;
 static unsigned char* pad_number(int n) { for (int i = 0; i < all_devices(); i++) if (is_pad(device(i)) && !n--) return device(i); return NULL; }
 static int pad_held(unsigned char* d, int* leans = NULL) {        // a bit per key; leans: which way stick and cross are, however little
@@ -764,6 +730,7 @@ static int pad_held(unsigned char* d, int* leans = NULL) {        // a bit per k
     if (leans) *leans = (j.lX < -1200) | (j.lX > 1200) << 1 | (j.lY < -1200) << 2 | (j.lY > 1200) << 3 | (LOWORD(j.rgdwPOV[0]) != 0xffff ? 1 + j.rgdwPOV[0] / 4500 : 0) << 4;
     if (j.rgbButtons[sony ? 1 : 0] & 0x80) m |= 1 << K_OK;
     if (j.rgbButtons[sony ? 2 : 1] & 0x80) m |= 1 << K_BACK;
+    if (j.rgbButtons[sony ? 0 : 2] & 0x80) m |= 1 << K_DELETE;     // square, X
     if (j.rgbButtons[4] & 0x80) m |= 1 << K_LB;
     if (j.rgbButtons[5] & 0x80) m |= 1 << K_RB;
     if (LOWORD(j.rgdwPOV[0]) != 0xffff) { static const int WAY[] = { K_UP, K_RIGHT, K_DOWN, K_LEFT }; m |= 1 << WAY[(j.rgdwPOV[0] + 4500) / 9000 % 4]; }
@@ -776,7 +743,7 @@ static const char* new_keys(bool start) {                       // "2:ok 0:left 
     static int was[PLAYERS], leant[PLAYERS]; static DWORD again[PLAYERS], padAt, stickAt, waits[K_N]; static char out[256];
     DWORD now = GetTickCount(); const unsigned char* pressed = va(VA_PRESSED); int got[WHO_N] = {};
     for (int p = 0; p < PLAYERS; p++) {
-        unsigned char* d = pad_number(p); int leans = 0, is = d ? pad_held(d, &leans) : 0, fresh = is & ~was[p], ways = is & ~(1 << K_OK | 1 << K_BACK);
+        unsigned char* d = pad_number(p); int leans = 0, is = d ? pad_held(d, &leans) & ~(1 << K_DELETE) : 0, fresh = is & ~was[p], ways = is & ~(1 << K_OK | 1 << K_BACK);
         if (fresh) { padAt = now; waits[K_OK] = waits[K_BACK] = 0; }
         if (leans && leans != leant[p]) { stickAt = now; for (int k = K_LEFT; k < K_N; k++) waits[k] = 0; }
         leant[p] = leans;
@@ -797,6 +764,10 @@ static const char* new_keys(bool start) {                       // "2:ok 0:left 
     for (int w = 0; w < WHO_N; w++) for (int k = 0; k < K_N; k++) if (got[w] >> k & 1 && n < 240) n += snprintf(out + n, sizeof out - n, "%d:%s ", w, NAME[k]);
     return out;
 }
+static bool delete_pressed() {                                 // on a controller, since the last time. fo2_zoom.dll makes no key out of this button
+    static bool was; bool is = false; for (int p = 0; p < PLAYERS; p++) if (unsigned char* d = pad_number(p)) is |= pad_held(d) >> K_DELETE & 1;
+    bool fresh = is && !was; was = is; return fresh;
+}
 static const char* half_ok() { for (Key& k : g_keys) if (k.slot == (int)SLOT_OK) return k.text; return ""; }
 
 static const char* half_ways() {                               // "W A S D", as set in fo2_split.txt
@@ -814,7 +785,7 @@ static const char* hand() {                                   // what was used l
 }
 
 static int g_players = 2;                                      // how many can play
-static char g_kept[256], g_series[160];                        // who played last, how the series of races stands: the menus are built anew after a race
+static char g_kept[256], g_series[160], g_cup[160];            // who played last, how the series of races stands, the tracks of the cup: the menus are built anew after a race
 // The menu after a race has "repeat race" marked, and the way to another track is the last one, "back to menu": whoever only
 // presses OK stays on the same track. In a career race the game marks the last one; here too, and it says what it does.
 static const unsigned VA_CALL_LAST = 0x493324, VA_ADD_ITEM = 0x491230, VA_MARKED = 0x8dbe40, VA_ITEMS = 0x8dc0c4, TEXT_SELECT_RACE = 445, TEXT_CONTINUE = 540;
@@ -856,6 +827,8 @@ static int __cdecl lua_split(lua_State* L) {
     else if (!strcmp(s, "keep")) { snprintf(g_kept, sizeof g_kept, "%s", a); logln("race: %s", g_kept); }
     else if (!strcmp(s, "kept")) r = g_kept;
     else if (!strcmp(s, "series")) { if (args > 1) snprintf(g_series, sizeof g_series, "%s", a); r = g_series; }
+    else if (!strcmp(s, "cup")) { if (args > 1) snprintf(g_cup, sizeof g_cup, "%s", a); r = g_cup; }
+    else if (!strcmp(s, "delete")) r = delete_pressed() ? "1" : "";
     else if (!strcmp(s, "log")) logln("%s", a);
     else if (!strcmp(s, "pads")) find_pads();
     else if (!strcmp(s, "on")) split_on(a);
@@ -866,10 +839,14 @@ static void after_menu(lua_State* L) {                         // main.bed has r
     if (g_ownView >= 0) *(int*)va(VA_OWN_VIEW) = g_ownView;
     g_ownView = -1; g_viewHost = NULL;
     split_off();
-    lua_register(L, "FO2Split", lua_split);
+    lua_register(L, "FO2Split", lua_split); pictures_for(L);
     char err[300]; static bool said;
     if (!lua_run(L, "@fo2_split", MENU_SCRIPT, err, sizeof err)) { logln("menu: %s", err); if (!said) { said = true; tell("fo2_split.asi: split screen stays off, the game's menus are not the ones it needs.\n\nA mod may have changed them. Switch the other mods off in the Mod Manager and try again."); } }
-    else if (!said) { said = true; logln("menu: Multiplayer has Local"); }
+    else {
+        if (!pictures_work()) { if (!said) logln("no pictures in the list of a cup: other code than expected"); }
+        else if (!lua_run(L, "@fo2_split_cup", "pictures_in_cup(FO2SplitCup)", err, sizeof err, MAP_PICTURES)) logln("no pictures in the list of a cup (%s)", err);
+        if (!said) { said = true; logln("menu: Multiplayer has Local"); }
+    }
     p26::page(L, "split");
 }
 
@@ -886,7 +863,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
         if (!find_pictures(inst)) { logln("%s is missing: nothing changed", g_pictures); tell_missing("fo2_split.asi", g_pictures); return TRUE; }
         if (!is_call(VA_CALL_LIST, VA_LIST) || !put_call(VA_CALL_LIST, (void*)read_list)) { logln("could not reach the archives: nothing changed"); return TRUE; }
         read_settings(); for (Setting& s : g_set) s.saved = s.value;
-        if (g_oldLaps) { g_set[LAPS].saved = -1; save_settings(); }
+        if (g_oldLines) { g_set[LAPS].saved = -1; save_settings(); }
         g_count = va(VA_COUNT);
         if (!take_main(NULL, after_menu)) { logln("could not reach the menus: nothing changed"); return TRUE; }
         p26::start(g_page, 1, g_dir, logln);

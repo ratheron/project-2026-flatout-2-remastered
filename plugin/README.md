@@ -101,7 +101,7 @@ the stick. `g++ -DFO2_TEST` makes a build for tests: the stick comes from `fo2_s
   (`0x7e3`). When no player drives any more, the host's plugin moves the game's own limit (`+0x2c`) to 5 seconds from then, 15 if a
   player has arrived; the game does the rest as always.
 - Pages (`steam_pages.h`): rows CAR and PAINT where a car is chosen for a network game, and the map's picture where the host chooses maps
-  (`single_player_track_images1` to `30`, two maps to a file, one file loaded at a time). Nothing of it goes over the network.
+  (`map_pictures.h`: `single_player_track_images1` to `30`, two maps to a file, one file loaded at a time). Nothing of it goes over the network.
 - Kick and ban (`steam_kick.h`, `steam_out.h`): the host decides, in the lobby. A ban holds as long as the lobby is open.
 - What other PCs send is checked before the game reads it (`steam_guard.h`): hardened against malformed packets.
 - The host quits a race: all are back in the lobby and the game stays open.
@@ -113,6 +113,10 @@ the stick. `g++ -DFO2_TEST` makes a build for tests: the stick comes from `fo2_s
 
 - The PC game still has the consoles' split screen, but no menu leads there. The plugin adds the menu (`split_menu.h`), run
   as Lua after the game's own `main.bed`, and counts the points of a series of races.
+- A cup is put together on the game's page for network games (`multiplayerbuildtournament.bed`), one list per kind of race. The choice of a track
+  stays split screen's own. The pictures on the list come from `map_pictures.h`, shared with `fo2_steam`. Another version of that
+  page: single races only, with a line in the log.
+- Catch-up off is `handicap.h`, as in network games: the profile of the computer drivers is changed after the game has loaded it for a race.
 - The race ends if fewer than two controllers are connected (`0x4947c4`); the plugin writes 2 while such a race runs. It adds a
   device manager for controllers three and four and a second keyboard with other keys.
 - The game has a layout for two and four views, the plugin adds one for three. Messages, map and dark bars move into their
