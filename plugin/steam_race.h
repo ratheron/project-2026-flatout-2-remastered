@@ -31,7 +31,7 @@ static const unsigned L_FIRST = 0x8, L_RUNS = 0x18, L_LOOK = 0x28;              
 static const unsigned E_DRIVER = 0x4, IS_FINISHED = 0x14, IS_OUT = 0x18, IS_GONE = 0x20;      // entry: his place among all drivers of the race; its functions
 static const unsigned L_TIME = 0x24, L_LIMIT = 0x2c;             // list: time of the race in ms; when it ends for everybody who is still driving, -1: never
 static const unsigned VA_SEND_NOW = 0x457fd0, SHOW_RESULTS = 0x7e3, ALL_BUTTONS = 4;       // stdcall(queue), eax: event; what the game sends itself when a race is over
-static const unsigned VA_PAGES = 0x8da5e0, P_KIND = 0x8, P_STAGE = 0x10, P_OPEN = 0x2c;     // the page: 4: results with "watch race", 3: the pause menu; 2: made after the end of the race, 4: on the way back; it is on the screen
+static const unsigned VA_PAGES = 0x8da5e0, P_KIND = 0x8, P_STAGE = 0x10, P_OPEN = 0x2c, P_HELD = 0x50;     // the page: 4: results with "watch race", 3: probably the one for a missing controller; 2: made after the end of the race, 4: on the way back; it is on the screen; as long as this is set it takes no results
 static bool g_endWorks, g_limitWorks, g_pageWorks;
 static bool says(u8* e, unsigned what) { return method(e, what) & 0xff; }
 static bool over_for(u8* e) { return says(e, IS_FINISHED) || says(e, IS_OUT) || says(e, IS_GONE); }
@@ -42,7 +42,7 @@ static void look_at_page(u8* g) {                               // every frame a
     if (done || !g_pageWorks || !p || U32(g, 0x458) != 2) return;
     if (U32(p, P_STAGE) == 2 || U32(p, P_STAGE) == 4) { done = true; return; }
     DWORD now = GetTickCount() | 1; if (!since) since = now;
-    bool watch = U32(p, P_KIND) == 4 && U32(p, P_OPEN); if (now - since <= (watch ? 1000u : 6000u) || U32(p, P_KIND) == 3) return;       // without the page on the screen: the game shows the wreck for 4 seconds first
+    bool watch = U32(p, P_KIND) == 4 && U32(p, P_OPEN); if (now - since <= (watch ? 1000u : 6000u) || U32(p, P_KIND) == 3 || U32(p, P_HELD)) return;       // without the page on the screen: the game shows the wreck for 4 seconds first
     unsigned ev[9] = { SHOW_RESULTS, 0, ALL_BUTTONS, 0xffff, 0 }, *e = ev; void *q = *(void**)va(0x8e8414), *f = va(VA_SEND_NOW); done = true;
     asm volatile("pushal\n pushl %1\n call *%2\n popal" : : "a"(e), "d"(q), "S"(f) : "cc", "memory");
     logln("race: over, but the page still had only 'watch race': the results come now");
@@ -75,7 +75,7 @@ static void take_end() {
     static const struct { unsigned at; u8 is[6]; } LIMIT[] = { { 0x47d0f8, { 0x8B, 0x78, 0x2C, 0x83, 0xFF, 0xFF } }, { 0x47d100, { 0x39, 0x7C, 0x24, 0x3C, 0x7C, 0x58 } }, { 0x47acb5, { 0x8B, 0x41, 0x2C, 0x83, 0xF8, 0xFF } } };
     g_limitWorks = g_endWorks; for (auto& c : LIMIT) g_limitWorks = g_limitWorks && !memcmp(va(c.at), c.is, 6);
     static const struct { unsigned at; u8 is[7]; } PAGE[] = { { 0x457fd0, { 0x83, 0xEC, 0x24, 0x53, 0x8B, 0x5C, 0x24 } }, { 0x45b419, { 0xC7, 0x44, 0x24, 0x14, 0xE3, 0x07, 0x00 } }, { 0x4935aa, { 0xC7, 0x45, 0x08, 0x04, 0x00, 0x00, 0x00 } },
-        { 0x492f04, { 0xC7, 0x45, 0x10, 0x02, 0x00, 0x00, 0x00 } }, { 0x492ea3, { 0x83, 0x7D, 0x10, 0x04, 0x0F, 0x84, 0xEC } }, { 0x492ead, { 0x8B, 0x45, 0x08, 0x83, 0xF8, 0x03, 0x0F } }, { 0x492ec4, { 0x8B, 0x45, 0x2C, 0x85, 0xC0, 0xA1, 0x10 } },
+        { 0x492f04, { 0xC7, 0x45, 0x10, 0x02, 0x00, 0x00, 0x00 } }, { 0x492ea3, { 0x83, 0x7D, 0x10, 0x04, 0x0F, 0x84, 0xEC } }, { 0x492ead, { 0x8B, 0x45, 0x08, 0x83, 0xF8, 0x03, 0x0F } }, { 0x492eb9, { 0x8B, 0x45, 0x50, 0x85, 0xC0, 0x0F, 0x85 } }, { 0x492ec4, { 0x8B, 0x45, 0x2C, 0x85, 0xC0, 0xA1, 0x10 } },
         { 0x494550, { 0x8B, 0x44, 0x24, 0x04, 0x8B, 0x0D, 0xE0 } }, { 0x492ac1, { 0x8B, 0x4C, 0x24, 0x58, 0x8B, 0x51, 0x08 } } };
     g_pageWorks = g_endWorks; for (auto& c : PAGE) g_pageWorks = g_pageWorks && !memcmp(va(c.at), c.is, 7);
     if (g_endWorks && !g_pageWorks) logln("the page with the results stays as the game has it: other code than expected");

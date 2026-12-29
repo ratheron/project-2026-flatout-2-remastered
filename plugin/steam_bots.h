@@ -335,6 +335,7 @@ static int __cdecl lua_bots(lua_State* L) {                    // FO2Bots(what [
     else if (is("bye")) { bots_bye(); return 0; }
     else if (is("woman")) { n = bot_at(n); r = n >= 2 && n <= 4; }                 // the game's names in their order: Jack, Katie, Sofia, Sally, Jason, Ray
     else if (is("dice")) r = rand();
+    else if (is("clock")) r = (int)(GetTickCount() & 0xffffff);  // milliseconds; as a Lua number exact to the last one
     else if (is("points") && (n = bot_at(n)) >= 1 && n <= BOTS_MAX) { const char* p = lua_gettop(L) > 2 ? lua_tostring(L, 3) : NULL; if (p) { points[n] = atoi(p); return 0; } r = points[n]; }
     else if (is("cars")) { if (v) { snprintf(cars, sizeof cars, "%s", v); return 0; } lua_pushstring(L, cars); return 1; }      // which cars the lobby allowed when they chose theirs
     char out[16]; snprintf(out, sizeof out, "%d", r); lua_pushstring(L, out); return 1;

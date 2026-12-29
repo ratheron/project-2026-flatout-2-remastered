@@ -847,7 +847,7 @@ static void save_settings() {
     if (FILE* in = fopen(path, "r")) {
         char line[256], key[64];
         while (fgets(line, sizeof line, in)) {
-            int which = -1; if (ended && sscanf(line, "%63s", key) == 1) for (int i = 0; i < 3; i++) if (!done[i] && !_stricmp(key, NAME[i])) which = i;
+            int which = -1; if (ended && sscanf(line, "%63s", key) == 1) for (int i = 0; i < 3; i++) if (!_stricmp(key, NAME[i])) which = i;      // each of them, if it is there twice: the last one counts
             ended = strchr(line, '\n') != NULL; if (which < 0) { fputs(line, out); continue; }
             done[which] = true; const char* note = strchr(line, '#');
             if (note) fprintf(out, "%-20s %s", mine[which], note); else { fprintf(out, "%s\n", mine[which]); ended = true; }
@@ -1340,9 +1340,9 @@ end
 -- the lobby of a host with computer drivers: as many as set, but only on free places
 if FO2Bots('able') then
 	local before, before_init = lobby.update, lobby.init
-	local gone, frames, silent
+	local gone, frames, silent, waiting
 	function lobby.init(self)
-		gone, frames, silent = nil, 0, 0
+		gone, frames, silent = nil, 0, nil
 		FO2Bots('save')
 		before_init(self)
 	end
@@ -1410,13 +1410,13 @@ if FO2Bots('able') then
 		local same = string.sub(told, 3) == text
 		if people < 2 or bots('now') < 1 then
 			if told ~= "" then FO2Bots('told', "") end
-			silent = 0
+			silent = nil
 		elseif same and people <= tonumber(string.sub(told, 1, 1)) then
 			FO2Bots('told', string.format("%d %s", people, text))
-			silent = 0
-		elseif silent < 200 then
-			silent = silent + 1             -- a new player's lobby has to be there first
-		else
+			silent = nil
+		elseif not silent or people ~= waiting then
+			silent, waiting = bots('clock'), people         -- a new player's lobby has to be there first
+		elseif math.abs(bots('clock') - silent) > 3500 then
 			FO2Bots('told', string.format("%d %s", people, text))
 			Session:GetTextChat():AddLocalLine(L(text), Session:GetLocalPlayer(1).UId)
 		end
