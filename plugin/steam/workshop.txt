@@ -45,7 +45,7 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]AI drivers look like the characters they are named after.
 [*]Choosing a car has two rows, CAR and PAINT, as in split screen. The host sees a picture of each map.
 [/list]
-[b]The host needs 1.3[/b] for the start, the end of the race, the catch-up, the smooth AI cars and their lap times. [b]Each player needs 1.3[/b] on their own PC for the characters and the rows CAR and PAINT. 1.2.1 and 1.3 can play together. Updates install themselves the next time you start the game.
+[b]The host needs 1.3[/b] for the start, the end of the race, the catch-up, the smooth AI cars and their lap times. [b]Each player needs 1.3[/b] on their own PC for the sure way back to the lobby, the characters and the rows CAR and PAINT. 1.2.1 and 1.3 can play together, but a player who still has 1.2.1 can get stuck on "watch race" after a race. So everybody should start the game once before you play: that installs the update.
 
 [h2]Update 1.2.1[/h2]
 If the host quit a race and started the next one within 20 seconds, a player who had not been in the first race was sent back to the lobby. That is fixed. Updates install themselves the next time you start the game.
