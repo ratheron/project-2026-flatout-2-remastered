@@ -23,13 +23,13 @@ PLAY
   next track, with the same players and cars.
 
   Tournament: several races with points. After the settings you get the list of
-  its tracks. Add up to 12, or take one of the game's ready lists. To change one,
-  choose EDIT, go to the track and press A (Enter) for another track or other
-  laps, or X (Delete; square on a PlayStation controller) to delete it. CONTINUE
-  leads to the cars. After each race there is a table. The places give 10, 8, 6,
-  5, 4, 3, 2 and 1 points, for the AI drivers too, and the most points win. A race
-  you leave early does not count and starts again. Afterwards the list is still
-  there, for another round or for changes.
+  its tracks. ADD TRACKS adds one, up to 12, and PRESETS has the game's ready
+  lists. To change one, choose EDIT QUEUE, go to the track and press A (Enter) for
+  another track or other laps, or X (Delete; square on a PlayStation controller)
+  to delete it. CONTINUE leads to the cars. After each race there is a table. The
+  places give 10, 8, 6, 5, 4, 3, 2 and 1 points, for the AI drivers too, and the
+  most points win. A race you leave early does not count and starts again.
+  Afterwards the list is still there, for another round or for changes.
 
   AI catch-up: on, the AI drivers speed up when they are behind player 1 and wait
   when they are ahead, as the game has it. Off, they drive at their own pace.
