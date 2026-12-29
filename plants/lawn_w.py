@@ -4,16 +4,6 @@ usage: lawn_w.py layout-folder(original data) ground.npz grass.npz lightmap.dds 
 Size lines: 0 and 1 the two of the original, 2 short tufts, 3 tall grass. The low bits of the colour tell shader/grass2.hlsl the rest, see there"""
 import io, os, sys; from pathlib import Path; from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent)); from track import *
-def line_dist(m, cap):                                 # cells to the nearest True along the second axis
-    idx = np.arange(m.shape[1], dtype=np.float32)[None]; a = np.where(m, idx, -1e6).astype(np.float32); f = idx - np.maximum.accumulate(a, 1); a = np.where(m, idx, 1e6).astype(np.float32); g = np.minimum.accumulate(a[:, ::-1], 1)[:, ::-1] - idx; return np.minimum(np.minimum(f, g), cap)
-def edt_cap(m, cap):                                   # exact distance in cells to the nearest True cell, up to cap
-    g = line_dist(m, cap) ** 2; e = g.copy()
-    for d in range(1, int(cap) + 1): np.minimum(e[d:], g[:-d] + d * d, out=e[d:]); np.minimum(e[:-d], g[d:] + d * d, out=e[:-d])
-    return np.sqrt(np.minimum(e, cap * cap))
-def far_from(m, cap, C=.25, k=4):                      # distance in metres to the nearest True cell: exact near by, on a 1 m grid further away
-    near = min(cap, 9.0); f = edt_cap(m, near / C) * C
-    if cap <= near: return f
-    n0, n1 = [-(-v // k) * k for v in m.shape]; q = np.zeros((n0, n1), bool); q[:m.shape[0], :m.shape[1]] = m; c = edt_cap(q.reshape(n0 // k, k, n1 // k, k).any((1, 3)), cap / C / k) * C * k; c = np.kron(c.astype(np.float32), np.ones((k, k), np.float32))[:m.shape[0], :m.shape[1]]; t = np.clip((f - 6.5) / 2, 0, 1); return f * (1 - t) + np.maximum(c, f) * t
 src, gnd, gm, lmap, out = Path(sys.argv[1]), np.load(sys.argv[2]), np.load(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[5]); 
 def drop():                                              # gives back the large maps that no later line and no function reads (the PC has little memory to spare)
     import inspect, re, types; line = inspect.currentframe().f_back.f_lineno; rest = "\n".join(Path(__file__).read_text(encoding="utf8").split("\n")[line:]); used = set(re.findall(r"[A-Za-z_]\w*", rest)); G_ = globals(); gone = 0

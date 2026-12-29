@@ -86,19 +86,21 @@ def own_plant(c, row):
     o = done(im, al, W, Hh); a1 = o[..., 3] / 255; ed = np.linspace(rows[0], base, 7); mids = (ed[:-1] + ed[1:]) / 2; ks = []
     for a_, b_ in zip(ed[:-1].astype(int), ed[1:].astype(int)): g0 = (c[a_:b_, :, :3] * al0[a_:b_, :, None]).sum((0, 1)) / max(al0[a_:b_].sum(), 1); g1 = (o[a_:b_, :, :3] * a1[a_:b_, :, None]).sum((0, 1)) / max(a1[a_:b_].sum(), 1); ks.append(np.clip(g0 / np.maximum(g1, 1), .5, 1.9) if a1[a_:b_].sum() > 200 else np.ones(3))
     o[..., :3] = np.clip(o[..., :3] * np.stack([np.interp(np.arange(Hh), mids, np.array(ks)[:, k]) for k in range(3)], 1)[:, None], 0, 255); m0 = (c[..., :3] * al0[..., None]).sum((0, 1)) / al0.sum(); m1 = (o[..., :3] * a1[..., None]).sum((0, 1)) / a1.sum(); o[..., :3] = np.clip(o[..., :3] * (m0 / m1), 0, 255); m1 = (o[..., :3] * a1[..., None]).sum((0, 1)) / a1.sum(); print(f"own plant row {row}: cover old {want:.3f} new {(a1 > .4).mean():.3f} | mean colour old {m0.round()} new {m1.round()}"); return o.round().astype(np.uint8)
-old, out = Image.open(sys.argv[1]).convert("RGBA"), sys.argv[2]; S = np.asarray(old).copy(); info = []
+info = []
 def even(c, foot, tip, want=(92., 112., 46.)):                          # all grass pictures get the same mean colour as the shader shows it, so the three cards of a tuft fit together
     a = c[..., 3:] / 255; g = np.linspace(tip, foot, c.shape[0])[:, None, None]; mean = (c[..., :3] * a * g).sum((0, 1)) / a.sum(); k = (np.array(want) @ [.3, .59, .11]) / (mean @ [.3, .59, .11]); c[..., :3] = np.clip(c[..., :3] * k, 0, 255); info.append((c[..., 3] > 102).mean()); return c.round().astype(np.uint8)
-for q in range(16 if os.environ.get("OWNPICS", "1") == "1" else 0): y0, x0 = q // 4 * 512, q % 4 * 512; S[y0:y0 + 512, x0:x0 + 512] = own_plant(S[y0:y0 + 512, x0:x0 + 512].copy(), q // 4)
-rng = np.random.default_rng(77)                                          # the grass itself stays as it was
-for q in range(16):                                                      # short lawn
-    S[q // 4 * 128:q // 4 * 128 + 128, 2048 + q % 4 * 512:2560 + q % 4 * 512] = even(cell(512, 128, int(rng.integers(37, 41)), 6.4, .35, (.50, .97), .05 if q % 4 else .14, 0, .93), .70, 1.58)
-for q in range(12):                                                      # medium
-    S[2048 + q // 4 * 256:2304 + q // 4 * 256, 2048 + q % 4 * 512:2560 + q % 4 * 512] = even(cell(512, 256, int(rng.integers(35, 41)), 6.0, .42, (.42, .97), .06 if q % 4 else .14, 0 if q < 9 else .05, .80), .70, 1.25)
-for q in range(16):                                                      # long, the last two rows with seed heads, one of them with more dry blades
-    S[512 + q // 4 * 384:896 + q // 4 * 384, 2048 + q % 4 * 512:2560 + q % 4 * 512] = even(cell(512, 384, int(rng.integers(34, 41)), 6.0, .34, (.40, .97), (.06, .08, .08, .30)[q // 4], (0, 0, .10, .20)[q // 4], .62), .55, 1.20)
-Image.fromarray(S).save(out); print("cells", len(info), "covered share short %.2f medium %.2f long %.2f" % (np.mean(info[:16]), np.mean(info[16:28]), np.mean(info[28:])))
-if len(sys.argv) > 3:
-    b = np.full((1500, 2048, 3), (74, 66, 40), np.float32); y = 0
-    for y0, h in ((0, 256), (512, 384), (896 + 384, 384), (2048, 256)): c = S[y0:y0 + h, 2048:4096].astype(np.float32); a = c[..., 3:] / 255; b[y:y + h] = b[y:y + h] * (1 - a) + c[..., :3] * a; y += h + 4
-    Image.fromarray(np.clip(b[:y], 0, 255).astype(np.uint8)).save(sys.argv[3], quality=92)
+if __name__ == "__main__":                                              # lawn_tex.py uses the functions above
+    old, out = Image.open(sys.argv[1]).convert("RGBA"), sys.argv[2]; S = np.asarray(old).copy()
+    for q in range(16 if os.environ.get("OWNPICS", "1") == "1" else 0): y0, x0 = q // 4 * 512, q % 4 * 512; S[y0:y0 + 512, x0:x0 + 512] = own_plant(S[y0:y0 + 512, x0:x0 + 512].copy(), q // 4)
+    rng = np.random.default_rng(77)                                          # the grass itself stays as it was
+    for q in range(16):                                                      # short lawn
+        S[q // 4 * 128:q // 4 * 128 + 128, 2048 + q % 4 * 512:2560 + q % 4 * 512] = even(cell(512, 128, int(rng.integers(37, 41)), 6.4, .35, (.50, .97), .05 if q % 4 else .14, 0, .93), .70, 1.58)
+    for q in range(12):                                                      # medium
+        S[2048 + q // 4 * 256:2304 + q // 4 * 256, 2048 + q % 4 * 512:2560 + q % 4 * 512] = even(cell(512, 256, int(rng.integers(35, 41)), 6.0, .42, (.42, .97), .06 if q % 4 else .14, 0 if q < 9 else .05, .80), .70, 1.25)
+    for q in range(16):                                                      # long, the last two rows with seed heads, one of them with more dry blades
+        S[512 + q // 4 * 384:896 + q // 4 * 384, 2048 + q % 4 * 512:2560 + q % 4 * 512] = even(cell(512, 384, int(rng.integers(34, 41)), 6.0, .34, (.40, .97), (.06, .08, .08, .30)[q // 4], (0, 0, .10, .20)[q // 4], .62), .55, 1.20)
+    Image.fromarray(S).save(out); print("cells", len(info), "covered share short %.2f medium %.2f long %.2f" % (np.mean(info[:16]), np.mean(info[16:28]), np.mean(info[28:])))
+    if len(sys.argv) > 3:
+        b = np.full((1500, 2048, 3), (74, 66, 40), np.float32); y = 0
+        for y0, h in ((0, 256), (512, 384), (896 + 384, 384), (2048, 256)): c = S[y0:y0 + h, 2048:4096].astype(np.float32); a = c[..., 3:] / 255; b[y:y + h] = b[y:y + h] * (1 - a) + c[..., :3] * a; y += h + 4
+        Image.fromarray(np.clip(b[:y], 0, 255).astype(np.uint8)).save(sys.argv[3], quality=92)

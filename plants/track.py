@@ -101,3 +101,15 @@ class TopMap:
             order = np.argsort(y, kind="stable"); q, y, T = q[order], y[order], T[order]; last = np.unique(q[::-1], return_index=True); q2 = last[0]; s = len(q) - 1 - last[1]; up = y[s] > self.h[q2]; self.h[q2[up]] = y[s][up]; self.tri[q2[up]] = T[s][up]
         self.h = self.h.reshape(self.nx, self.nz); self.tri = self.tri.reshape(self.nx, self.nz)
     def index(self, x, z): return np.clip(((np.asarray(x) - self.lo[0]) / self.cell).astype(int), 0, self.nx - 1), np.clip(((np.asarray(z) - self.lo[1]) / self.cell).astype(int), 0, self.nz - 1)
+
+# ---- distances on the ground grid
+def line_dist(m, cap):                                 # cells to the nearest True along the second axis
+    idx = np.arange(m.shape[1], dtype=np.float32)[None]; a = np.where(m, idx, -1e6).astype(np.float32); f = idx - np.maximum.accumulate(a, 1); a = np.where(m, idx, 1e6).astype(np.float32); g = np.minimum.accumulate(a[:, ::-1], 1)[:, ::-1] - idx; return np.minimum(np.minimum(f, g), cap)
+def edt_cap(m, cap):                                   # exact distance in cells to the nearest True cell, up to cap
+    g = line_dist(m, cap) ** 2; e = g.copy()
+    for d in range(1, int(cap) + 1): np.minimum(e[d:], g[:-d] + d * d, out=e[d:]); np.minimum(e[:-d], g[d:] + d * d, out=e[:-d])
+    return np.sqrt(np.minimum(e, cap * cap))
+def far_from(m, cap, C=.25, k=4):                      # distance in metres to the nearest True cell: exact near by, on a 1 m grid further away
+    near = min(cap, 9.0); f = edt_cap(m, near / C) * C
+    if cap <= near: return f
+    n0, n1 = [-(-v // k) * k for v in m.shape]; q = np.zeros((n0, n1), bool); q[:m.shape[0], :m.shape[1]] = m; c = edt_cap(q.reshape(n0 // k, k, n1 // k, k).any((1, 3)), cap / C / k) * C * k; c = np.kron(c.astype(np.float32), np.ones((k, k), np.float32))[:m.shape[0], :m.shape[1]]; t = np.clip((f - 6.5) / 2, 0, 1); return f * (1 - t) + np.maximum(c, f) * t
