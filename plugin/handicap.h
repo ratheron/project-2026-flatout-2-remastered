@@ -8,7 +8,7 @@ static const unsigned VA_CALL_HANDICAP = 0x4786b8, VA_HANDICAP = 0x470d70;   // 
 static const unsigned RACE_HANDICAP = 0x208ac, RACE_HANDICAP_ALL = 0x2096c;
 enum { EASY, NORMAL, HARD };
 static const float EASY_THROTTLE = 0.8f, EASY_SPEED = 0.85f, EASY_LIMIT = 40, HARD_TURBO[] = { 2, 6 };
-static const float OWN_PACE[] = { 0.8f, 0.9f, 1 };              // most throttle without catch-up: easy, normal, hard
+static const float OWN_PACE[] = { 0.7f, 0.9f, 1 };              // most throttle without catch-up: easy, normal, hard
 // The profile in the race: one part each for player 1 in the air, off the track, racing; then what counts for all.
 struct Handicap { float throttle[3], range[3], turnRange[2], aheadRange[2], behindRange[2], less, turn, ahead, behind; };   // most throttle by distance ahead, minus less; turbo when behind
 struct HandicapAll { int position[2]; float turboRange[2], turbo[2], profile[3], friction[2], speed; };                     // turbo when far behind; how far behind or ahead they drive in another way; top speed in m/s, 0: the car's

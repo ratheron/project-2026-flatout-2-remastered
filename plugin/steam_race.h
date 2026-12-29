@@ -9,7 +9,7 @@
 //     The other half is the page with the results. On a PC whose last driver is somebody else's, the page hears of that driver before the list does. It finds the
 //     race still running, keeps "watch race", and nothing makes it look again. So once the race is over and the page has not been made anew, it is asked for.
 //   - Nobody drives any more but computer drivers: the game would wait for them, without a limit as long as none of them has arrived. Now they are out a few seconds
-//     after the last player: 5, and 15 if a player has arrived, for those who are close behind. The game does it itself with everybody who is still on the way 60 seconds
+//     after the last player: 5, and 15 if a player has arrived, for those who are close behind; up to 5 more while one of them is just passing somebody. The game does it itself with everybody who is still on the way 60 seconds
 //     after the first one has arrived (in a derby: when the time is up), and this only moves its limit. So no times are made up, and the others hear of it as always.
 //     The host's game alone does that. As long as a player drives, on whichever PC, nothing changes.
 #pragma once
@@ -32,6 +32,7 @@ static const unsigned E_DRIVER = 0x4, IS_FINISHED = 0x14, IS_OUT = 0x18, IS_GONE
 static const unsigned L_TIME = 0x24, L_LIMIT = 0x2c;             // list: time of the race in ms; when it ends for everybody who is still driving, -1: never
 static const unsigned VA_SEND_NOW = 0x457fd0, SHOW_RESULTS = 0x7e3, ALL_BUTTONS = 4;       // stdcall(queue), eax: event; what the game sends itself when a race is over
 static const unsigned VA_PAGES = 0x8da5e0, P_KIND = 0x8, P_STAGE = 0x10, P_OPEN = 0x2c, P_HELD = 0x50;     // the page: 4: results with "watch race", 3: probably the one for a missing controller; 2: made after the end of the race, 4: on the way back; it is on the screen; as long as this is set it takes no results
+static const unsigned E_WAY = 0x3c; static const float NEAR_OUT = 25, NEAR_CAR = 8;       // entry of a race: metres driven, a float, as long as he has not arrived
 static bool g_endWorks, g_limitWorks, g_pageWorks;
 static bool says(u8* e, unsigned what) { return method(e, what) & 0xff; }
 static bool over_for(u8* e) { return says(e, IS_FINISHED) || says(e, IS_OUT) || says(e, IS_GONE); }
@@ -46,6 +47,15 @@ static void look_at_page(u8* g) {                               // every frame a
     unsigned ev[9] = { SHOW_RESULTS, 0, ALL_BUTTONS, 0xffff, 0 }, *e = ev; void *q = *(void**)va(0x8e8414), *f = va(VA_SEND_NOW); done = true;
     asm volatile("pushal\n pushl %1\n call *%2\n popal" : : "a"(e), "d"(q), "S"(f) : "cc", "memory");
     logln("race: over, but the page still had only 'watch race': the results come now");
+}
+// Who has not arrived gets his place by the way he has driven, and every PC measures that itself. The others hear a little later that the race is over, and the cars roll on
+// until then: whoever passes somebody in that moment would have another place there. So is anybody about to do that?
+static bool places_clear(u8** first, u8** end, const u8* g) {
+    for (u8** b = first; b < end; b++) if (!over_for(*b) && U32(g, G_TABLE + U32(*b, E_DRIVER) * T_SIZE + T_TYPE) == T_COMPUTER) for (u8** x = first; x < end; x++) {
+        if (x == b || says(*x, IS_FINISHED)) continue;
+        float ahead = *(float*)(*x + E_WAY) - *(float*)(*b + E_WAY); if (over_for(*x) ? ahead > -2 && ahead < NEAR_OUT : ahead > -NEAR_CAR && ahead < NEAR_CAR) return false;
+    }
+    return true;
 }
 static void look_at_list() {                                    // every frame of a race
     static DWORD done, alone; u8 *g = B_GAME, *race = g ? PTR(g, G_RACE) : NULL, *l = *(u8**)va(VA_LIST);
@@ -62,7 +72,7 @@ static void look_at_list() {                                    // every frame o
     DWORD now = GetTickCount() | 1; int time = (int)U32(l, L_TIME), limit = (int)U32(l, L_LIMIT);
     if (!g_limitWorks || !is_host() || !bots || !people || driving || time <= 0) alone = 0;
     else if (!alone) alone = now;
-    else if (now - alone > (arrived ? 15000u : 5000u) && (limit == -1 || limit > time)) { U32(l, L_LIMIT) = (unsigned)time; logln("race: no player is driving any more, so it ends for the %d computer drivers still on the way", bots); }
+    else if (DWORD wait = arrived ? 15000 : 5000; now - alone > wait && (limit == -1 || limit > time) && (now - alone > wait + 5000 || U32(l, 0) != num(va(LIST_RACE)) || places_clear((u8**)PTR(l, L_FIRST), end, g))) { U32(l, L_LIMIT) = (unsigned)time; logln("race: no player is driving any more, so it ends for the %d computer drivers still on the way", bots); }
     if (over < all) { done = 0; return; }
     if (!done) done = now;
     else if (now - done > 1000 && !U32(l, L_LOOK)) { U32(l, L_LOOK) = 1; done = now; logln("race: all %d drivers are finished or out, but the game had not noticed: the results come now", all); }
