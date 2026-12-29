@@ -175,7 +175,7 @@ static void save_settings() {
     if (FILE* in = fopen(path, "r")) {
         char line[256], name[64];
         while (fgets(line, sizeof line, in)) {
-            int which = -1; if (sscanf(line, "%63s", name) == 1) for (int i = 0; i < SETTING_N; i++) if (!done[i] && !_stricmp(name, g_set[i].name)) which = i;
+            int which = -1; if (sscanf(line, "%63s", name) == 1) for (int i = 0; i < SETTING_N; i++) if (!_stricmp(name, g_set[i].name)) which = i;   // a line that stands twice: both, the last one counts
             ended = strchr(line, '\n') != NULL;
             if (which < 0) { fputs(line, out); continue; }
             done[which] = true; setting_line(g_set[which], mine, sizeof mine);
