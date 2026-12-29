@@ -205,6 +205,9 @@
    "track_images_stunt11_sp": {"rect": [0.0, 0.0, 332.0, 219.0], "shot": "o_fieldgoal", "left": 0.1, "top": 0.27, "width": 850.08, "height": 560.31, "match": 0.991},
    "track_images_stunt12_sp": {"rect": [0.0, 219.0, 332.0, 219.0], "shot": "o_skijump", "left": 0.08, "top": 0.28, "width": 850.08, "height": 560.31, "match": 0.992}}},
   "event_type_icons": {"size": [256.0, 256.0], "shape": "icon", "tiles": {
+   "event_type_1": {"rect": [0.0, 0.0, 93.0, 42.0], "shot": "i_crash", "left": 27.47, "top": 240.24, "width": 1001.19, "height": 454.69, "match": 0.88},
+   "event_type_2": {"rect": [93.0, 0.0, 93.0, 42.0], "shot": "i_arena", "left": -209.24, "top": 57.13, "width": 1453.22, "height": 661.3, "match": 0.863},
+   "event_type_3": {"rect": [0.0, 43.0, 93.0, 42.0], "shot": "i_tower", "left": -209.31, "top": 62.32, "width": 1444.43, "height": 646.93, "match": 0.934},
    "race_type_1": {"rect": [93.0, 43.0, 93.0, 42.0], "shot": "r_forest", "left": -66.21, "top": 71.03, "width": 692.34, "height": 313.49, "match": 0.989},
    "race_type_2": {"rect": [0.0, 86.0, 93.0, 42.0], "shot": "r_fields", "left": -48.67, "top": 54.03, "width": 672.99, "height": 305.44, "match": 0.989},
    "race_type_3": {"rect": [93.0, 86.0, 93.0, 42.0], "shot": "r_desert", "left": -17.27, "top": 128.7, "width": 570.09, "height": 258.47, "match": 0.994},

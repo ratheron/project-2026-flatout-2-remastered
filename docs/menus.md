@@ -37,7 +37,7 @@ took them: [`menus/track-shots/README.md`](../menus/track-shots/README.md). Then
 
 The six small area pictures (`race_type_images`, `event_type_icons`) are taken with the game's brightness filter off, all but the canal: with it
 the desert's sky became white. The forest shows a new view on Timberlands 2 with another sky of the game, because the place of the original was not found.
-The three event icons in `event_type_icons` (races, derbies, stunts) are not shown by any menu and are still the game's own; new ones are ready for the next update.
+The three event icons in `event_type_icons` (races, derbies, stunts) are new since 1.1.6, but no menu shows them.
 
 ## Films (`menus/films`)
 
