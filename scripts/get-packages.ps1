@@ -3,7 +3,7 @@
   Gets the finished pictures and models from the packages on the Steam Workshop, so that you can change some of them and pack again.
 .DESCRIPTION
   First subscribe to the package on Steam (links in README.md) and wait for the download. This script then unpacks it to where
-  install.ps1 packs from: the archive to assets\data\, the large menu pictures beside it to assets\mods\<folder>\, the title picture
+  install.ps1 packs from: the archive to assets\data\, the large menu pictures and the folder source beside it to assets\mods\<folder>\, the title picture
   to assets\workshop\<folder>\. Item numbers are in docs\workshop.json. Nothing is changed on Steam or in the game.
     .\scripts\get-packages.ps1 -Part cars      # get it
     ... change files below assets\ ...
@@ -71,8 +71,10 @@ foreach ($it in $items) {
         $tmp = (Get-Item -LiteralPath $tmp).FullName
         foreach ($f in @(Get-ChildItem -LiteralPath $tmp -Recurse -File)) { Update-File $f.FullName $f.FullName.Substring($tmp.Length + 1) }
         Remove-Item -LiteralPath $tmp -Recurse -Force
-        $pics = Join-Path $src 'menu-pictures'
-        if (Test-Path -LiteralPath $pics) { foreach ($f in Get-ChildItem -LiteralPath $pics -File) { Update-File $f.FullName "mods\$($it.dir)\menu-pictures\$($f.Name)" -Copy } }
+        foreach ($sub in 'menu-pictures', 'source') {
+            $dir = Join-Path $src $sub; if (-not (Test-Path -LiteralPath $dir)) { continue }; $dir = (Get-Item -LiteralPath $dir).FullName
+            foreach ($f in Get-ChildItem -LiteralPath $dir -Recurse -File) { Update-File $f.FullName "mods\$($it.dir)\$sub\$($f.FullName.Substring($dir.Length + 1))" -Copy }
+        }
     }
     $p = Join-Path $src 'preview.png'; if (Test-Path -LiteralPath $p) { Update-File $p "workshop\$($it.dir)\preview.png" -Copy }
 

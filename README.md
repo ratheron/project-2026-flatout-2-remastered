@@ -17,7 +17,7 @@ them from your own copy of the game.**
 |---|---|---|---|
 | [4K World Textures & Sprites](https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946) | 1.2 | all tracks and arenas, relief, grass and fuller trees, skies, skylines, race display | [docs/world.md](docs/world.md) |
 | [4K Cars](https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848) | 1.1 | every paint job, clean and wrecked, relief, round wheels, sharp reflections | [docs/cars.md](docs/cars.md) |
-| [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.0.2 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
+| [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.1 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
 | [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.1.5 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |
 | [Online Multiplayer over Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862544616) | 1.3 | the Online button works again, up to 8 players | [plugin/](plugin/README.md) |
 | [Split Screen for 2 to 4 Players](https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030) | 1.3.1 | races, tournaments, arenas and derbies on one PC | [plugin/](plugin/README.md) |
@@ -89,8 +89,7 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 
 - **World:** later short grass on the lawns of the stunts, the dirt arenas and the canal ([plants/](plants/README.md)).
   Dark edges around some particles.
-- **Cars:** possible later: rounder car bodies (upgraded meshes), which need new `crash.dat` data. Big hair against car roofs is checked on 4 of 46 cars.
-- **Drivers:** some pictures for cups and standings are built but not yet seen in a real career.
+- **Cars:** possible later: rounder car bodies (upgraded meshes), which need new `crash.dat` data.
 - **Online:** test kick and ban, and version 1.3, with two real Steam accounts; more than two players over Steam.
 - **Ideas:** the 4 GB patch would double the memory for textures (untested); new light, by tuning sun and bloom or by baking new light maps.
 

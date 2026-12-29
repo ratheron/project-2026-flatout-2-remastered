@@ -32,6 +32,7 @@ The game has no normal maps, and no free place to load one. So:
 
 - The height goes into the alpha of the *damaged* picture. The colours stay bit for bit. A magenta smallest level marks such a picture, every other car is drawn as before.
 - `car_height.py` takes the height only from what all paint jobs of a car have in common, so numbers and flames stay flat. `masks.txt` lists what has to stay flat, `tones.txt` how the gloss is read.
+- Without relief: the wrecked opponents' pictures of cars 41 to 43. The game never loads them, no opponent drives these cars.
 - Our versions of three game shaders (`shaders/car*.hlsl`) take the slope from the height and change only the light on the paint. `make_sha.py` builds them.
 
 ```powershell

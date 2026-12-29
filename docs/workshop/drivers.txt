@@ -5,8 +5,9 @@ In the original game all drivers share two bodies and differ only in a small pic
 [h2]What is in it[/h2]
 [list]
 [*][b]In the race:[/b] every driver as a model of their own, in the car, on the way through the windscreen and in the stunts.
-[*][b]In the menus:[/b] every driver picture is new too, not enlarged: where you choose your driver, in the career, the cups, the standings and the race display, and loading screens in 4K (3840 x 2160, on wide screens 5040 x 2126).
+[*][b]In the menus:[/b] every driver picture is new too, not enlarged: where you choose your driver, in the career, the cups, the standings and the race display, and loading screens in 4K (3840 x 2160, on wide screens 5040 x 2128).
 [*][b]Full detail:[/b] with the small plugin from step 3, every driver has about 65,000 triangles. Without it, it is 15,000 to 21,000. The original has 1,900.
+[*][b]The originals:[/b] the pictures behind the models, the head pictures, the skins in 4096 x 4096 and the enlarged menu graphics are in the folder [b]source[/b], without loss. You do not need it to play, and you can delete it.
 [/list]
 
 [h2]Install[/h2]
@@ -15,7 +16,7 @@ In the original game all drivers share two bodies and differ only in a small pic
 [*]Start the FlatOut 2 [b]Mod Manager[/b], tick this mod and save.
 [*]For full detail, run [b]install.cmd[/b] once: in Steam, right-click FlatOut 2 > Manage > Browse local files. Open [b]mods[/b], then [b]flatout2026_drivers[/b], and double-click [b]install.cmd[/b]. Close the game first.
 [/olist]
-Without step 3 everything works too, with simpler models.
+Without step 3 everything works too, with simpler models. The men's hair then comes through the roof of seven low cars.
 
 [h2]Remove[/h2]
 Double-click [b]uninstall.cmd[/b] before you unsubscribe.

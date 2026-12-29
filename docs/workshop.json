@@ -71,7 +71,7 @@
       "part": true,
       "id": "3863782172",
       "name": "4K Drivers",
-      "version": "1.0.2",
+      "version": "1.1",
       "summary": "Nine new driver models and all their pictures. Tick it here, then run install.cmd in mods\\flatout2026_drivers once: that adds the plugins for the detailed models and the large pictures.",
       "text": "docs/workshop/drivers.txt",
       "files": ["plugin/build/fo2_drivers.asi", "plugin/build/fo2_menu.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/drivers/readme.txt"]

@@ -22,6 +22,10 @@
 // with the driver object live in edi. We replace that call with a call to a small
 // stub that, from edi, looks up the per-character path and then tail-calls the
 // original 0x57c830. Crash-test-dummy mode (global 0x69c13c == 2) is left alone.
+//
+// The new men have fuller hair than the game's one head for all. In seven cars it would come through the roof by up to 2 cm, so there they sit a little
+// lower: DriverLoc of data/database/flatout2.db, copied into the car at +0x1ca4 (and, seen from the centre of gravity, at +0x1c78) before the model is loaded.
+// Only in memory. The millimetres come from drivers/seat (hair against the car body in all 101 steering positions, plus 2 mm).
 
 #include <windows.h>
 #include <stdio.h>
@@ -53,6 +57,19 @@ static const char* const kFemale[5] = { 0,
     "data/drivers/ragdoll/female_1.bgm", "data/drivers/ragdoll/female_2.bgm",
     "data/drivers/ragdoll/female_3.bgm", "data/drivers/ragdoll/female_4.bgm" };
 
+static const unsigned OFF_CAR   = 0x340;            // info     -> car, from 0 in the order of the database
+static const unsigned OFF_SEAT  = 0x1ca8;           // driver   -> height of the seat
+static const unsigned OFF_SEAT_G= 0x1c7c;           // the same from the centre of gravity, which the game works with
+struct Low { int car; unsigned char mm[5]; };       // playerman, Jack, Jason, Ray, Frank
+static const Low kLow[] = {
+    {  9, { 17, 11,  5, 10, 15 } },                 // CTR
+    {  5, { 22, 17, 11, 15, 19 } },                 // Banger
+    { 23, { 13,  8,  0,  6, 11 } },                 // Sparrowhawk
+    { 29, { 17, 12,  5, 10, 15 } },                 // Terrator
+    { 34, {  9,  3,  0,  0,  7 } },                 // Starflight
+    { 38, { 14,  9,  0,  8, 12 } },                 // Nucleon
+    { 41, { 11,  5,  0,  4,  9 } } };               // Mob Car
+
 static HMODULE g_self;
 static char g_dir[MAX_PATH];                // folder of the log and the switch file: the game's, also when the Workshop's copy runs
 
@@ -65,6 +82,15 @@ static void logln(const char* fmt, ...) {
 }
 
 static bool readable(const void* p) { return p && !IsBadReadPtr(p, 4); }      // not VirtualQuery: slow in large memory blocks
+
+static void sit_lower(unsigned char* driver, int car, int skin) {
+    static struct { unsigned char* driver; float y; } done[16]; static int next;      // the same car again, not set up anew: is low already
+    float *y = (float*)(driver + OFF_SEAT), *yg = (float*)(driver + OFF_SEAT_G); int mm = 0;
+    for (const Low& l : kLow) if (l.car == car) mm = l.mm[skin - 1];
+    if (!mm || !(*y > 0.0f && *y < 2.0f)) return;                                     // no seat there: leave it alone
+    for (auto& d : done) if (d.driver == driver && d.y == *y) return;
+    *y -= mm * 0.001f; *yg -= mm * 0.001f; done[next].driver = driver; done[next].y = *y; next = (next + 1) % 16;
+}
 
 // Called by the stub with the driver object (edi) and a pointer to the model-path
 // argument on the game's stack. Swaps in the per-character path when there is one.
@@ -79,6 +105,7 @@ extern "C" void __cdecl fo2_choose_path(const char** slot, unsigned char* driver
     if (gender == 0) { if (skin >= 1 && skin <= 5) repl = kMale[skin]; }
     else             { if (skin >= 1 && skin <= 4) repl = kFemale[skin]; }
     if (repl) *slot = repl;
+    if (repl && !gender) sit_lower(driver, *(const int*)(info + OFF_CAR), skin);
 }
 
 // Stub, built at runtime in RWX memory (GCC on x86 has no reliable naked attr):

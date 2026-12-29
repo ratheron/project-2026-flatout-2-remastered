@@ -14,7 +14,8 @@ INSTALL
   one for all men and one for all women; fo2_drivers gives every driver a
   detailed model of their own. fo2_menu shows the picture where you choose your
   driver in full size (it is the same plugin as in 4K Menus).
-  Without them everything works, with simpler models and a smaller picture.
+  Without them everything works, with simpler models, a smaller picture and
+  hair that comes through the roof of seven low cars.
   Updates install themselves the next time you start the game.
 
 INSTALL BY HAND
@@ -33,6 +34,8 @@ REMOVE
 
 
 GOOD TO KNOW
+  - The folder source holds the originals of the pictures and models. You do not
+    need it to play, and you can delete it.
   - It changes only how the drivers look. Your savegames stay as they are.
   - install.cmd changes one line in dxwrapper.ini and no other game file.
   - Made for the Steam version. With any other version the plugins stay off.
