@@ -1,6 +1,6 @@
 // The menus of fo2_split.asi, in the game's own menu language (Lua). They run after the game's scripts and use
-// their pieces: Multiplayer > Local > Split screen, then the settings, the track, and the cars, where everybody
-// joins and chooses at the same time.
+// their pieces: Multiplayer > Local > Split screen, then the settings, the track or the list of the tracks of a cup, and
+// the cars, where everybody joins and chooses at the same time.
 #pragma once
 static const char MENU_SCRIPT[] = R"lua(
 assert(menu_multiplayer.create and menu_singleplayer_racetype.init and menu_singleplayer_trackselection.init
@@ -11,25 +11,29 @@ local function set(name, n) FO2Split("set", name, string.format("%d", n)) end
 local function word(name) return L(FO2Split("text", name)) end
 local MAX = tonumber(FO2Split("max"))
 local function people() return math.max(2, math.min(MAX, get("players"))) end       -- how many play
-local function races() return math.max(1, get("races")) end                          -- more than one: a series with points
+local cup_works                                    -- false: the game's list of tracks is not the one it is made for, single races only
+local function is_cup() return cup_works and get("races") == 1 end                  -- several races, with points
 
 -- The bottom line shows the buttons of whatever was used last: keyboard or controller
-local hand, ok_text, back_text
+local hand, ok_text, back_text, delete_text
 local function show_help()
-	local ok, back = BUTTON_OK, BUTTON_BACK
-	if hand == "xbox" then ok, back = BUTTON_XBOX_A, BUTTON_XBOX_B elseif hand == "sony" then ok, back = BUTTON_PS2_CROSS, BUTTON_PS2_CIRCLE end
-	GUI:SetHelpButtons(ok, ok_text, back, back_text)
+	local ok, back, delete = BUTTON_OK, BUTTON_BACK, BUTTON_EXTRA
+	if hand == "xbox" then ok, back, delete = BUTTON_XBOX_A, BUTTON_XBOX_B, BUTTON_XBOX_X elseif hand == "sony" then ok, back, delete = BUTTON_PS2_CROSS, BUTTON_PS2_CIRCLE, BUTTON_PS2_SQUARE end
+	if delete_text then GUI:SetHelpButtons(ok, ok_text, back, back_text, delete, delete_text) else GUI:SetHelpButtons(ok, ok_text, back, back_text) end
 end
-local function help(ok, back)
-	ok_text, back_text, hand = ok, back, FO2Split("hand")
+local function help_anew()
+	GUI:SetHelpButtons(BUTTON_OK, UI_NO, BUTTON_BACK, UI_YES)      -- the game changes the pictures only together with the words
+	show_help()
+end
+local function help(ok, back, delete)
+	ok_text, back_text, delete_text, hand = ok, back, delete, FO2Split("hand")
 	show_help()
 end
 local function follow_hand()
 	local now = FO2Split("hand")
 	if now ~= hand then
 		hand = now
-		GUI:SetHelpButtons(BUTTON_OK, UI_NO, BUTTON_BACK, UI_YES)      -- the game changes the pictures only together with the words
-		show_help()
+		help_anew()
 	end
 end
 
@@ -52,7 +56,8 @@ menu_local.back = entermenu("menu_multiplayer")
 
 local fields                   -- who plays: { dev, car, skin, row, step }
 local level, race_type         -- the track chosen last
-local picks = {}               -- the tracks chosen for the coming race or series: { level, type, laps }
+local picks = {}               -- the tracks of the coming race or cup: { level, laps }
+local open_cup, choose_split_track
 
 function menu_local.create(self)
 	self.parent:create(self)
@@ -106,7 +111,9 @@ local ROWS = {
 	{ name = "event", title = MULTIPLAYER_GAMETYPE, last = 2,
 		text = { MULTIPLAYER_GAMETYPE_RACE, RACETRACKTYPE_ARENA, MULTIPLAYER_GAMETYPE_DERBY },
 		info = { SINGLERACE_DESCRIPTION, SINGLEEVENT_DESCRIPTION, SINGLEDERBY_DESCRIPTION } },
-	{ name = "races", title = MULTIPLAYER_RACES, first = 1, last = 12, number = true, info = word("about races") },
+	{ name = "races", title = MULTIPLAYER_SESSIONTYPE, last = function() return cup_works and 1 or 0 end,
+		text = { MULTIPLAYER_SESSIONTYPE_SINGLERACE, MULTIPLAYER_SESSIONTYPE_TOURNAMENT },
+		info = { MULTIPLAYER_SESSIONTYPE_SINGLERACE_DESCRIPTION, MULTIPLAYER_SESSIONTYPE_TOURNAMENT_DESCRIPTION } },
 	{ name = "cars", title = MULTIPLAYER_CARTYPE, last = 4,
 		text = { MULTIPLAYER_CARTYPE_ANY, MULTIPLAYER_CARTYPE_DERBY, MULTIPLAYER_CARTYPE_RACING, MULTIPLAYER_CARTYPE_STREET, MULTIPLAYER_UPGRADES_CHOICE },
 		info = { MULTIPLAYER_CARTYPE_ANY_DESCRIPTION, MULTIPLAYER_CARTYPE_DERBY_DESCRIPTION, MULTIPLAYER_CARTYPE_RACING_DESCRIPTION, MULTIPLAYER_CARTYPE_STREET_DESCRIPTION, false },
@@ -131,6 +138,7 @@ local ROWS = {
 	{ name = "players", title = MULTIPLAYER_PLAYERS, first = 2, last = MAX, number = true, info = word("about players") },
 	{ name = "drivers", title = word("drivers"), last = function() return 8 - people() end, number = true, info = word("about drivers") },
 	{ name = "level", title = word("level"), last = 2, text = { word("easy"), word("normal"), word("hard") }, info = word("about level") },
+	{ name = "catch-up", title = word("catch-up"), last = 1, text = { word("off"), word("on") }, info = { word("catch-up off"), word("catch-up on") } },
 }
 -- With "selectable": one line per class
 local CLASS_ROWS = {}
@@ -143,8 +151,9 @@ for i = 1, 4 do
 		end }
 end
 local MAX_ROWS = table.getn(ROWS) + 4
+local function kind_of_race() return ROWS[1].text[get("event") + 1] end
 local function event_word(more)                    -- "RACE 2 / 4"
-	return WStringConcat(GetPhrase(ROWS[1].text[get("event") + 1]), L(" " .. more))
+	return WStringConcat(GetPhrase(kind_of_race()), L(" " .. more))
 end
 
 local function shown_rows()
@@ -255,8 +264,7 @@ function menu_split_settings.init(self)
 		elseif key == KeyCodes.BUTTON_START then
 			FO2Split("save")
 			playmenusound_action()
-			picks = {}
-			choose_split_track()
+			if is_cup() then open_cup() else choose_split_track() end
 			return
 		elseif key == KeyCodes.BUTTON_SELECT then
 			FO2Split("save")
@@ -286,33 +294,40 @@ function EnterSingleRaceSelection(back, type, ok)
 end
 
 local here                                         -- the kind of track the game's screen shows
-local another                                      -- one more track to choose
 local laps                                         -- of the track that is shown
-local laps_before                                  -- back at a choice made before: what it had
+local chosen, given_up                             -- what follows the choice of a track, and what follows "back"
+local laps_before                                  -- back at a choice made before: { track, its laps }
+local place                                        -- in a cup: which of its races this one is for, "2 / 4"
 local function track_chosen(selection)
 	level, race_type = selection.Level, selection.RaceType
-	table.insert(picks, { level, race_type or 0, laps })
-	if table.getn(picks) < races() then another = true else EnterMenu("menu_split_cars") end
+	chosen(level, laps)
 end
-local function track_back()                        -- the choice before this one, or the settings
-	local last = table.remove(picks)
-	if not last then EnterMenu("menu_split_settings") return end
-	level, race_type, laps_before = last[1], last[2] > 0 and last[2] or nil, last[3]
-	choose_split_track(true)
-end
-function choose_split_track(again)
+local function pick_track(ok, back, again)         -- again: at the track that was chosen last
 	local event = get("event")
-	mine, another = true, false
+	mine, chosen, given_up = true, ok, back
 	if event == ARENA then
-		enter_selection(track_back, TRACKTYPE_EVENT, track_chosen)
+		enter_selection(back, TRACKTYPE_EVENT, track_chosen)
 	elseif event == DERBY then
-		enter_selection(track_back, TRACKTYPE_DERBY, track_chosen)
+		enter_selection(back, TRACKTYPE_DERBY, track_chosen)
 	elseif again and race_type then
 		here = race_type
-		enter_selection(function() choose_split_track() end, race_type, track_chosen)
+		enter_selection(function() pick_track(ok, back) end, race_type, track_chosen)
 	else
 		enter_selection(nil, nil, track_chosen)
 	end
+end
+function choose_split_track(again)                 -- for a single race
+	if not again then laps_before = nil end
+	place = nil
+	pick_track(function(track, laps)
+		picks = { { track, laps } }
+		EnterMenu("menu_split_cars")
+	end, entermenu("menu_split_settings"), again)
+end
+local function back_to_tracks()                    -- from the cars
+	if is_cup() then return open_cup() end
+	laps_before = picks[1]
+	choose_split_track(true)
 end
 
 for _, screen in ipairs({ menu_singleplayer_racetype, menu_singleplayer_trackselection }) do
@@ -320,16 +335,10 @@ for _, screen in ipairs({ menu_singleplayer_racetype, menu_singleplayer_tracksel
 	screen.update = function(self, time)
 		if screen.parent.update == update then self.parent:update(self, time) else update(self, time) end
 		if mine then follow_hand() end
-		if another then choose_split_track() end        -- not in track_chosen: the game's screen forgets its choice after that
 	end
 end
-local function show_number()                       -- which one of the series is being chosen, and what the one before it is: its race comes first
-	if races() < 2 then return end
-	local done = table.getn(picks)
-	if done > 0 then
-		StaticText{Name="split_before",Title=L(string.format("%d:  %s", done, Levels[picks[done][1]].Name)),Position=POS(526,52),Font=fontmedium(),Color=GetPaletteColor(34),Align=FONTF_RIGHT,Layer=6}
-	end
-	StaticText{Name="split_number",Title=event_word(string.format("%d / %d", table.getn(picks) + 1, races())),Position=POS(620,51),Font=fontlarge(),Color=GetPaletteColor(33),Align=FONTF_RIGHT,Layer=6}
+local function show_number()
+	if place then StaticText{Name="split_number",Title=event_word(place),Position=POS(620,51),Font=fontlarge(),Color=GetPaletteColor(33),Align=FONTF_RIGHT,Layer=6} end
 end
 -- With more than one controller somebody else's OK often comes right behind the first one: it would take the track that happens to be marked.
 local function not_at_once(bar)
@@ -346,7 +355,7 @@ function menu_singleplayer_racetype.init(self)
 	not_at_once(bar)
 	function bar.onBack(self)
 		playmenusound_back()
-		track_back()
+		given_up()
 	end
 	show_number()
 	local change = bar.onButtonChange
@@ -429,13 +438,147 @@ function menu_singleplayer_trackselection.init(self)
 	for i, track in ipairs(list) do
 		if track.level_id == level then
 			now = i
-			laps = laps_before or laps_of(level)
+			laps = laps_before and laps_before[1] == level and laps_before[2] or laps_of(level)
 			bar:SetSelectedButton(i - 1, FALSE)
 			bar:onButtonChange(i)
 		end
 	end
-	laps_before = nil
 	show_laps()
+end
+
+-- ---- a cup ------------------------------------------------------------------------------
+-- Its tracks are put together on the page the network games have for that (multiplayerbuildtournament.bed): a list of up to twelve, each can be
+-- changed or deleted. The choice of a track is the one from above. The pictures on the page come from map_pictures.h.
+local cup, presets = menu_multiplayer_buildtournament, menu_multiplayer_tournament_presets
+local types = ReplicatedSession
+local cup_open                                     -- the page is open from here, not for a network game or the party mode
+local tracks_of = {}                               -- the list for each kind of race, as the page has it
+
+cup_works = cup and cup.init and cup.update and presets and presets.init and presets.update and types and types.GAMETYPE_RACE and types.GAMETYPE_STUNT
+	and types.GAMETYPE_DERBY_WRECKING and EnterMultiplayerRaceSelection and EnterMultiplayerRaceEdit and true or false
+if not cup_works then FO2Split("log", "no cups: another page for the list of tracks than the game's") end
+function FO2SplitCup() return cup_open end         -- for the pictures
+
+local function entry(track, laps)
+	local derby = get("event") == DERBY                -- no laps there; the page shows none for stunts
+	return { trackid = track, lapsOrTimeLimit = derby and 0 or laps, rules = derby and types.GAMETYPE_STUNT or types.GAMETYPE_RACE, split = true }
+end
+local function own_entries()                       -- the lists the game has ready come with other laps
+	for i, event in ipairs(Events) do
+		if not event.split then Events[i] = entry(event.trackid, laps_of(event.trackid)) end
+	end
+end
+local function cup_done(events)
+	tracks_of[get("event")], picks = events, {}
+	local said = ""
+	for i, event in ipairs(events) do
+		picks[i] = { event.trackid, event.lapsOrTimeLimit }
+		said = said .. string.format("%d %d ", event.trackid, event.lapsOrTimeLimit)
+	end
+	FO2Split("cup", said)                             -- the menus are built anew after the race
+	level = picks[1][1]
+	race_type = Levels[level].TrackType
+	EnterMenu("menu_split_cars")
+end
+local function cup_left()
+	tracks_of[get("event")] = Events
+	EnterMenu("menu_split_settings")
+end
+function open_cup()
+	local kind = get("event")
+	tracks_of[kind] = tracks_of[kind] or {}
+	Events = tracks_of[kind]
+	cup.okaction, cup.backaction = cup_done, cup_left
+	cup.type = kind == RACE and types.GAMETYPE_RACE or kind == DERBY and types.GAMETYPE_DERBY_WRECKING      -- which lists it has ready; none for arenas
+	cup.partymode, cup.edit, cup.numplayers = false, false, people()
+	EnterMenu("menu_multiplayer_buildtournament")
+end
+for track, laps in string.gfind(FO2Split("cup"), "(%d+) (%d+)") do
+	local kind = get("event")
+	tracks_of[kind] = tracks_of[kind] or {}
+	if cup_works then table.insert(tracks_of[kind], entry(tonumber(track), tonumber(laps))) end
+end
+
+if cup_works then
+	local settings_create = menu_split_settings.create
+	function menu_split_settings.create(self)          -- every way out of the cup leads past here
+		cup_open = false
+		settings_create(self)
+	end
+	local add, change = EnterMultiplayerRaceSelection, EnterMultiplayerRaceEdit
+	function EnterMultiplayerRaceSelection(type, ok, back, players)
+		if not cup_open then return add(type, ok, back, players) end
+		place, laps_before = string.format("%d", table.getn(Events) + 1), nil
+		pick_track(function(track, laps) ok(entry(track, laps)) end, back)
+	end
+	function EnterMultiplayerRaceEdit(type, event, ok, back, players)
+		if not cup_open then return change(type, event, ok, back, players) end
+		place, laps_before = string.format("%d / %d", event.num, table.getn(Events)), { event.trackid, event.lapsOrTimeLimit }
+		level, race_type = event.trackid, Levels[event.trackid].TrackType
+		pick_track(function(track, laps)
+			local new = entry(track, laps)
+			new.num = event.num
+			ok(new)
+		end, function() back(event) end, true)
+	end
+
+	local editing                                      -- a track of the list is marked
+	local function look()
+		local seen = W("info_window"):IsVisible()
+		seen = seen and seen ~= 0 or false
+		if seen ~= editing then                            -- the game has just set the keys of the bottom line
+			editing = seen
+			help(UI_SELECT, UI_BACK, editing and UI_DELETE)
+			if hand ~= "keys" then help_anew() end
+		end
+		if editing then W("game_mode"):SetTitle(kind_of_race()) end
+	end
+	local cup_init, cup_update = cup.init, cup.update
+	function cup.init(self)
+		cup_open = cup.okaction == cup_done
+		if not cup_open then return cup_init(self) end
+		own_entries()
+		cup_init(self)
+		W("menubar_gamespy_logo"):HideWindow()
+		editing = nil
+		look()
+	end
+	function cup.update(self, time)
+		cup_update(self, time)
+		if not cup_open then return end
+		local delete = FO2Split("delete") == "1"
+		if GUI:IsMenuAnimating() then return end
+		local keys = W("edit_handler")
+		if delete and editing then keys.onKeyPressed(keys, 0, KeyCodes.BUTTON_X, 0) end      -- a controller; the key does it by itself
+		look()
+		follow_hand()
+	end
+
+	local presets_init, presets_update = presets.init, presets.update
+	function presets.init(self)
+		presets_init(self)
+		if not cup_open then return end
+		W("menubar_gamespy_logo"):HideWindow()
+		local function show()
+			own_entries()
+			for i, event in ipairs(Events) do
+				W("event_info_" .. i):SetTitle(L(event.lapsOrTimeLimit > 0 and string.format("%d", event.lapsOrTimeLimit) or ""))
+			end
+		end
+		local bar = W("presets")
+		local shown = bar.onButtonChange
+		bar.onButtonChange = function(self, id)
+			shown(self, id)
+			show()
+		end
+		show()
+		help(UI_SELECT, UI_BACK)
+		if hand ~= "keys" then help_anew() end
+	end
+	function presets.update(self, time)
+		presets_update(self, time)
+		if cup_open then follow_hand() end
+	end
 end
 
 -- ---- joining and choosing cars, all at once -------------------------------------------------
@@ -588,7 +731,7 @@ local function start_race(who, track, laps)
 	Event:PostEvent(event(EVENT_RACE_BEGIN))
 end
 
--- A series: which race it is at, its tracks, their laps, the points of player 1, 2 ... and then the computer drivers
+-- A cup of more than one race: which one it is at, its tracks, their laps, the points of player 1, 2 ... and then the computer drivers
 local POINTS = { 10, 8, 6, 5, 4, 3, 2, 1 }
 local series
 local function keep_series()
@@ -608,13 +751,13 @@ local function begin_race()
 	series = nil
 	if table.getn(picks) > 1 then
 		series = { now = 1, tracks = {}, laps = {}, points = {} }
-		for i, pick in ipairs(picks) do series.tracks[i], series.laps[i] = pick[1], pick[3] end
+		for i, pick in ipairs(picks) do series.tracks[i], series.laps[i] = pick[1], pick[2] end
 		for i = 1, 8 do series.points[i] = 0 end
 	end
 	keep_series()
 	local who = {}
 	for i = 1, N do who[i] = { dev = fields[i].dev, id = cars[fields[i].car], skin = fields[i].skin } end
-	if picks[1] then start_race(who, picks[1][1], picks[1][3]) else start_race(who, level, laps_of(level)) end
+	start_race(who, picks[1][1], picks[1][2])
 end
 
 local function first_car(i)                       -- not the same one for everybody
@@ -629,7 +772,7 @@ local function pressed(menu, dev, key)
 		if key == "back" then
 			leaving = true
 			playmenusound_back()
-			track_back()
+			back_to_tracks()
 		elseif key == "ok" then
 			for free = 1, N do
 				if not fields[free] then
@@ -788,7 +931,7 @@ function menu_split_cars.update(self, time)
 	end
 end
 
--- ---- a series: the points after each race ------------------------------------------------------
+-- ---- a cup: the points after each race ------------------------------------------------------
 menu_split_table = CreateMenuFromTemplate("template_basic")
 menu_split_table.options.title = INGAME_CURRENT_STANDINGS
 
@@ -796,11 +939,14 @@ local function drivers_in_race()
 	local n = people()
 	return n + math.min(get("drivers"), 8 - n)
 end
-local function new_series()                        -- the same players, other tracks
-	series, picks = nil, {}
-	keep_series()
+local function next_race()                         -- the same players: another track, or the list of the cup as it was
 	GameFlow.ClearRace()
-	choose_split_track(true)
+	if is_cup() then open_cup() else choose_split_track(true) end
+end
+local function new_series()
+	series = nil
+	keep_series()
+	next_race()
 end
 
 function menu_split_table.create(self)
@@ -884,11 +1030,7 @@ function SplitScreenSelectNextRace()
 		fields[tonumber(i)] = { dev = tonumber(dev), id = tonumber(car), car = 1, skin = tonumber(skin), row = 1, step = "car" }
 	end
 	series = kept_series()
-	if not series then
-		GameFlow.ClearRace()
-		choose_split_track(true)
-		return
-	end
+	if not series then return next_race() end
 	if not left_early then                             -- a race that was left does not count, it comes again
 		local n, seen, said = drivers_in_race(), 0, ""
 		for id = 1, n do
