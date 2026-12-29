@@ -5,10 +5,10 @@ drivers.
 
 PLAY
   Main menu > Multiplayer > Local > Splitscreen, then three screens:
-  1. Settings: race, arena or derby, how many races, the car classes, upgrades,
-     nitro, damage, how many people play, how many AI drivers and how good they
-     are. Up/down changes the line, left/right the value. They are kept for
-     next time.
+  1. Settings: race, arena or derby, a single race or a tournament, the car
+     classes, upgrades, nitro, damage, how many people play, how many AI drivers,
+     how good they are and their catch-up. Up/down changes the line, left/right
+     the value. They are kept for next time.
   2. Track: left/right chooses it, up/down sets the laps (1 to 10). Every track
      starts with its own number, mostly 3 on the long ones and 4 on the others.
   3. Cars: one field per player. Everybody joins and chooses at the same time.
@@ -22,11 +22,18 @@ PLAY
   After the race press the same button once more (SELECT RACE) and choose the
   next track, with the same players and cars.
 
-  Several races with points: set RACES to 2 or more (up to 12) and choose that
-  many tracks. The first one you choose is the first race. After each race there
-  is a table. The places give 10, 8, 6, 5, 4, 3, 2 and 1 points, for the AI
-  drivers too, and the most points win. A race you leave early does not count and
-  starts again.
+  Tournament: several races with points. After the settings you get the list of
+  its tracks. Add up to 12, or take one of the game's ready lists. To change one,
+  choose EDIT, go to the track and press A (Enter) for another track or other
+  laps, or X (Delete; square on a PlayStation controller) to delete it. CONTINUE
+  leads to the cars. After each race there is a table. The places give 10, 8, 6,
+  5, 4, 3, 2 and 1 points, for the AI drivers too, and the most points win. A race
+  you leave early does not count and starts again. Afterwards the list is still
+  there, for another round or for changes.
+
+  AI catch-up: on, the AI drivers speed up when they are behind player 1 and wait
+  when they are ahead, as the game has it. Off, they drive at their own pace.
+  Derbies have none anyway.
 
   Up to four controllers, or a mix of controllers and keyboard. You drive with
   what you joined with. Two people can share the keyboard:

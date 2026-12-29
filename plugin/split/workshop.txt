@@ -5,17 +5,17 @@ Races with two players are tested best. Arena events, derbies and three or four 
 [h2]Play[/h2]
 [b]Multiplayer > Local > Splitscreen[/b], then three screens:
 [olist]
-[*][b]The settings:[/b] race, arena or derby, how many races in a row, which car classes are allowed, upgrades, nitro, damage, how many people play, how many AI drivers and how good they are. They are kept for next time.
+[*][b]The settings:[/b] race, arena or derby, a single race or a tournament, which car classes are allowed, upgrades, nitro, damage, how many people play, how many AI drivers, how good they are and whether they have catch-up. They are kept for next time.
 [*][b]The track:[/b] left and right choose it, up and down set the laps, from 1 to 10. Every track starts with its own number: mostly 3 on the long ones, 4 on the others.
 [*][b]The cars:[/b] one field per player, everybody joins and chooses at the same time. Press [b]A[/b] on a controller, [b]Enter[/b] on the keyboard, or [b]G[/b] for a second player on the same keyboard. Each field has two lines, [b]CAR[/b] and [b]PAINT[/b]: up and down choose the line, left and right change it, and the picture shows the car in that paint. LB and RB on a controller always change the paint. Press the same button again when you are ready. Once all are ready, the track loads, and then any player starts the race with that button: [b]A[/b], [b]Enter[/b] or [b]G[/b].
 [/olist]
 After the race press the same button once more ([b]SELECT RACE[/b]) and choose the next track, with the same players and cars.
 [list]
-[*][b]Several races with points:[/b] up to 12 tracks in a row, driven in the order you choose them, a table after each race and a winner at the end. The AI drivers take part too.
+[*][b]Tournament:[/b] you put a list of up to 12 tracks together, with a picture of each. Add a track, change its laps, swap it or delete it, or take one of the game's ready lists. There is a table with points after each race and a winner at the end. The AI drivers take part too. Afterwards the list is still there.
 [*][b]Controllers:[/b] up to four, or a mix of controllers and keyboard. You drive with what you joined with.
 [*][b]One keyboard for two:[/b] the first player has the usual keys, the second W A S D.
-[*][b]Cameras:[/b] everybody has all the views of a normal race and looks around with the right stick (or the mouse), in their own view only. New: in [b]Options > Project 2026[/b] you choose between the free camera and the race camera, where you look where you point the stick. It works with or without the mod [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243]Free-Look Camera[/url].
-[*][b]AI drivers:[/b] from none up to a full grid of eight cars. Normal is how the game has them.
+[*][b]Cameras:[/b] everybody has all the views of a normal race and looks around with the right stick (or the mouse), in their own view only. In [b]Options > Project 2026[/b] you choose between the free camera and the race camera, where you look where you point the stick. It works with or without the mod [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243]Free-Look Camera[/url].
+[*][b]AI drivers:[/b] from none up to a full grid of eight cars. Normal is how the game has them. With [b]AI catch-up[/b] off they no longer speed up when they are behind player 1 and wait when they are ahead.
 [*][b]Three players[/b] get two views above and one centred below.
 [/list]
 
@@ -41,5 +41,12 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]Made for the Steam version of FlatOut 2. With any other version it stays off.
 [*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and how many players and controllers you had. A comment here is fine too.
 [/list]
+
+[h2]Update 1.3[/h2]
+[list]
+[*]A tournament is now a list of tracks, as in online games: add as many as you like, up to 12, change one or delete one. You no longer say first how many races it will be. The list shows a picture of each track.
+[*]New in the settings: AI catch-up on or off. On is how it was.
+[/list]
+Updates install themselves the next time you start the game.
 
 How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]
