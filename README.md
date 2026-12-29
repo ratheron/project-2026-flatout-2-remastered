@@ -89,8 +89,8 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 
 - **World:** later short grass on the lawns of the stunts, the dirt arenas and the canal ([plants/](plants/README.md)).
   Dark edges around some particles.
-- **Menus:** two of the six area pictures, forest and desert, are still the game's own.
-- **Cars:** damaged opponents' cars 41 to 43 have no relief. Rounder bodies would need new `crash.dat` data. Big hair against car roofs is checked on 4 of 46 cars.
+- **Menus:** six small pictures show the areas in the menus for a single race, online race and tournament (`race_type_images`, `event_type_icons`). Four are new, forest and desert are still the game's own. The big backgrounds `bg_forest` and `bg_desert` are new.
+- **Cars:** damaged opponents' cars 41 to 43 have no relief. Possible later: rounder car bodies (upgraded meshes), which need new `crash.dat` data. Big hair against car roofs is checked on 4 of 46 cars.
 - **Drivers:** some pictures for cups and standings are built but not yet seen in a real career.
 - **Online:** test kick and ban, and version 1.3, with two real Steam accounts; more than two players over Steam.
 - **Split screen:** test with real controllers. One report of the camera going through the ground could not be repeated.

@@ -34,6 +34,9 @@ took them: [`menus/track-shots/README.md`](../menus/track-shots/README.md). Then
 .\scripts\track-pictures.ps1 -Captures <folder> -Originals <refs> -Out assets
 ```
 
+Not new yet: the small area pictures of forest and desert in `race_type_images` and `event_type_icons`. The big backgrounds `bg_forest` and
+`bg_desert` are new.
+
 ## Films (`menus/films`)
 
 1. `ffmpeg` cuts the film into lossless pieces, SeedVR2 enlarges them (`full.sh` menu film and flag, `intro.sh` intro).
