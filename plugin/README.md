@@ -121,6 +121,10 @@ the stick. `g++ -DFO2_TEST` makes a build for tests: the stick comes from `fo2_s
   device manager for controllers three and four and a second keyboard with other keys.
 - The game has a layout for two and four views, the plugin adds one for three. Messages, map and dark bars move into their
   own view. Glow and speed blur were made for one view only; each view gets its own (`split_blur.h`).
+- The dark panel behind the lap number (`0x4bb500`): on wide screens `fo2_zoom.dll` jumps out of it at `0x4bb572` and comes back behind the
+  instruction that keeps the width of its body. The body gets what lies on the stack. Without other plugins that is the width of the left panel,
+  right by luck; with this plugin's calls in between it is 0, and only the slanted edges are left, in every race. `panel.h` replaces that piece of
+  Zoom (`fo2_zoom.dll` + `0x6c50`). `fo2_menu.asi` can bring the same repair; the second one sees that and leaves it.
 - The car screen shows every car in every paint: `scripts\split-cars.ps1` renders the game's own menu models with Blender into
   `fo2_split.bfs`. The plugin knows that archive by its size (`PICTURES` in `fo2_split.cpp`).
 

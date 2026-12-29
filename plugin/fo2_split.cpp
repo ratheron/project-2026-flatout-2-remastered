@@ -40,6 +40,7 @@
 #include "handicap.h"
 #include "map_pictures.h"
 #include "missing.h"
+#include "panel.h"
 #include "split_menu.h"
 #include "update.h"
 
@@ -527,9 +528,11 @@ static void low_position(int views, bool race) {
     now = want;
 }
 // The dark bars behind position, lap and the messages are measured with a screen of 640, but a wide screen has more
-// (853 at 16:9), and with views side by side they run over the neighbour. Now they follow their view. The right one's
-// body is lost on every wide screen: fo2_zoom.dll puts code of its own into its routine (0x4bb572) that forgets the
-// width. Split screen draws it with a copy of the game's routine without that.
+// (853 at 16:9), and with views side by side they run over the neighbour. Now they follow their view. On wide screens
+// fo2_zoom.dll jumps out of the right one's routine (0x4bb572) and comes back behind the instruction that keeps the width of its
+// body: the body gets what lies on the stack. That is the left one's width as long as nothing comes in between, but the calls
+// below do. With two to four views the right one is therefore drawn with a copy of the game's routine without Zoom's jump; with
+// one view, in every other race, panel.h repairs Zoom's piece.
 static const unsigned VA_BAR[3] = { 0x4bb330, 0x4bb500, 0x4bb400 }, VA_CALL_BAR[3] = { 0x4b8d90, 0x4b8de0, 0x4b8e5e };     // left, right, middle
 extern "C" { void* g_bar[3]; }
 static void* clean_right_bar() {
@@ -541,6 +544,7 @@ static void* clean_right_bar() {
     return made = m;
 }
 extern "C" void __cdecl split_bar(int which, float* a) {        // a: x, y, width, strength; behind them the caller's own numbers
+    static bool asked; if (!asked) { asked = true; if (HMODULE zoom = GetModuleHandleA("fo2_zoom.dll")) whole_panel(zoom, logln); }      // Zoom is complete when the first bar is drawn
     if (which == 1) g_bar[1] = g_views < 2 ? (void*)va(VA_BAR[1]) : clean_right_bar();
     if (g_views < 2) return;
     float left = a[4 + 0x10 / 4], wide = a[4 + 0x2c / 4]; int pixels = *(const int*)(a + 4 + 0x68 / 4);                   // of the view, without its margin

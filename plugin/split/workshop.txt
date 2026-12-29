@@ -42,6 +42,11 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and how many players and controllers you had. A comment here is fine too.
 [/list]
 
+[h2]Update 1.3.1[/h2]
+[list]
+[*]The dark panel behind the lap number is complete again in normal races on wide screens.
+[/list]
+
 [h2]Update 1.3[/h2]
 [list]
 [*]A tournament is now a list of tracks, as in online games: add as many as you like, up to 12, change one or delete one. You no longer say first how many races it will be. The list shows a picture of each track.
