@@ -445,6 +445,25 @@ static void find_pads() {
 
 // Between the menu's "go" and the next time the menus load.
 static bool g_on;
+// ---- sound --------------------------------------------------------------------------
+// With more than two people the game gives everybody's car the few sounds of a computer driver's: a plain engine and no nitro. Here
+// they keep their own, as with two. eax = how many people; the byte says "all sounds", and nothing after it needs a register from here.
+static const unsigned VA_ALL_SOUNDS = 0x423aa7;                 // cmp eax,2; jle +5; mov byte [esp+0xe],0
+static bool split_race();
+extern "C" int __cdecl few_sounds(int people) { return people > 2 && !split_race(); }
+extern "C" void car_sounds();
+asm(".globl _car_sounds\n_car_sounds:\n"
+    "  pushl %eax\n  call _few_sounds\n  addl $4, %esp\n  testl %eax, %eax\n  je 1f\n  movb $0, 18(%esp)\n1:\n  ret\n");
+// That is six engine loops for each of them, and the game's 64 channels would run out: tyres and crashes went silent. So FMOD gets
+// 127, and what lies above 64 stays reserved, which means never used, except in split screen. When the game stops everything, it also
+// takes the marks off all channels: they are put back right after.
+static const unsigned VA_CHANNELS = 0x4207a7, VA_FMOD = 0x684570, FMOD_CHANNELS = 0x14d8, VA_RESERVE = 0x61598d, VA_STOP_ALL = 0x421c40, VA_CALL_STOP[] = { 0x420ca2, 0x4211b8 }; static const int GAME_CHANNELS = 64;
+static void more_channels(bool on) {
+    const unsigned char* fmod = *(unsigned char**)va(VA_FMOD); if (!fmod) return;
+    for (int i = GAME_CHANNELS; i < *(const int*)(fmod + FMOD_CHANNELS); i++) ((signed char(__stdcall*)(int, int))va(VA_RESERVE))(i, !on);
+}
+extern "C" void __cdecl stop_all() { ((void(__cdecl*)())va(VA_STOP_ALL))(); more_channels(g_on); }
+
 static void split_on(const char* order) {                       // the devices of player 1, 2 ... as the menu numbers them (see WHO_PAD)
     unsigned char* m = game_devices(); if (!m || g_on || devices(m) < 1) return;
     bool room = devices(m) < (int)DEV_MAX; unsigned char* to = room ? m : g_more;       // the second keyboard goes where there is room
@@ -452,7 +471,7 @@ static void split_on(const char* order) {                       // the devices o
         if (unsigned char* k = second_keyboard(device(0), room ? devices(m) : 0)) list_of(to)[(*(int*)(to + DEV_N))++] = k;
     quiet_pads(true); memset(g_taken, 0, sizeof g_taken); g_claim = -1; g_nextN = 0;
     *(int*)(g_more + DEV_ACTIVE) = 0; g_moreOn = devices(g_more) ? g_more : NULL;
-    *(unsigned*)(m + DEV_CONNECTED) = 2; g_on = true;
+    *(unsigned*)(m + DEV_CONNECTED) = 2; g_on = true; more_channels(true);
     int pads = 0; for (int i = 0; i < all_devices(); i++) pads += is_pad(device(i));
     logln("split screen: %d controllers, %d keyboards, players %s", pads, all_devices() - pads, order);
     g_orderN = g_orderAt = 0; g_go = false;
@@ -842,7 +861,7 @@ static void after_menu(lua_State* L) {                         // main.bed has r
     look_off();
     if (g_ownView >= 0) *(int*)va(VA_OWN_VIEW) = g_ownView;
     g_ownView = -1; g_viewHost = NULL;
-    split_off();
+    split_off(); more_channels(false);
     lua_register(L, "FO2Split", lua_split); pictures_for(L);
     char err[300]; static bool said;
     if (!lua_run(L, "@fo2_split", MENU_SCRIPT, err, sizeof err)) { logln("menu: %s", err); if (!said) { said = true; tell("fo2_split.asi: split screen stays off, the game's menus are not the ones it needs.\n\nA mod may have changed them. Switch the other mods off in the Mod Manager and try again."); } }
@@ -887,6 +906,10 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
         if (g_players > 2 && !own_notes()) logln("messages about wrecked cars stay in every view: could not change the game's code");
         static const unsigned char FEW[] = { 0x75, 0x0C }, ALL_VIEWS[] = { 0xEB, 0x0C };
         if (!put(VA_FEW_VIEWS, FEW, ALL_VIEWS, 2)) logln("two camera views for two players: could not change the game's code");
+        static const unsigned char SOUNDS[] = { 0x83, 0xF8, 0x02, 0x7E, 0x05, 0xC6, 0x44, 0x24, 0x0E, 0x00 }; unsigned char own[10] = { 0xE8, 0, 0, 0, 0, 0x90, 0x90, 0x90, 0x90, 0x90 };
+        *(int32_t*)(own + 1) = (int32_t)((unsigned char*)car_sounds - va(VA_ALL_SOUNDS + 5));
+        static const unsigned char SIXTY_FOUR[] = { 0x6A, 0x40, 0x52, 0xE8 }, MORE[] = { 0x6A, 0x7F, 0x52, 0xE8 };
+        if (!is_call(VA_CALL_STOP[0], VA_STOP_ALL) || !is_call(VA_CALL_STOP[1], VA_STOP_ALL) || !put_call(VA_CALL_STOP[0], (void*)stop_all) || !put_call(VA_CALL_STOP[1], (void*)stop_all) || !put(VA_CHANNELS, SIXTY_FOUR, MORE, sizeof MORE) || !put(VA_ALL_SOUNDS, SOUNDS, own, sizeof own)) logln("no nitro sound with three or four players: could not change the game's code");
         if (!is_call(VA_CALL_LIST_OF_DRIVERS, VA_LIST_OF_DRIVERS) || !put_call(VA_CALL_LIST_OF_DRIVERS, (void*)list_of_drivers)) logln("the drivers' names stay on the screen while the race waits");
         if (!is_call(VA_CALL_PROMPT, VA_PROMPT) || !put_call(VA_CALL_PROMPT, (void*)split_prompt)) logln("start prompt left as it is: could not change the game's code");
         g_addItem = va(VA_ADD_ITEM);

@@ -123,6 +123,10 @@ the stick. `g++ -DFO2_TEST` makes a build for tests: the stick comes from `fo2_s
   device manager for controllers three and four and a second keyboard with other keys.
 - The game has a layout for two and four views, the plugin adds one for three. Messages, map and dark bars move into their
   own view. Glow and speed blur were made for one view only; each view gets its own (`split_blur.h`).
+- Sound: with more than two people the game gives each of them the few sounds of a computer driver's car, a plain engine and no nitro
+  (`0x423aa7`). In split screen everybody keeps their own. That needs more than the 64 channels the game asks FMOD for (`0x4207a7`): it
+  gets 127, and in all other races those above 64 stay marked as reserved, so FMOD never uses them. The game takes the marks away when
+  it stops all sounds (`0x421c40`), the plugin puts them back.
 - The dark panel behind the lap number (`0x4bb500`): on wide screens `fo2_zoom.dll` jumps out of it at `0x4bb572` and comes back behind the
   instruction that keeps the width of its body. The body gets what lies on the stack. Without other plugins that is the width of the left panel,
   right by luck; with this plugin's calls in between it is 0, and only the slanted edges are left, in every race. `panel.h` replaces that piece of
