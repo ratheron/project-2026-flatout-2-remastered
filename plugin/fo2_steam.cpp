@@ -1527,7 +1527,7 @@ static void __cdecl my_hash(const unsigned char* d, int n, void* ctx) {
     if (g_sum_this) for (int i = 0; i < n; i++) for (int k = 0; k < 5; k++) g_sum[k] = (g_sum[k] ^ d[i]) * 16777619u + (uint32_t)k;
     ((void(__cdecl*)(const unsigned char*, int, void*))va(VA_HASH))(d, n, ctx);
 }
-static const unsigned VA_GETUPVALUE = 0x5ff0d0, VA_SETUPVALUE = 0x5ff1a0;   // the game's Lua: debug.getupvalue, debug.setupvalue
+static const unsigned VA_SETUPVALUE = 0x5ff1a0;   // the game's Lua: debug.setupvalue; debug.getupvalue is in map_pictures.h
 static int __stdcall my_load_file(void* script, const char* name, int flags) {
     const char* s = name ? strrchr(name, '/') : NULL;
     g_sum_this = s && *(void**)va(VA_HASH_VAR) && (!_stricmp(s, "/levels.bed") || !_stricmp(s, "/classes.bed"));
