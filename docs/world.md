@@ -59,6 +59,11 @@ pictures after that. `finish.py` gives every picture the average brightness and 
 .\scripts\world-fixes.ps1 -Fetch -Apply
 ```
 
+**Particles** (`world/particles/edges.py`): smoke, dust and pieces are drawn premultiplied, the colour already holds the alpha. Colour and alpha enlarged one by one
+no longer fit together, which shows as a dark rim. The script works out both together and writes DXT5 (smooth alpha) in place of DXT3 (16 steps).
+
+**Traffic light of the second derby** (`world/lights/derby_light.py`): the repainted one of the desert in the derby's own colour.
+
 ## 5. Round barrels
 
 ```bash
@@ -110,6 +115,7 @@ WORLD=<package with the relief> python small.py out-small
 `.\scripts\install.ps1 -Part world` packs the archive and lists it in the game (`-To <folder>` only packs). `world/splice.py` makes a new archive from an old one and only the changed files.
 
 **Plants and fuller trees:** [`plants/README.md`](../plants/README.md). They come before step 6.
+**Grass on the lawns of the stunts, the dirt arenas and the canal:** the same file, last part.
 
 The finished files: subscribe to the package on Steam, then `.\scripts\get-packages.ps1 -Part world` unpacks them to `assets\`.
 

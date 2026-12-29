@@ -1,16 +1,17 @@
-Every track of FlatOut 2 in high resolution: roads, walls, ground, signs, skies and skylines. With grass and plant sprites and much fuller trees beside the track in the forest, the fields, the desert and at the race tracks. New in 1.2: relief on rock, stone, brick and concrete.
+Every track of FlatOut 2 in high resolution: roads, walls, ground, signs, skies and skylines. With grass and plant sprites, much fuller trees beside the track, and relief on rock, stone, brick and concrete. New in 1.3: real grass also on the lawns of the stunts, the dirt arenas and the canal.
 
 The second picture above shows the same place in the forest without and with the plants.
 
 [h2]What is in it[/h2]
 [list]
 [*][b]Tracks:[/b] asphalt, sand, grass, buildings, fences and signs on all tracks, arenas and stunts.
-[*][b]Relief (new):[/b] cracks, joints and ledges have a light and a shaded side, so rock, stone walls, brick and rough concrete look deep instead of painted. You see it most in the desert, in the city and on the rocks at the race tracks.
+[*][b]Relief:[/b] cracks, joints and ledges have a light and a shaded side, so rock, stone walls, brick and rough concrete look deep instead of painted. You see it most in the desert, in the city and on the rocks at the race tracks.
 [*][b]Plant sprites:[/b] short grass wherever the ground is grass, longer grass, flowers, young trees and dry stalks further away from the track, and trees and bushes with many more branches. On all 21 layouts of the forest, the fields, the desert and the race tracks.
+[*][b]Lawns (new in 1.3):[/b] real blades on the lawns of the dirt arenas and the canal, short beside the road and longer further away. On the stunt fields the grass stays very short, so you still see the lines, the targets and the ball.
 [*][b]Skies and skylines:[/b] sharp clouds, and a skyline with real detail in the city, the canal, the desert, the forest, the fields and at the race tracks.
 [*][b]Things you crash into:[/b] tyre stacks, barrels, signs, shop windows and porta potties. Barrels, tanks and pipes are round now.
 [*][b]Start lights and cacti:[/b] the start gate at the race tracks has real lamps with housing and glass, and the cacti in the desert are round and weathered.
-[*][b]Water, smoke, minimaps and race display.[/b]
+[*][b]Water, smoke, minimaps and race display.[/b] Since 1.3 smoke, dust and sparks have no dark edges any more.
 [/list]
 The tracks themselves are the same: same roads, same obstacles, same shortcuts. You can drive through all the plants, and players with and without them should be able to race each other online.
 
