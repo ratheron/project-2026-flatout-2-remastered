@@ -533,12 +533,17 @@ if cup_works then
 		end
 		if editing then W("game_mode"):SetTitle(kind_of_race()) end
 	end
+	local function show_laps(self, x)                  -- the number on each picture: on a wide screen the game puts it beside the picture, where nobody sees it
+		local wide = GetResourceSize(self:getResource("track_images_forest1"))[1]
+		for i = 1, 12 do W("event_info_" .. i):SetPosition(math.min(x, wide - 71 + x), 18) end
+	end
 	local cup_init, cup_update = cup.init, cup.update
 	function cup.init(self)
 		cup_open = cup.okaction == cup_done
 		if not cup_open then return cup_init(self) end
 		own_entries()
 		cup_init(self)
+		show_laps(self, 66)
 		W("menubar_gamespy_logo"):HideWindow()
 		editing = nil
 		look()
@@ -558,6 +563,7 @@ if cup_works then
 	function presets.init(self)
 		presets_init(self)
 		if not cup_open then return end
+		show_laps(self, 60)
 		W("menubar_gamespy_logo"):HideWindow()
 		local function show()
 			own_entries()
