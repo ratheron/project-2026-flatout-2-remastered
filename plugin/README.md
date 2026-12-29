@@ -43,10 +43,8 @@ model is missing, so this is only on while the archive of 4K Drivers is in the g
   widens the view after both places that make it (`0x4aca92`, `0x4cbdfd`). Height and place on the screen stay; 4:3 is left alone.
 - `data/menu/cars/car_N/skinM.dds` are copies of the race's skins, read into 1,398,256 bytes. With 4K Cars in the `filesystem` list the
   garage reads the race's skins instead (`0x4a460c`, `0x4a4711`) and unpacks them in a thread: 0.13 to 0.32 s per car, about 70 MB more in the garage.
-- The dark panel behind the lap number (`0x4bb500`): on wide screens `fo2_zoom.dll` jumps out of it at `0x4bb572` and comes back behind the
-  instruction that keeps the width. The body is then as wide as what the last routine left on the stack. Without other plugins that is the width
-  of the left panel, right by luck; with Split Screen it is 0 and only the slanted edges are left. The plugin replaces that piece of Zoom
-  (`fo2_zoom.dll` + `0x6c50`), not the game's routine, which Split Screen checks and copies for its own views.
+- The dark panel behind the lap number is whole again on wide screens (`panel.h`, shared with `fo2_split.asi`; the second one leaves it): `fo2_zoom.dll`
+  forgets to keep the width of its body (`fo2_zoom.dll` + `0x6c50`).
 
 ## fo2_reflections
 

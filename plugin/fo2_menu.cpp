@@ -35,11 +35,7 @@
 // screen pixel becomes the average of four. With Zoom's shift in place the plugin points the game's
 // eight uses of 0.5 in those two functions at 0.0. Videos, text and icons are not affected.
 //
-// And it gives the dark panel behind the lap number its body back. Zoom jumps out of the routine that draws it (0x4bb500, at
-// 0x4bb572) to work out the body's width for a wide screen, but throws the result away and comes back behind the
-// instruction that keeps the width. The body is then as wide as what the last routine left on the stack: by luck that is the
-// width of the left panel, but as soon as another plugin steps in between (Split Screen does) only the slanted edge is
-// left. The plugin replaces that piece of Zoom, not the game's routine: Split Screen copies the routine for its own views.
+// The dark panel behind the lap number gets its body back on wide screens: panel.h, shared with Split Screen.
 //
 // Menu scripts can ask which pictures there are: FO2_PICTURES.next_race_bg is true if there is one (without
 // the plugin FO2_PICTURES is nil). The cup screen's 21:9 and 16:10 scripts place their tiles by that.
@@ -60,6 +56,7 @@
 #include "update.h"
 #include "menuscript.h"
 #include "picture.h"
+#include "panel.h"
 
 static const char* const ITEMS[] = { "3863758443", "3863782172" };  // Workshop items that bring this plugin: Menu, Drivers
 static const char FOLDER[] = "menu-pictures";
@@ -97,12 +94,6 @@ static const unsigned Z_DRAW      = 0x8c00;      // Zoom's draw quad
 static const unsigned Z_RECT      = 0x8c20;      // Zoom's draw rectangle
 static const unsigned Z_HALF      = 0xf58c0;     // the 0.5 it uses
 static float g_zero = 0.0f;
-
-// ---- the panel behind the lap number ----------------------------------------
-static const unsigned VA_PANEL    = 0x4bb561;    // in 0x4bb500: the body's width is on the FPU stack; Zoom's jump lies at 0x4bb572
-static const unsigned VA_PANEL_ON = 0x4bb57c, VA_PANEL_OUT = 0x4bb5b3;     // draws the body (edi) with the width at [esp+0x10]; leaves it out
-static const unsigned Z_PANEL     = 0x6c50;      // Zoom: where that jump goes
-static const unsigned Z_SCALE     = 0x100efc, Z_PANEL_ON = 0xfdde8;       // what it multiplies with; where it goes back to
 
 static HMODULE g_self;
 static char g_dir[MAX_PATH];                      // the game's folder, with a trailing backslash
@@ -471,37 +462,11 @@ static void fix_half_pixel(unsigned char* b) {
     logln("half pixel: a thread kept building pictures, left alone");
 }
 
-// ---- the panel behind the lap number ----------------------------------------
-// The game counts 640 units across and gets the width from that; on a wide screen there are more (853 at 16:9), 480 down.
-extern "C" { void *g_panel_on, *g_panel_out; }
-extern "C" __attribute__((force_align_arg_pointer)) void __cdecl panel_width(float* width) {
-    const unsigned char* screen = *(unsigned char**)va(VA_RENDERER); int w = *(const int*)(screen + 8), h = *(const int*)(screen + 12);
-    if (h > 0 && w * 3 > h * 4) *width += 480.0f * w / h - 640;
-}
-asm(".globl _panel_body\n_panel_body:\n"               // in the place of Zoom's piece; st(0) is the width
-    "  fstps 0x10(%esp)\n  pushal\n  leal 0x30(%esp), %eax\n  pushl %eax\n  call _panel_width\n  addl $4, %esp\n  popal\n"
-    "  cmpl $0, 0x10(%esp)\n  jle 1f\n  movzbl 0x1c(%edi), %eax\n  jmp *_g_panel_on\n"      // as the game: nothing to draw if the edge fills it all
-    "1:  flds 0x10(%esp)\n  jmp *_g_panel_out\n");
-extern "C" void panel_body();
-static void whole_panel(unsigned char* b) {
-    // fld [esp+0x2c]; fsub [eax]; fcom [0.0]; fnstsw ax; test ah, 0x41; (jne; movzx: Zoom's jump) fstp [esp+0x10]; mov ecx, [edi+4]
-    static const unsigned char head[] = { 0xD9,0x44,0x24,0x2C, 0xD8,0x20, 0xD8,0x15 }, test[] = { 0xDF,0xE0, 0xF6,0xC4,0x41 }, keep[] = { 0x1C, 0xD9,0x5C,0x24,0x10, 0x8B,0x4F,0x04 }, out[] = { 0x5D, 0xDD,0xD8, 0x5B, 0x5F, 0x5E };
-    // movzx eax, [edi+0x1c]; ecx = [esp+0x14] * [Z_SCALE], not used; jmp [Z_PANEL_ON]
-    static const unsigned char zoom[] = { 0x3E,0x0F,0xB6,0x47,0x1C, 0x83,0xEC,0x04, 0x8B,0x4C,0x24,0x14, 0x83,0xEC,0x04, 0x89,0x0C,0x24, 0xD9,0x04,0x24, 0xD8,0x0D }, back[] = { 0xD9,0x1C,0x24, 0x83,0xC4,0x04, 0x8B,0x0C,0x24, 0x83,0xC4,0x04, 0x8B,0x15 };
-    unsigned char *p = va(VA_PANEL), *z = b + Z_PANEL;
-    if (memcmp(p, head, sizeof head) || memcmp(p + 0xc, test, sizeof test) || memcmp(p + 0x16, keep, sizeof keep) || memcmp(va(VA_PANEL_OUT), out, sizeof out)) { logln("unexpected bytes at 0x%x (other game build?): the panel behind the lap number stays as it is", VA_PANEL); return; }
-    if (memcmp(z, zoom, sizeof zoom) || *(unsigned char**)(z + 0x17) != b + Z_SCALE || memcmp(z + 0x1b, back, sizeof back) || *(unsigned char**)(z + 0x29) != b + Z_PANEL_ON || z[0x2d] != 0xFF || z[0x2e] != 0xE2 || *(unsigned char**)(b + Z_PANEL_ON) != va(VA_PANEL_ON)) {
-        logln("panel behind the lap number: fo2_zoom.dll is not the version this was made for, left alone"); return; }
-    g_panel_on = va(VA_PANEL_ON); g_panel_out = va(VA_PANEL_OUT);
-    unsigned char jump[5] = { 0xE9 }; *(int*)(jump + 1) = (int)((unsigned char*)panel_body - (z + 5));
-    logln(write_code(z, jump, sizeof jump) ? "panel behind the lap number: whole again on wide screens" : "panel behind the lap number: could not write the code");
-}
-
 static bool g_pictures;
 static DWORD WINAPI zoom_thread(LPVOID) {
     for (int i = 0; i < 6000; i++) {
         HMODULE z = GetModuleHandleA("fo2_zoom.dll");
-        if (z) { whole_panel((unsigned char*)z); if (g_pictures) fix_half_pixel((unsigned char*)z); return 0; }
+        if (z) { whole_panel(z, logln); if (g_pictures) fix_half_pixel((unsigned char*)z); return 0; }
         Sleep(10);
     }
     logln("fo2_zoom.dll not loaded after 60 s: half pixel and the panel behind the lap number left alone");
