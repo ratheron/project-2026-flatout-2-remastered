@@ -18,12 +18,12 @@ def patch(W, Hh, long, clumps, deep, fan, wide=5.0, n=(6, 11)):
             o = r.normal(0, 1); x0 = np.clip((u + o * .30 / clumps) * w, 4, w - 4) * Q; h = H * hi * r.uniform(.45, 1); lean = o * fan * r.uniform(.4, 1.2) + r.normal(0, .10); bend = float(np.clip(np.sign(lean) * r.uniform(.02, .45), -.45, .45)); x1 = x0 + (lean + bend) * h; q = (np.clip(x1, 6 * Q, (w - 6) * Q) - x0) / h / (lean + bend) if abs(lean + bend) > 1e-3 else 1
             col = (g.DRY[r.integers(len(g.DRY))] * .92 if r.random() < .04 else g.GREENS[r.integers(len(g.GREENS))] * r.uniform(.86, 1.14)) * c0 * r.uniform(.95, 1.05, 3); g.blade(d, m, x0, H, h, lean * max(q, 0), bend * max(q, 0), wide * Q * r.uniform(.75, 1.25), col, far * r.uniform(.85, 1.1), H * (1 - base[k] - r.uniform(0, .05)) + (2 * Q if base[k] < .06 else 0))
     c = g.done(im, al, w, Hh).astype(np.float32); a = c[..., 3] / 255; f = lambda v: np.asarray(Image.fromarray(v).resize((W, Hh), Image.BOX if w >= W else Image.BICUBIC)); A = f(a); rgb = np.stack([f(c[..., q] * a) / np.maximum(A, 1e-3) for q in range(3)], 2); low = np.stack([f(c[..., q]) for q in range(3)], 2); return np.dstack([np.where(A[..., None] > .04, rgb, low), np.clip(A * 1.15, 0, 1) * 255])
-g.rng = np.random.default_rng(2026); S = np.zeros((2 * N, 2 * N, 4), np.uint8)      # drawn at 4096, one level is dropped at the end
+g.rng = np.random.default_rng(2026); S = np.zeros((2 * N, 2 * N, 4), np.uint8); WD = float(os.environ.get("WIDER", 1)); more = lambda k: round(k * WD)      # drawn at 4096, one level is dropped at the end; WIDER: mown lawn for cards that much wider, with so many more blades of the same thickness
 def put(y, x, c): S[y:y + c.shape[0], x:x + c.shape[1]] = c
 for q in range(16):
     r, c = q // 4, q % 4; k = int(g.rng.integers(0, 6))
-    put(r * 128, N + c * 512, even(patch(512, 128, 5.4, 9 + k % 3, .50, .55) if r < 2 else patch(512, 128, 4.0, 6 + k % 2, .24, .45, 5.6, (8, 13)), .70, 1.58))
-    put(512 + r * 384, N + c * 512, even(patch(512, 384, 3.0, 7 + k % 3, .26, .45, 5.2, (9, 14)) if os.environ.get("MOWN") else cell(512, 384, 36 + k, 6.4, .34, (.40, .97), (.06, .08, .08, .26)[r], (0, 0, .10, .20)[r], .66), .55, 1.20))
+    put(r * 128, N + c * 512, even(patch(512, 128, 5.4 * WD, more(9 + k % 3), .50, .55) if r < 2 else patch(512, 128, 4.0, 6 + k % 2, .24, .45, 5.6, (8, 13)), .70, 1.58))
+    put(512 + r * 384, N + c * 512, even(patch(512, 384, 3.0 * WD, more(7 + k % 3), .26, .45, 5.2, (9, 14)) if os.environ.get("MOWN") else cell(512, 384, 36 + k, 6.4, .34, (.40, .97), (.06, .08, .08, .26)[r], (0, 0, .10, .20)[r], .66), .55, 1.20))
     if r < 3: put(N + r * 256, N + c * 512, even(cell(512, 256, 38 + k, 6.4, .42, (.42, .97), .06 if c else .14, 0 if q < 9 else .05, .84), .70, 1.25))
 Image.fromarray(S).save(png)
 if len(sys.argv) > 4: b = np.full((1024, 2048, 3), (74, 80, 44), np.float32); c = np.concatenate([S[:512, N:], S[N:N + 256, N:], S[512:768, N:]]).astype(np.float32); a = c[..., 3:] / 255; Image.fromarray((b * (1 - a) + c[..., :3] * a).clip(0, 255).astype(np.uint8)).save(sys.argv[4], quality=92)

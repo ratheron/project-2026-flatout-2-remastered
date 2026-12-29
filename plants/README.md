@@ -50,12 +50,13 @@ light map is green, never on markings, and it takes its colour from the ground b
 
 ```bash
 python lawnmap.py <layout of the game> map.npz                             # heights, materials, place in the light map, on a 25 cm grid
-python lawn_tex.py <original plants.dds> plants.dds sheet.png              # blades; the quarter with the game's own plants stays as it is. MOWN=1 for the stunts
+python lawn_tex.py <original plants.dds> plants.dds sheet.png              # blades; the quarter with the game's own plants stays as it is. WIDER=1.5 MOWN=1 for the stunts
 python lawn.py arena <layout of the game> map.npz <pictures of World>,<pictures of the game> sheet.png <out>
 ```
 
 - **How far it is seen.** The shader takes short cards away between 13 and 59 m from the camera, tall ones between 16 and 78 m. What is short and what is tall is a table of
   sizes in the file of the layout. So most of the grass here is "tall", also at 10 cm.
-- **Stunts:** at most 12 cm, dense and even, so that lines, targets and the ball stay visible. The big green fields of the first stunt arena are artificial surface in the game's data and get none.
+- **Stunts:** at most 12 cm, dense and even, so that lines, targets and the ball stay visible. The time depends on the number of cards, also of those the shader has already sunk: the sheet for the stunts is therefore drawn with `WIDER=1.5`, cards 1.5 times as wide with as many more blades, a third fewer cards (4K, slowest 1 %: 17.1 to 13.6 ms). Large cells (`full`) keep the hitch short when the camera turns onto the field. The big green fields of the first stunt arena are artificial surface in the game's data and get none.
 - **Arenas and canal:** about 20 cm beside the road, 45 cm further away and along walls, in tufts of different height. Single tufts stand a little beyond the edge of the lawn, on earth only.
 - **Pictures:** `plants.dds` lies in the folder of the area where all its layouts carry our mark (stunts, canal), else in the layout's own (arenas 2, 4, 5, 6).
+- **Light:** the game's own picture processing deepens the small shadows between the blades. `lift` is therefore set by pictures from the game (lawn before and after, same camera), the night weathers of the stunts have a value of their own (`by`).

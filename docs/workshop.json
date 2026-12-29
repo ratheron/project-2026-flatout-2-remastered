@@ -52,7 +52,7 @@
       "name": "4K World Textures & Sprites",
       "version": "1.3",
       "summary": "Every track in high resolution, with relief on rock, stone and brick, real grass on every lawn, and fuller trees in the forest, the fields, the desert and at the race tracks.",
-      "note": "Real grass now also grows on the lawns of the stunts, the dirt arenas and the canal. Smoke, dust and sparks no longer have dark edges.",
+      "note": "Real grass now also grows on the lawns of the stunts, the dirt arenas and the canal. Smoke, dust and sparks have cleaner edges.",
       "text": "docs/workshop/world.txt",
       "files": []
     },
