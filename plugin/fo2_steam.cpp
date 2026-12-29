@@ -1610,7 +1610,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
             hook(IAT_RECVFROM, (void*)my_recvfrom, (void**)&real_recvfrom, "WSARecvFrom") &&
             hook(IAT_SENDTO, (void*)my_sendto, (void**)&real_sendto, "WSASendTo")) {
             guard::take(); take_lobby(); take_kick(); take_menu(); take_race(); take_start(); take_end(); take_box();
-            logln("version 1.3 ready%s; waiting for %s", update_from_workshop(inst) ? " (new version from the Workshop folder)" : "", g_test_mode ? "the test mode" : "Steam");
+            logln("version 1.3.1 ready%s; waiting for %s", update_from_workshop(inst) ? " (new version from the Workshop folder)" : "", g_test_mode ? "the test mode" : "Steam");
             CreateThread(NULL, 0, worker, NULL, 0, NULL);
         }
     }

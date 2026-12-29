@@ -159,10 +159,27 @@ end
 pictures_in_cup(FO2NetworkGame)
 )lua";                                                  // behind MAP_PICTURES
 
+// ---- the laps in the list of a cup --------------------------------------------------------
+static const char LAPS_SCRIPT[] = R"lua(
+-- the number on each small picture: on a wide screen the game puts it beside the picture, where nobody sees it
+local function laps_on_picture(menu, x)
+	local init = menu.init
+	function menu.init(self)
+		init(self)
+		if not FO2NetworkGame() then return end
+		local wide = GetResourceSize(self:getResource('track_images_forest1'))[1]
+		for i = 1, 12 do W('event_info_' .. i):SetPosition(math.min(x, wide - 71 + x), 18) end
+	end
+end
+laps_on_picture(menu_multiplayer_buildtournament, 66)
+laps_on_picture(menu_multiplayer_tournament_presets, 60)
+)lua";
+
 static void pages_script(lua_State* L) {                      // after the menu script; a part that does not work leaves its pages as the game has them
     char err[200]; pictures_for(L);
     if (!lua_run(L, "@fo2_steam_pages", PAGES_SCRIPT, err, sizeof err)) { logln("the pages for cars and maps stay as they are (%s)", err); return; }
     if (!lua_run(L, "@fo2_steam_cars", CARS_SCRIPT, err, sizeof err)) logln("no rows for car and paint (%s)", err);
+    if (!lua_run(L, "@fo2_steam_laps", LAPS_SCRIPT, err, sizeof err)) logln("the laps in the list of a cup stay where the game has them (%s)", err);
     if (!pictures_work()) logln("no pictures of the maps: other code than expected");
     else if (!lua_run(L, "@fo2_steam_maps", MAPS_SCRIPT, err, sizeof err, MAP_PICTURES)) logln("no pictures of the maps (%s)", err);
 }
