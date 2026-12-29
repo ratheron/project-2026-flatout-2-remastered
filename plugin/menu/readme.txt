@@ -43,6 +43,9 @@ GOOD TO KNOW
   - install.cmd changes one line in dxwrapper.ini and no other game file.
   - If two mods change the same picture, the one further down in the Mod Manager
     wins.
+  - The mod brings the game's own fonts without the empty space in their pictures:
+    the text looks the same and needs less memory. Font mods have no effect while
+    this mod is on.
   - Made for the Steam version. With any other FlatOut2.exe the plugin stays off.
   - Problems? fo2_menu.log next to FlatOut2.exe says what happened. Please report
     them here, with the screen and your resolution:

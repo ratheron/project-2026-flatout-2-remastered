@@ -1,6 +1,6 @@
 # 4K Menus
 
-**Changes:** backgrounds up to 5120 x 2160, new track pictures, icons, maps and buttons in four times the size, sharper films. The plugin
+**Changes:** backgrounds up to 5120 x 2160, new track pictures, icons, maps and buttons in four times the size, sharper films, fonts that need less memory. The plugin
 `fo2_menu.asi` ([`plugin/README.md`](../plugin/README.md)) loads the large backgrounds; without it the archive shows smaller ones.
 
 ## Backgrounds
@@ -42,6 +42,25 @@ took them: [`menus/track-shots/README.md`](../menus/track-shots/README.md). Then
 2. The game plays VP3.1 in an AVI file. `vp31enc.c` writes that with libtheora's VP3 mode: `gcc -O2 vp31enc.c -ltheoraenc -ltheoradec -logg`.
    Tested up to 1920 x 1440. At quality 36 fast scenes smear, at 48 they do not.
 3. The sound is the original one.
+
+## Fonts (`menus/fonts/fonts.py`)
+
+The five font pictures in the game's `zoom_platform.bfs` need 191 MB on every track, and about three quarters of that is empty. `fonts.py` moves the letters
+together. It copies whole blocks of 4 x 4 pixels, so every letter keeps its bytes, and corrects the places in the `.abc` tables. Eight pixels around every letter
+stay as they were, because the graphics card reads a little past the edge. Result: 108 MB, and about 75 MB less in a race.
+
+```powershell
+. .\scripts\config.ps1
+$f = 'hud_numbers', 'tradegothic_lt_bugbear_14', 'tradegothic_lt_bugbear_14_hud', 'tradegothic_lt_bugbear_16', 'tradegothic_lt_bugbear_20'
+@('fonts.bed') + ($f | % { "$_.abc", "$_.dds" }) | % { Get-OriginalFile "data/global/fonts/$_" work\fonts }
+& $Python menus\fonts\fonts.py work\fonts assets
+```
+
+The new files are called `p2026_...`, and the archive brings its own `fonts.bed` that asks for them. A font mod made for the game's tables can therefore never be
+read with ours, which would give unreadable text. It has no effect instead.
+
+If an update of the game brings new fonts, the package keeps showing the old ones. To notice that, run the lines above on the updated game (with an empty
+`work\fonts`): the script names every file that is not the one the package was made from. Then build and test again, in every language.
 
 ## Pack
 

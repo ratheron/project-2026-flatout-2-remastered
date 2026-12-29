@@ -8,6 +8,7 @@
     "replaces: earlier parts whose lines install.ps1 takes out of the game's list; their folders stay until deleted by hand.",
     "Pictures that show a driver belong to Drivers, not to Menus: portraits, the career loading screens, the choice of",
     "man or woman with its outlines, the cup and stunt tips with a flying driver (tutorial_N) and single_player_images2.",
+    "Menus stands before World, because World takes the rest of global/*: the packed fonts (global/fonts) belong to Menus.",
     "Files next to an archive (assets/mods/<dir>/, e.g. the plugin's menu-pictures) are not in this list.",
     "name and description go into a new part's mod-info.json (the Mod Manager shows them)."
   ],
@@ -34,16 +35,16 @@
       "paths": ["global/filters/*"]
     },
     {
+      "dir": "flatout2026_menu",
+      "name": "4K Menus",
+      "description": "4K menus: redrawn graphics, backgrounds up to 5120x2160 for every screen shape, a sharper intro and menu films. Run install.cmd in mods\\flatout2026_menu once: without its plugin the backgrounds are smaller.",
+      "paths": ["menu/*", "video/*", "global/fonts/*", "scripts/*/careercupinfomenu.bed", "scripts/careercupinfomenu.bed"]
+    },
+    {
       "dir": "flatout2026_world",
       "name": "4K World Textures & Sprites",
       "description": "Upscaled track textures, smoothed track props, sky, water, minimaps, particles and HUD.",
       "paths": ["tracks/*", "global/*"]
-    },
-    {
-      "dir": "flatout2026_menu",
-      "name": "4K Menus",
-      "description": "4K menus: redrawn graphics, backgrounds up to 5120x2160 for every screen shape, a sharper intro and menu films. Run install.cmd in mods\\flatout2026_menu once: without its plugin the backgrounds are smaller.",
-      "paths": ["menu/*", "video/*", "scripts/*/careercupinfomenu.bed", "scripts/careercupinfomenu.bed"]
     }
   ]
 }
