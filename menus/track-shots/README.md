@@ -11,6 +11,8 @@ New pictures of the tracks, taken with the game itself from the same camera plac
 3. `list.py` writes `docs/track-shots.json`: track, place, direction and angle of view of all 152 pictures.
 4. `shoot.ps1` takes them in a TEST COPY of the game with the plugin `shot.cpp` (`g++ -O2 -s -static -shared -o shot.asi shot.cpp`). The plugin holds
    the camera, hides the car, draws the scene 16 times within one frame, each time moved by a part of a pixel, and averages that. About 20 minutes.
+   A plant right in front of the camera: `clip` in the list (or `-Clip`) leaves out everything nearer than so many metres. Five shots need it since
+   World 1.2 (3 to 15 m); too much cuts a hole into the ground. Stunts: take the event picture alone (`-Only`), later the other drivers' cars are in it.
 5. `compare.py`, `sheets.py`: captures against originals. `scripts/track-pictures.ps1` makes the files of the mod, `check_tiles.py` compares every small
    picture with the game's own, `check_parts.py` the finished package.
 

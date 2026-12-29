@@ -9,9 +9,10 @@
   -Level takes only the tracks with these numbers, -First begins with these, -Again also shots that exist already (they are replaced).
   -Wait: seconds between the start of the race and its first shot (Royal Flush turns its cards first).
   -All draws everything there is, for a camera at a place the game's own lists of visible things do not cover; use it with -Again and -Only.
+  -Clip: nothing nearer than so many metres is drawn (a plant right in front of the camera); `clip` of a shot in the list does the same.
   The game has to be running with the menus loaded.
 #>
-param([Parameter(Mandatory)][string]$Copy, [Parameter(Mandatory)][string]$Out, [string[]]$Only, [int]$Samples = 16, [switch]$Weak, [int[]]$Level, [int[]]$First, [switch]$Again, [int]$Wait, [switch]$All, [int]$Minutes = 25)
+param([Parameter(Mandatory)][string]$Copy, [Parameter(Mandatory)][string]$Out, [string[]]$Only, [int]$Samples = 16, [switch]$Weak, [int[]]$Level, [int[]]$First, [switch]$Again, [int]$Wait, [switch]$All, [double]$Clip, [int]$Minutes = 25)
 $ErrorActionPreference = 'Stop'; $inv = [Globalization.CultureInfo]::InvariantCulture
 $clock = [Diagnostics.Stopwatch]::StartNew(); New-Item -ItemType Directory -Force $Out | Out-Null
 $list = ([IO.File]::ReadAllText((Join-Path $PSScriptRoot '..\..\docs\track-shots.json')) | ConvertFrom-Json).shots | Where-Object { $_.camera -and ($Weak -or $_.fits) -and (-not $Level -or $Level -contains $_.level) -and ($Again -or -not (Test-Path "$Out\$($_.id).bgr")) }
@@ -35,7 +36,7 @@ foreach ($g in $list | Group-Object level | Sort-Object { $i = [array]::IndexOf(
     "   runs after $([int]$clock.Elapsed.TotalSeconds) s"; Start-Sleep $Wait
     foreach ($s in $g.Group) {
         $m = @($s.camera | ForEach-Object { $_ }) | ForEach-Object { ([double]$_).ToString('R', $inv) }
-        [IO.File]::WriteAllText("$Copy\shot.new", "$($s.id) $($m -join ' ') $(([double]$s.hfov_21_9).ToString('R', $inv)) $Samples $((@($s.centre) + $s.height | ForEach-Object { ([double]$_).ToString('R', $inv) }) -join ' ') $([int][bool]$All)`n"); Move-Item "$Copy\shot.new" "$Copy\shot.txt" -Force
+        [IO.File]::WriteAllText("$Copy\shot.new", "$($s.id) $($m -join ' ') $(([double]$s.hfov_21_9).ToString('R', $inv)) $Samples $((@($s.centre) + $s.height | ForEach-Object { ([double]$_).ToString('R', $inv) }) -join ' ') $([int][bool]$All) $(([double]$(if ($Clip) { $Clip } elseif ($s.clip) { $s.clip } else { 0 })).ToString('R', $inv))`n"); Move-Item "$Copy\shot.new" "$Copy\shot.txt" -Force
         if (Wait-File "$Copy\$($s.id).bgr" 90) { Move-Item "$Copy\$($s.id).bgr" $Out -Force; "   $($s.id) after $([int]$clock.Elapsed.TotalSeconds) s" } else { Write-Host "   $($s.id): no picture" -ForegroundColor Yellow }
     }
     Remove-Item "$Copy\shot.txt" -EA SilentlyContinue; Set-Content "$Copy\shot-quit.txt" '1' -Encoding ascii; for ($k = 0; $k -lt 50 -and (Test-Path "$Copy\shot-quit.txt"); $k++) { Start-Sleep -Milliseconds 200 }; Start-Sleep 2; [void](Lua 'x = 1')      # the menus answer again

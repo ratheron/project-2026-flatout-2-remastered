@@ -40,7 +40,7 @@
       "part": true,
       "id": "3863758443",
       "name": "4K Menus",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "summary": "4K menus: redrawn for today's screens, up to 5120x2160. Tick it here, then run install.cmd in mods\\flatout2026_menu once: that adds the plugin for the large backgrounds.",
       "text": "plugin/menu/workshop.txt",
       "files": ["plugin/build/fo2_menu.asi", "plugin/setup.ps1", "plugin/install.cmd", "plugin/uninstall.cmd", "plugin/menu/readme.txt"]

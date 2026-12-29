@@ -3,7 +3,7 @@
 [h2]What is in it[/h2]
 [list]
 [*][b]Backgrounds:[/b] start screen, profiles, career, garage, car shops, cup standings and the loading screen.
-[*][b]Track pictures:[/b] the loading screens, the small pictures in the track choice, cups and events. Taken anew in the game, from the same places as the originals.
+[*][b]Track pictures:[/b] the loading screens, the small pictures in the track choice, cups and events. Taken in the game with 4K World Textures & Sprites 1.2, from the same places as the originals.
 [*][b]Icons and pictures:[/b] menu bars, buttons, trophies, medals, maps, car pictures, upgrades, tips, controllers and the box with the song title.
 [*][b]Films:[/b] the intro, the film behind the main menu, the flag and the four films with the cup you win in the career, all sharper.
 [*][b]No stretching:[/b] every screen gets the part of the picture that fits its shape, and the cars in the garage and the shop have round wheels on wide screens too.

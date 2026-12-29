@@ -3,7 +3,8 @@
 // In the menus it runs a piece of Lua from shot-menu.lua (one time each; the outcome goes to shot-menu.out).
 // In a race it reads shot.txt: an id, the camera's 16 numbers (rows right, up, forward, position), its
 // horizontal angle of view in degrees, the number of samples, how far the picture's centre lies right of and below
-// the camera's axis (parts of the picture's width and height) and how much it is stretched in height (shot-quit.txt: leave the race). The game's camera then stays there, the
+// the camera's axis (parts of the picture's width and height) and how much it is stretched in height; then, if wanted, 1 for
+// everything there is and the distance from which on things are drawn, in metres (shot-quit.txt: leave the race). The game's camera then stays there, the
 // player's car is out of the way, and after a moment for textures and levels of detail the 3D picture is
 // taken before the game draws its displays over it. The scene is drawn a few times first without counting (its glow and blur
 // take up what the screen showed before, displays and messages too), then `samples` times within that one frame, each time
@@ -43,7 +44,7 @@ extern "C" void pressed();                                                  // s
 asm(".globl _pressed\n_pressed:\n  movl 4(%esp), %eax\n  pushl %eax\n  pushl %ebx\n  call _go\n  addl $8, %esp\n  testl %eax, %eax\n  je 1f\n  ret $4\n1:\n  jmp *_g_anyPressed\n");
 
 // ---- the job --------------------------------------------------------------------------------
-static struct { char id[64]; float m[16], fov; int samples; float ox, oy, sq; int all; bool on; } g_shot; static int g_wait, g_n, g_warm; enum { WARM = 8 }; static float g_jx, g_jy; static bool g_jitter;
+static struct { char id[64]; float m[16], fov; int samples; float ox, oy, sq; int all; float clip; bool on; } g_shot; static int g_wait, g_n, g_warm; enum { WARM = 8 }; static float g_jx, g_jy; static bool g_jitter;
 static unsigned short* g_sum; static int g_w, g_h; static IDirect3DSurface9* g_sys; static unsigned char* g_cam; 
 static void race_over() {                                                    // as "quit" in the pause menu: back to the menus
     int event[9] = { 0x7e0, 0, 0, 0xffff, 0, 0, 0, 0, 0 }, *e = event, q = *(int*)va(0x8e8414); void* f = va(0x457f00); note("race left");
@@ -53,9 +54,9 @@ static void read_job() {
     static DWORD at; if (GetTickCount() - at < 200) return; at = GetTickCount();
     if (!remove("shot-quit.txt")) { g_shot.on = false; remove("shot.txt"); race_over(); return; }
     FILE* f = fopen("shot.txt", "r"); if (!f) { g_shot.on = false; return; }
-    char id[64]; float m[16], v, ox, oy, sq; int s, all = 0, n = fscanf(f, "%63s", id); for (int i = 0; i < 16; i++) n += fscanf(f, "%f", m + i); n += fscanf(f, "%f %d %f %f %f", &v, &s, &ox, &oy, &sq); if (fscanf(f, "%d", &all) != 1) all = 0; fclose(f);
+    char id[64]; float m[16], v, ox, oy, sq; int s, all = 0, n = fscanf(f, "%63s", id); for (int i = 0; i < 16; i++) n += fscanf(f, "%f", m + i); n += fscanf(f, "%f %d %f %f %f", &v, &s, &ox, &oy, &sq); if (fscanf(f, "%d", &all) != 1) all = 0; float clip = 0; if (fscanf(f, "%f", &clip) != 1) clip = 0; fclose(f);
     if (n != 22) return; if (g_shot.on && !strcmp(g_shot.id, id)) return;
-    strcpy(g_shot.id, id); memcpy(g_shot.m, m, sizeof m); g_shot.fov = v; g_shot.samples = s; g_shot.ox = ox; g_shot.oy = oy; g_shot.sq = sq; g_shot.all = all; g_shot.on = true; g_wait = 90; g_n = 0; g_warm = WARM; note("%s: camera set", id);
+    strcpy(g_shot.id, id); memcpy(g_shot.m, m, sizeof m); g_shot.fov = v; g_shot.samples = s; g_shot.ox = ox; g_shot.oy = oy; g_shot.sq = sq; g_shot.all = all; g_shot.clip = clip; g_shot.on = true; g_wait = 90; g_n = 0; g_warm = WARM; note("%s: camera set", id);
 }
 // ---- the camera: a node of the scene, set right after the game has updated its nodes, so that what is drawn follows ----
 // The game gets a slightly wider view than the picture: what it leaves out at the edges follows from this one, and the picture's centre may lie off the axis.
@@ -76,6 +77,7 @@ static void __thiscall my_persp(void* self, const float* f) {                // 
     if (g_shot.on && g[4] > 0 && g[3] > g[2]) {                                // the view of the camera above, seen by its angle: as wide as the game makes it, or 4:3 widened by Zoom
         float a = (g[1] - g[0]) / (g[3] - g[2]), q = g[1] / g[4] / cull_tan(); bool mine = fabsf(q - 1) < 0.01f || fabsf(q - a * 0.75f) < 0.01f;
         static int told; if (g_n == 0 && told < 12) { told++; note("view %.4f of ours, %.3f : 1, near %.3f far %.0f kind %d: %s", q, a, g[4], g[5], *(int*)&g[6], mine ? "the camera" : "left alone"); }
+        if (mine && g_shot.clip > g[4]) g[4] = g_shot.clip;                      // a plant right in front of the camera: nothing nearer than this is drawn, place and framing stay
         if (mine) { float D = 2 * g[4] * tanf(g_shot.fov * 3.14159265f / 360), E = D / a; g[0] = -D * (0.5f - g_shot.ox); g[1] = D * (0.5f + g_shot.ox); g[3] = E * (0.5f - g_shot.oy) / g_shot.sq; g[2] = -E * (0.5f + g_shot.oy) / g_shot.sq; }
     }
     if (g_jitter) { float x = g_jx * (g[1] - g[0]) / g_w, y = g_jy * (g[3] - g[2]) / g_h; g[0] += x; g[1] += x; g[2] += y; g[3] += y; }

@@ -27,7 +27,7 @@ Codex enlarged 95 small pictures four times, one by one, with the same name and 
 
 ## Track pictures
 
-They are real pictures of the game with the World and Cars packages, from the same camera places as the originals. How we found those places and
+They are real pictures of the game with the World package 1.2, from the same camera places as the originals. How we found those places and
 took them: [`menus/track-shots/README.md`](../menus/track-shots/README.md). Then:
 
 ```powershell
