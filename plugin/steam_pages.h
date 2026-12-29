@@ -189,7 +189,26 @@ local function picture_of(level)
 	if icon and files[icon .. '_sp'] then return icon .. '_sp', files[icon .. '_sp'] end
 end
 
-local shown                                        -- the picture that was loaded for this, its file
+-- A file may only go when no picture is left that comes from it: the picture would keep pointing to where the file was. The game's own pages
+-- (single race, the arenas on the page here) use some of the same files and keep their pictures while the menu is open.
+local users = {}                                   -- file: the names of the pictures that were made from it
+local sub_image = SubImage
+function SubImage(name, file, at, size, kind)
+	users[file] = users[file] or {}
+	users[file][name] = true
+	return sub_image(name, file, at, size, kind)
+end
+local function drop(name, file)
+	local pic = wm.GetResource(name)
+	if pic then wm.DeleteResource(pic) end
+	for other in pairs(users[file] or {}) do
+		if wm.GetResource(other) then return end
+	end
+	users[file] = nil
+	FO2Pictures('free', ResourceDataPath .. file)
+end
+
+local shown                                        -- the picture that was loaded for this, its file; also after its page was left
 local function show_map(self, window, level)
 	local name, from = picture_of(level)
 	if not name then return end
@@ -206,11 +225,8 @@ local function show_map(self, window, level)
 	end
 	window:AttachResource(pic)
 	local old = shown
-	shown = mine and { mine, from[1] }
-	if old and old[1] ~= mine then
-		wm.DeleteResource(wm.GetResource(old[1]))
-		if old[2] ~= from[1] then FO2Pictures('free', ResourceDataPath .. old[2] .. '.tga') end
-	end
+	shown = mine and { mine, from[1] .. '.tga' }
+	if old and old[1] ~= mine then drop(old[1], old[2]) end
 	return true
 end
 
@@ -222,7 +238,6 @@ if not refresh then error('another page for the maps') end
 local _, number = inside(refresh, 'SelectedTrack')
 if not number then error('another page for the maps') end
 function maps.init(self)
-	shown = nil
 	maps_init(self)
 	if not FO2NetworkGame() then return end
 	local function show()
@@ -255,7 +270,7 @@ local function look(self)
 	W('fo2_map_name'):SetTitle(is and not edit and L(Levels[is].Name) or L"")
 end
 function cup.init(self)
-	shown, level, marked = nil, nil, nil
+	level, marked = nil, nil
 	cup_init(self)
 	if not FO2NetworkGame() then return end
 	Frame{Name='fo2_map',Position=POS(372,88),Size=SIZE(227,200)}
