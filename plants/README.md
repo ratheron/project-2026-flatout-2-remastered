@@ -42,3 +42,20 @@ frame times); `roadviews.py`, `spots.py` and `treespots.py` choose camera places
 - **Relief.** The game reads three picture names per material but loads two, so there is no place for a normal map. The height goes into the alpha of the colour picture
   (`heights.py`); the shader takes the slope from three samples and scales the baked light with it.
 - **Leaves** are drawn twice: solid where alpha > .75, then blended. Small levels have to hide as much as the full picture (`mips.py`).
+
+## Lawns of the stunts, the dirt arenas and the canal
+
+The lawn there is one grey picture; the light map gives it its colour and paints earth, sand and concrete on the same material. So grass grows where picture times
+light map is green, never on markings, and it takes its colour from the ground below, once per weather on the stunts.
+
+```bash
+python lawnmap.py <layout of the game> map.npz                             # heights, materials, place in the light map, on a 25 cm grid
+python lawn_tex.py <original plants.dds> plants.dds sheet.png              # blades; the quarter with the game's own plants stays as it is. MOWN=1 for the stunts
+python lawn.py arena <layout of the game> map.npz <pictures of World>,<pictures of the game> sheet.png <out>
+```
+
+- **How far it is seen.** The shader takes short cards away between 13 and 59 m from the camera, tall ones between 16 and 78 m. What is short and what is tall is a table of
+  sizes in the file of the layout. So most of the grass here is "tall", also at 10 cm.
+- **Stunts:** at most 12 cm, dense and even, so that lines, targets and the ball stay visible. The big green fields of the first stunt arena are artificial surface in the game's data and get none.
+- **Arenas and canal:** about 20 cm beside the road, 45 cm further away and along walls, in tufts of different height. Single tufts stand a little beyond the edge of the lawn, on earth only.
+- **Pictures:** `plants.dds` lies in the folder of the area where all its layouts carry our mark (stunts, canal), else in the layout's own (arenas 2, 4, 5, 6).

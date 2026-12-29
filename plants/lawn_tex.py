@@ -1,6 +1,7 @@
 """Sheet of plants for the lawns of the stunts, the arenas and the canal, half as large as the one of the landscapes (2048 instead of 4096, a quarter of the memory).
 The plants of the original keep their quarter exactly, level by level, enlarged once; beside them stand single blades: rows 1 and 2 of the short ones a mown lawn (cards five
-times as wide as high), rows 3 and 4 a hand high, then the tall ones and, on the second page, the medium ones. usage: lawn_tex.py original-plants.dds out.dds out.png [look.jpg]"""
+times as wide as high), rows 3 and 4 a hand high, then the tall ones and, on the second page, the medium ones. With MOWN=1 (stunts) the tall ones are mown lawn too: the shader shows them further away, see lawn.py.
+usage: lawn_tex.py original-plants.dds out.dds out.png [look.jpg]"""
 import io, os, struct, subprocess, sys, tempfile; import numpy as np; from pathlib import Path; from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import grass_tex as g; from grass_tex import cell, even
 TEXCONV = os.environ.get("TEXCONV_EXE", "texconv.exe"); src, dst, png = sys.argv[1:4]; N = 2048; H = N // 2
@@ -22,7 +23,7 @@ def put(y, x, c): S[y:y + c.shape[0], x:x + c.shape[1]] = c
 for q in range(16):
     r, c = q // 4, q % 4; k = int(g.rng.integers(0, 6))
     put(r * 128, N + c * 512, even(patch(512, 128, 5.4, 9 + k % 3, .50, .55) if r < 2 else patch(512, 128, 4.0, 6 + k % 2, .24, .45, 5.6, (8, 13)), .70, 1.58))
-    put(512 + r * 384, N + c * 512, even(cell(512, 384, 36 + k, 6.4, .34, (.40, .97), (.06, .08, .08, .26)[r], (0, 0, .10, .20)[r], .66), .55, 1.20))
+    put(512 + r * 384, N + c * 512, even(patch(512, 384, 3.0, 7 + k % 3, .26, .45, 5.2, (9, 14)) if os.environ.get("MOWN") else cell(512, 384, 36 + k, 6.4, .34, (.40, .97), (.06, .08, .08, .26)[r], (0, 0, .10, .20)[r], .66), .55, 1.20))
     if r < 3: put(N + r * 256, N + c * 512, even(cell(512, 256, 38 + k, 6.4, .42, (.42, .97), .06 if c else .14, 0 if q < 9 else .05, .84), .70, 1.25))
 Image.fromarray(S).save(png)
 if len(sys.argv) > 4: b = np.full((1024, 2048, 3), (74, 80, 44), np.float32); c = np.concatenate([S[:512, N:], S[N:N + 256, N:], S[512:768, N:]]).astype(np.float32); a = c[..., 3:] / 255; Image.fromarray((b * (1 - a) + c[..., :3] * a).clip(0, 255).astype(np.uint8)).save(sys.argv[4], quality=92)
