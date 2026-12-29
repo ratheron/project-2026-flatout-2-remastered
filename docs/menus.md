@@ -24,6 +24,7 @@ The finished pictures come from the Workshop item (see below), the clean ones an
 ## Icons, bars, maps
 
 Codex enlarged 95 small pictures four times, one by one, with the same name and layout. `.\scripts\menu-graphics.ps1 -Source <folder>` packs them.
+The package 4K Menus has 78 of them without loss in its folder `source\menu-graphics` (WebP; the script wants PNG). The other 17 belong to 4K Drivers.
 
 ## Track pictures
 
@@ -34,8 +35,8 @@ took them: [`menus/track-shots/README.md`](../menus/track-shots/README.md). Then
 .\scripts\track-pictures.ps1 -Captures <folder> -Originals <refs> -Out assets
 ```
 
-Not new yet: the small area pictures of forest and desert in `race_type_images` and `event_type_icons`. The big backgrounds `bg_forest` and
-`bg_desert` are new.
+The six small area pictures (`race_type_images`, `event_type_icons`) are taken with the game's brightness filter off, all but the canal: with it
+the desert's sky became white. The forest shows a new view on Timberlands 2 with another sky of the game, because the place of the original was not found.
 
 ## Films (`menus/films`)
 

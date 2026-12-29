@@ -186,6 +186,7 @@ def main():
     shots = json.loads((repo / "docs/track-shots.json").read_text(encoding="utf-8"))["shots"]
     spec = json.loads((repo / "docs/track-tiles.json").read_text(encoding="utf-8"))
     cfg = json.loads((repo / "docs/menu-backgrounds.json").read_text(encoding="utf-8"))
+    as_taken = {s["id"] for s in shots if s.get("match") is False}      # the light of the capture is right already
     wanted = lambda n: not args.only or any(n.startswith(o) for o in args.only)
     pictures, big, png = args.out / "menu-pictures", args.out / "data/menu", args.out / "atlas-png"
     for d in (pictures, big, png):
@@ -196,7 +197,7 @@ def main():
         if i not in cache:
             f = next((args.captures / (i + e) for e in (".bgr", ".png", ".jpg") if (args.captures / (i + e)).exists()), None)
             im = load(f) if f else None
-            if im and not args.no_match and i[0] != "z":        # Zoom's loading screens have the game's own light already
+            if im and not args.no_match and i not in as_taken and i[0] != "z":        # Zoom's loading screens have the game's own light already
                 im, *report[i] = match(im, Image.open(args.originals / f"{i}.png"), 0 if i in OTHER_SKY else 0.7)
             if len(cache) > 63:             # 33 MB each; the atlases want the same 62 again and again
                 cache.pop(next(iter(cache)))

@@ -3,7 +3,7 @@
 [h2]What is in it[/h2]
 [list]
 [*][b]Backgrounds:[/b] start screen, profiles, career, garage, car shops, cup standings and the loading screen.
-[*][b]Track pictures:[/b] the loading screens, the small pictures in the track choice, cups and events. Taken in the game with 4K World Textures & Sprites 1.2, from the same places as the originals.
+[*][b]Track pictures:[/b] the loading screens, the small pictures in the track choice, cups and events. Taken in the game with 4K World Textures & Sprites 1.2, from the same places as the originals (only the forest in the area choice is a new view).
 [*][b]Icons and pictures:[/b] menu bars, buttons, trophies, medals, maps, car pictures, upgrades, tips, controllers and the box with the song title.
 [*][b]Films:[/b] the intro, the film behind the main menu, the flag and the four films with the cup you win in the career, all sharper.
 [*][b]No stretching:[/b] every screen gets the part of the picture that fits its shape, and the cars in the garage and the shop have round wheels on wide screens too.
@@ -30,6 +30,7 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [list]
 [*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which screen, and your resolution. A screenshot helps. A comment here is fine too.
 [*]The pictures and films were made from the game's own with AI image models, then checked in the game.
+[*]The folder [b]source[/b] has the menu graphics in full quality, for people who want to change them. You do not need it to play.
 [*]It changes only how the menus look. Your savegames stay as they are.
 [*]It works together with other mods. If two mods change the same picture, the one further down in the Mod Manager wins.
 [*]Made for the Steam version of FlatOut 2. With any other version the plugin stays off.

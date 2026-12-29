@@ -15,6 +15,8 @@ New pictures of the tracks, taken with the game itself from the same camera plac
    World 1.2 (3 to 15 m); too much cuts a hole into the ground. Stunts: take the event picture alone (`-Only`), later the other drivers' cars are in it.
 5. `compare.py`, `sheets.py`: captures against originals. `scripts/track-pictures.ps1` makes the files of the mod, `check_tiles.py` compares every small
    picture with the game's own, `check_parts.py` the finished package.
+6. A sky that comes out white or yellowish: `neutral.py` switches the game's brightness filter off for the captures (`light` in `docs/track-shots.json`
+   says for which pictures, `"match": false` that their light stays as captured). It can also put in another sky and lower the glow.
 
 ## Good to know
 
@@ -26,5 +28,5 @@ New pictures of the tracks, taken with the game itself from the same camera plac
 
 ## Open
 
-- Forest and desert as tournament pictures: no camera found for the forest, and the desert's sky comes out white (the camera looks into the sun).
+- The place of the original forest picture (`r_forest`) was not found; the picture is a new view.
 - Seven pictures differ because the original shows an older track or another sky.

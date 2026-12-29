@@ -46,6 +46,8 @@ GOOD TO KNOW
   - The mod brings the game's own fonts without the empty space in their pictures:
     the text looks the same and needs less memory. Font mods have no effect while
     this mod is on.
+  - The folder source has the menu graphics in full quality, for people who want to
+    change them. The game does not read it.
   - Made for the Steam version. With any other FlatOut2.exe the plugin stays off.
   - Problems? fo2_menu.log next to FlatOut2.exe says what happened. Please report
     them here, with the screen and your resolution:
