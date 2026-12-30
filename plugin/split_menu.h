@@ -712,6 +712,9 @@ end
 -- who: { dev, id (the car), skin } for player 1, 2 ...
 local function start_race(who, track, laps)
 	GameFlow.ClearRace()
+	-- As the lobby does it. A career cup that is not over is in memory since the profile was loaded, and the race would get
+	-- track and laps of the last race of that cup instead of these. The career menu takes it from the profile again.
+	CupManager:Clear()
 	-- the menus are built anew after the race
 	local order, keep = "", string.format("%d %d", level, race_type or 0)
 	for n, f in ipairs(who) do

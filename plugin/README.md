@@ -119,6 +119,13 @@ the stick. `g++ -DFO2_TEST` makes a build for tests: the stick comes from `fo2_s
 - A cup is put together on the game's page for network games (`multiplayerbuildtournament.bed`), one list per kind of race. The choice of a track
   stays split screen's own. The pictures on the list come from `map_pictures.h`, shared with `fo2_steam`. Another version of that
   page: single races only, with a line in the log.
+- Before a race the plugin clears the cup in memory (`CupManager:Clear()`), as the lobby does. The game loads a career cup that is not over
+  together with the profile (`0x45e420`), and a split screen race then gets track and laps of the last race of that cup (`0x45cc80`). A normal
+  single race clears it by itself (`0x45c800`).
+- In these menus every device is read by itself. `fo2_zoom.dll` turns a controller's buttons, cross and stick into Enter, Esc and arrow keys
+  (`SendInput`), so in the game's list of pressed keys (`0x8d7d60`) they look like the keyboard's. They have no scan code though. The plugin sees
+  each key before the game's keyboard hook does (`0x55aad8`; the hook starts at `0x55aad0`, but Zoom has a jump there) and counts those with
+  a scan code for the keyboard. Which device the game takes for the one in use (`0x8d7be4`) plays no part.
 - Catch-up off is `handicap.h`, as in network games: the profile of the computer drivers is changed after the game has loaded it for a race.
 - The race ends if fewer than two controllers are connected (`0x4947c4`); the plugin writes 2 while such a race runs. It adds a
   device manager for controllers three and four and a second keyboard with other keys.

@@ -29,7 +29,7 @@
       "dir": "fo2_split",
       "id": "3863174030",
       "name": "Split Screen for 2 to 4 Players",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "summary": "Two to four players on one PC, with controllers and computer drivers. Ticking it here is not enough: run install.cmd in mods\\fo2_split once.",
       "text": "plugin/split/workshop.txt",
       "archive": "work/split-cars/fo2_split.bfs",

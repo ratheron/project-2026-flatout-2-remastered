@@ -267,8 +267,39 @@ static int pad_ok(unsigned char* d) {                           // -1: cannot be
     return (s[48] | s[49] | s[50] | s[51]) & 0x80 ? 1 : 0;
 }
 
-// "Press OK" before the race: which free device was it? fo2_zoom.dll turns every pad's A into the Enter
-// key, so Enter counts for the keyboard only if no pad was pressed around that moment.
+// ---- the keyboard's own keys ------------------------------------------------------
+// fo2_zoom.dll makes Enter, Esc and the arrow keys out of a controller's buttons, cross and stick and sends them through Windows: in the
+// game's list of pressed keys they look like the keyboard's. But they come without a scan code, and every key of a keyboard has one. So
+// the plugin sees each key before the game does and counts what was typed. Without a controller everything counts.
+static const unsigned VA_KEY_HOOK = 0x55aad8;                     // the game's keyboard hook, behind its first two commands: fo2_zoom.dll has a jump there
+static unsigned g_typed[256]; static bool g_down[2][256], g_seesKeys, g_padKeys; static DWORD g_pageAt;       // g_down: keyboard, controllers
+extern "C" { void* g_keyHook; }
+extern "C" int __cdecl see_key(int code, unsigned vk, int l) {   // as Windows tells a keyboard hook. l: the scan code in bits 16 to 23, "was down before", "goes up"
+    if (code || vk > 255) return l;
+    bool pad = g_padKeys && !(l >> 16 & 0xff), &down = g_down[pad][vk];
+    if (l < 0) down = false;
+    else if (!down || (!g_padKeys && !(l >> 30 & 1))) {
+        down = true; if (!pad) g_typed[vk]++;
+        if (g_padKeys && GetTickCount() - g_pageAt < 500) l &= ~(1 << 30);     // on our pages it is a press for the game too if the other side holds the same key
+    }
+    return l;
+}
+extern "C" void key_hook();                                      // edx = code, ecx = key
+asm(".globl _key_hook\n_key_hook:\n"
+    "  pushl %edx\n  pushl %ecx\n  pushl 20(%esp)\n  pushl %ecx\n  pushl %edx\n  call _see_key\n  addl $12, %esp\n  popl %ecx\n  popl %edx\n  movl %eax, 12(%esp)\n"
+    "  subl $32, %esp\n  pushl %ebx\n  pushl %ebp\n  jmp *_g_keyHook\n");
+static bool own_hook() {
+    static const unsigned char HEAD[] = { 0x83, 0xEC, 0x20, 0x53, 0x55 }; unsigned char jump[sizeof HEAD] = { 0xE9 };
+    g_keyHook = va(VA_KEY_HOOK + sizeof HEAD); *(int32_t*)(jump + 1) = (int32_t)((unsigned char*)key_hook - va(VA_KEY_HOOK + 5));
+    return g_seesKeys = put(VA_KEY_HOOK, HEAD, jump, sizeof HEAD);
+}
+struct Typed {                                                  // whoever asks has their own count: one does not take the other's keys away
+    unsigned seen[256];
+    int take(int vk) { if (!g_seesKeys) return va(VA_PRESSED)[vk]; int n = g_typed[vk] - seen[vk]; seen[vk] = g_typed[vk]; return n; }
+    void skip() { memcpy(seen, g_typed, sizeof seen); }
+};
+
+// "Press OK" before the race: which free device was it?
 //
 // Who joined in the menu has chosen a device already. Then the game waits here for one OK, as before a single race,
 // from any of them, and everybody gets their device.
@@ -282,22 +313,20 @@ static bool may_press(int d) {
     return false;
 }
 static int device_ok() {
-    static DWORD padAt, enterAt, since, last; static bool was[ALL_MAX]; DWORD now = GetTickCount();
-    const unsigned char* pressed = va(VA_PRESSED);
+    static DWORD since, last; static bool was[ALL_MAX]; static Typed typed; DWORD now = GetTickCount();
     bool fresh = g_newRace || now - last > 400; g_newRace = false; last = now;
-    if (fresh) { enterAt = 0; padAt = since = now; *(int*)va(VA_PAUSE_OPEN) = 0; }     // a button still held from the menu does not count; the first Esc does
+    if (fresh) { since = now; typed.skip(); *(int*)va(VA_PAUSE_OPEN) = 0; }     // a button still held from the menu does not count; the first Esc does
     int found = -1, second = -1;
     for (int i = 1; i < all_devices(); i++) if (is_pad(device(i))) {
         int ok = pad_ok(device(i)); if (ok < 0) { was[i] = true; continue; }        // back again it has to be let go first
-        bool is = ok; if (is) { padAt = now; enterAt = 0; }
+        bool is = ok;
         if (is && !was[i] && !fresh && may_press(i) && found < 0) found = i;
         was[i] = is;
     } else if (device(i) == g_kb) second = i;
+    bool half = second > 0 && typed.take(((int*)(g_kb + KB_KEYS + 16 * SLOT_OK))[1]), enter = typed.take(VK_RETURN), late = now - since > 400;
     if (found >= 0) return found;
-    if (second > 0 && may_press(second) && now - since > 400 && pressed[((int*)(g_kb + KB_KEYS + 16 * SLOT_OK))[1]]) return second;
-    if (pressed[VK_RETURN] && !enterAt && now - padAt > 400) enterAt = now ? now : 1;
-    if (enterAt && now - enterAt > 80) { enterAt = 0; if (may_press(0)) return 0; }
-    return -1;
+    if (half && late && may_press(second)) return second;
+    return enter && late && may_press(0) ? 0 : -1;
 }
 static int free_device_ok() {
     if (!g_orderN) return device_ok();
@@ -746,45 +775,47 @@ static const char* word(const char* what) {
 enum { K_OK, K_BACK, K_LEFT, K_RIGHT, K_UP, K_DOWN, K_LB, K_RB, K_N, K_DELETE = K_N };
 static const int WHO_HALF = 1, WHO_PAD = 2, WHO_N = WHO_PAD + PLAYERS;
 static unsigned char* pad_number(int n) { for (int i = 0; i < all_devices(); i++) if (is_pad(device(i)) && !n--) return device(i); return NULL; }
-static int pad_held(unsigned char* d, int* leans = NULL) {        // a bit per key; leans: which way stick and cross are, however little
+static int pad_held(unsigned char* d, int was = 0) {              // a bit per key. was: the same the last time; a stick that trembles about the point where it counts is one press
     IDirectInputDevice8A* dev = pad_driver(d); if (!dev) return 0;
     DIJOYSTATE2 j; dev->Poll(); if (dev->GetDeviceState(sizeof j, &j) < 0) { dev->Acquire(); if (dev->GetDeviceState(sizeof j, &j) < 0) return 0; }
     bool sony = is_sony(d); int m = 0;
-    if (leans) *leans = (j.lX < -1200) | (j.lX > 1200) << 1 | (j.lY < -1200) << 2 | (j.lY > 1200) << 3 | (LOWORD(j.rgdwPOV[0]) != 0xffff ? 1 + j.rgdwPOV[0] / 4500 : 0) << 4;
     if (j.rgbButtons[sony ? 1 : 0] & 0x80) m |= 1 << K_OK;
     if (j.rgbButtons[sony ? 2 : 1] & 0x80) m |= 1 << K_BACK;
     if (j.rgbButtons[sony ? 0 : 2] & 0x80) m |= 1 << K_DELETE;     // square, X
     if (j.rgbButtons[4] & 0x80) m |= 1 << K_LB;
     if (j.rgbButtons[5] & 0x80) m |= 1 << K_RB;
     if (LOWORD(j.rgdwPOV[0]) != 0xffff) { static const int WAY[] = { K_UP, K_RIGHT, K_DOWN, K_LEFT }; m |= 1 << WAY[(j.rgdwPOV[0] + 4500) / 9000 % 4]; }
-    else { long x = j.lX, y = j.lY; if (labs(x) > 6000 || labs(y) > 6000) m |= 1 << (labs(x) > labs(y) ? (x < 0 ? K_LEFT : K_RIGHT) : (y < 0 ? K_UP : K_DOWN)); }     // the game sets -10000 to 10000
+    else { long x = j.lX, y = j.lY, least = was & (1 << K_LEFT | 1 << K_RIGHT | 1 << K_UP | 1 << K_DOWN) ? 4000 : 6000; if (labs(x) > least || labs(y) > least) m |= 1 << (labs(x) > labs(y) ? (x < 0 ? K_LEFT : K_RIGHT) : (y < 0 ? K_UP : K_DOWN)); }     // the game sets -10000 to 10000
     return m;
 }
+static bool in_front() { DWORD p = 0; GetWindowThreadProcessId(GetForegroundWindow(), &p); return p == GetCurrentProcessId(); }
 static const char* new_keys(bool start) {                       // "2:ok 0:left ": what was pressed since the last time
     static const char* const NAME[] = { "ok", "back", "left", "right", "up", "down", "lb", "rb" };
     static const int MAIN[][2] = { { VK_RETURN, 0 }, { VK_ESCAPE, VK_BACK }, { VK_LEFT, 0 }, { VK_RIGHT, 0 }, { VK_UP, 0 }, { VK_DOWN, 0 }, {}, {} }, HALF[] = { SLOT_OK, 0, 0xc, 0xd, 0xa, 0xb, -1, -1 };
-    static int was[PLAYERS], leant[PLAYERS]; static DWORD again[PLAYERS], padAt, stickAt, waits[K_N]; static char out[256];
-    DWORD now = GetTickCount(); const unsigned char* pressed = va(VA_PRESSED); int got[WHO_N] = {};
+    static int was[PLAYERS]; static DWORD again[WHO_N]; static Typed typed; static char out[256];
+    DWORD now = GetTickCount(); int got[WHO_N][K_N] = {}, held[WHO_N] = {};                  // each device by itself: how often, and what is held
     for (int p = 0; p < PLAYERS; p++) {
-        unsigned char* d = pad_number(p); int leans = 0, is = d ? pad_held(d, &leans) & ~(1 << K_DELETE) : 0, fresh = is & ~was[p], ways = is & ~(1 << K_OK | 1 << K_BACK);
-        if (fresh) { padAt = now; waits[K_OK] = waits[K_BACK] = 0; }
-        if (leans && leans != leant[p]) { stickAt = now; for (int k = K_LEFT; k < K_N; k++) waits[k] = 0; }
-        leant[p] = leans;
-        if (start) fresh = 0;
-        if (fresh || !ways) again[p] = now + 400; else if (ways && (int)(now - again[p]) >= 0) { fresh |= ways; again[p] = now + 140; }     // held: goes on by itself
-        got[WHO_PAD + p] = fresh; was[p] = is;
+        unsigned char* d = pad_number(p); int is = d ? pad_held(d, was[p]) & ~(1 << K_DELETE) : 0;
+        for (int k = 0; k < K_N; k++) got[WHO_PAD + p][k] = (is & ~was[p]) >> k & 1;
+        held[WHO_PAD + p] = was[p] = is;
     }
-    if (start) { memset(waits, 0, sizeof waits); out[0] = 0; return out; }
+    out[0] = 0; if (!in_front()) memset(g_down, 0, sizeof g_down);                            // let go somewhere else
+    if (start) { typed.skip(); for (DWORD& a : again) a = now + 400; return out; }
     for (int k = 0; k < K_N; k++) {
         int own = 0; for (Key& q : g_keys) if (q.slot == HALF[k]) own = q.vk;
-        if (own && pressed[own]) got[WHO_HALF] |= 1 << k;
-        bool is = false; for (int vk : MAIN[k]) if (vk && pressed[vk]) { is = true; for (Key& q : g_keys) for (int s : HALF) if (q.slot == s && q.vk == vk) is = false; }
-        // fo2_zoom.dll makes Enter, Esc and the arrows out of a controller's buttons and stick: such a key counts only if none of them moved around that moment
-        if (is && !waits[k] && now - (k > K_BACK ? stickAt : padAt) > 120) waits[k] = now ? now : 1;
-        if (waits[k] && now - waits[k] > 80) { waits[k] = 0; got[0] |= 1 << k; }
+        if (own) { got[WHO_HALF][k] = typed.take(own); held[WHO_HALF] |= g_down[0][own] << k; }
+        for (int vk : MAIN[k]) {
+            bool mine = vk; for (Key& q : g_keys) for (int s : HALF) if (q.slot == s && q.vk == vk) mine = false;
+            if (mine) { got[0][k] += typed.take(vk); held[0] |= g_down[0][vk] << k; }
+        }
     }
-    int n = 0; out[0] = 0;
-    for (int w = 0; w < WHO_N; w++) for (int k = 0; k < K_N; k++) if (got[w] >> k & 1 && n < 240) n += snprintf(out + n, sizeof out - n, "%d:%s ", w, NAME[k]);
+    int n = 0;
+    for (int w = 0; w < WHO_N; w++) {
+        bool any = false; for (int g : got[w]) any |= g; int ways = held[w] & ~(1 << K_OK | 1 << K_BACK);
+        if (any || !ways) again[w] = now + 400;
+        else if ((int)(now - again[w]) >= 0) { for (int k = 0; k < K_N; k++) got[w][k] = ways >> k & 1; again[w] = now + 140; }     // held: goes on by itself
+        for (int k = 0; k < K_N; k++) for (int i = 0; i < got[w][k] && n < 240; i++) n += snprintf(out + n, sizeof out - n, "%d:%s ", w, NAME[k]);
+    }
     return out;
 }
 static bool delete_pressed() {                                 // on a controller, since the last time. fo2_zoom.dll makes no key out of this button
@@ -801,10 +832,13 @@ static const char* half_ways() {                               // "W A S D", as 
 static const char* shoulders() { for (int p = 0; p < PLAYERS; p++) if (unsigned char* d = pad_number(p)) if (!is_sony(d)) return "LB / RB"; return "L1 / R1"; }
 
 static const char* hand() {                                   // what was used last: "keys", "xbox" or "sony"
-    static const char* now = "keys"; static DWORD at; const unsigned char* pressed = va(VA_PRESSED);
-    for (int p = 0; p < PLAYERS; p++) if (unsigned char* d = pad_number(p)) if (pad_held(d)) { now = is_sony(d) ? "sony" : "xbox"; at = GetTickCount(); }
-    if (GetTickCount() - at > 300) for (int vk : { VK_RETURN, VK_ESCAPE, VK_BACK, VK_LEFT, VK_RIGHT, VK_UP, VK_DOWN }) if (pressed[vk]) now = "keys";
-    return now;
+    static const char* const WHAT[] = { "keys", "xbox", "sony" }; static int now; static DWORD at; static Typed typed; bool used[3] = {};
+    g_padKeys = pad_number(0); g_pageAt = GetTickCount();     // asked in every picture on every page of these menus
+    for (int p = 0; p < PLAYERS; p++) if (unsigned char* d = pad_number(p)) if (pad_held(d)) used[is_sony(d) ? 2 : 1] = true;
+    for (int vk : { VK_RETURN, VK_ESCAPE, VK_BACK, VK_LEFT, VK_RIGHT, VK_UP, VK_DOWN }) if (typed.take(vk)) used[0] = true;
+    if (used[now]) at = GetTickCount();
+    else for (int i = 0; i < 3; i++) if (used[i] && GetTickCount() - at > 1000) { now = i; at = GetTickCount(); break; }     // two at the same time: it stays, instead of going back and forth
+    return WHAT[now];
 }
 
 static int g_players = 2;                                      // how many can play
@@ -895,6 +929,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
         static const unsigned char GLOW[] = { 0xFF, 0x92, 0x50, 0x01, 0x00, 0x00 }; unsigned char call[6] = { 0xE8, 0, 0, 0, 0, 0x90 };
         *(int32_t*)(call + 1) = (int32_t)((unsigned char*)draw_glow - va(VA_GLOW + 5));
         if (!put(VA_GLOW, GLOW, call, sizeof call)) logln("glow only in the lower half: could not change the game's code");
+        if (!own_hook()) logln("keyboard and controllers may be mixed up in the menus: could not change the game's code");
         g_anyPressed = va(VA_ANY_PRESSED);
         if (!is_call(VA_CALL_OK, VA_ANY_PRESSED) || !put_call(VA_CALL_OK, (void*)press_ok)) logln("controllers may be mixed up before the race: could not change the game's code");
         static const unsigned char LIVE[] = { 7, 0, 0, 0, 7, 0, 0, 0 }; g_padIcon = !memcmp(va(VA_ICON_PAD), LIVE, sizeof LIVE);
