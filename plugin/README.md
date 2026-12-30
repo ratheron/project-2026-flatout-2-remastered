@@ -39,7 +39,8 @@ model is missing, so this is only on while the archive of 4K Drivers is in the g
   again. Both together make every picture soft. The plugin sets the game's eight uses of 0.5 to 0.
 - Song title box: the game draws `musicbar` one layout unit per pixel (`0x460407`), so a sharper picture would be a bigger box. The plugin
   loads `data/menu/musicbar_4k` instead (`0x460314`) and tells the drawing the original size.
-- The menu's 3D car is drawn for a surface of 5:4 (`0x4aca00`) and then stretched over the screen: 1.42 times too wide at 16:9. The plugin
+- When the game rejects `Savegame\device.cfg` (seen on a fresh install) it counts with 1280x1024 but draws at full size: the menu's 3D car
+  (`0x4aca00`) comes out 1.42 times too wide at 16:9, and the menu text too narrow. With settings it accepts, both are right. The plugin
   widens the view after both places that make it (`0x4aca92`, `0x4cbdfd`). Height and place on the screen stay; 4:3 is left alone.
 - `data/menu/cars/car_N/skinM.dds` are copies of the race's skins, read into 1,398,256 bytes. With 4K Cars in the `filesystem` list the
   garage reads the race's skins instead (`0x4a460c`, `0x4a4711`) and unpacks them in a thread: 0.13 to 0.32 s per car, about 70 MB more in the garage.
