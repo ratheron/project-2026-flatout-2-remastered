@@ -35,6 +35,14 @@
 // screen pixel becomes the average of four. With Zoom's shift in place the plugin points the game's
 // eight uses of 0.5 in those two functions at 0.0. Videos, text and icons are not affected.
 //
+// And it keeps the size of the picture when the game does not accept its settings. The game checks Savegame\device.cfg at every
+// start. If something in there is not what it expects, it takes its defaults, 1280x1024 among them, and opens its old settings
+// window, whose OK button puts the size of the chosen screen mode back. Zoom closes that window unseen. The picture is then as large
+// as the file says, but the game counts with 5:4 (cars and headings too wide, other text too narrow) and saves 1280x1024 for the next
+// start. This happens at the first start on a German Windows: Zoom writes "Primary Sound Driver" into the new file, and that is not what
+// the device is called there. After the defaults (0x450f37) the plugin puts the size back. If the game had to take another screen mode than
+// the one in the file, the plugin waits until the settings are saved (0x450fb5) and gives the game the size of that mode for this start only.
+//
 // The dark panel behind the lap number gets its body back on wide screens: panel.h, shared with Split Screen.
 //
 // Menu scripts can ask which pictures there are: FO2_PICTURES.next_race_bg is true if there is one (without
@@ -78,6 +86,9 @@ static const unsigned VA_CAR_POLL    = 0x4a49ee, VA_CAR_POLL2 = 0x4a4946, VT_ARC
 static const unsigned VA_Z_START = 0x5f7fe0, VA_Z_RUN = 0x5f8000, VA_Z_END = 0x5f7e90, VA_Z_VERSION = 0x67bb48;   // the game's zlib
 static const unsigned VA_LENS        = 0x4aca92, VA_LENS_FN     = 0x551970;         // every frame: call that makes the frustum of the menu's 3D car
 static const unsigned VA_SCENE       = 0x4acac7, VA_SCENE_FN = 0x4cbd10, VA_FRUSTUM = 0x4cbdfd, VA_FRUSTUM_FN = 0x5920b0;   // the menu draws its scene; in there the frustum is made again
+static const unsigned VA_CALL_DEFAULTS = 0x450f37, VA_DEFAULTS = 0x450aa0, VA_CALL_SAVE = 0x450fb5, VA_SAVE = 0x44f520;   // settings not accepted: the defaults; the file is written
+static const unsigned VA_SIZE = 0x6d68e8, VA_CARDS = 0x8db344, VA_CARD = 0x8da548;     // width, height, bits in the settings; the graphics cards (36 bytes each, +4 the screen mode: +4 width, height, bits) and which one
+static const unsigned VA_SIZE_BACK   = 0x4506e5;                                       // the settings window: mode -> size
 static const unsigned VA_CALL_POLL1  = 0x4a6410, VA_CALL_POLL2  = 0x4a9399, VA_POLL = 0x4a3cc0;   // edi = menu background
 
 // ---- the half pixel --------------------------------------------------------
@@ -373,7 +384,7 @@ extern "C" __attribute__((force_align_arg_pointer)) void __cdecl true_lens(unsig
     float d[3] = { car[0] - m[12], car[1] - m[13], car[2] - m[14] }, x = d[0] * m[0] + d[1] * m[1] + d[2] * m[2], z = d[0] * m[8] + d[1] * m[9] + d[2] * m[10];
     float place = z > 0.5f ? x * f[4] / (z * half) : 0; place = place > 1 ? 1 : place < -1 ? -1 : place;           // where on the screen: -1 left edge, 1 right edge; it stays there
     float shift = half * place * (1 - k); f[0] = -half * k + shift; f[1] = half * k + shift;
-    static int said; if (said != w * 10000 + h) { said = w * 10000 + h; logln("menu car: %d x %d, no longer drawn %.2f times too wide", w, h, k); }
+    static int said; if (k > 1.01f && said != w * 10000 + h) { said = w * 10000 + h; logln("menu car: %d x %d, no longer drawn %.2f times too wide", w, h, k); }
 }
 extern "C" void __cdecl in_menu(int on) { g_in_menu = on != 0; }
 extern "C" __attribute__((force_align_arg_pointer)) void __cdecl scene_lens(unsigned char* camera, unsigned char* device) { if (g_in_menu) true_lens(camera, device, g_car_place); }
@@ -389,6 +400,24 @@ static void true_cars() {
     if (!calls_to(VA_LENS, VA_LENS_FN) || !calls_to(VA_SCENE, VA_SCENE_FN) || !calls_to(VA_FRUSTUM, VA_FRUSTUM_FN)) { logln("unexpected bytes at 0x%x (other game build?): the menu's cars stay stretched", VA_LENS); return; }
     g_lens_fn = (unsigned)va(VA_LENS_FN); g_scene_fn = (unsigned)va(VA_SCENE_FN); g_scene2_fn = (unsigned)va(VA_FRUSTUM_FN);
     turn_call(VA_LENS, (void*)menu_lens); turn_call(VA_SCENE, (void*)menu_scene); turn_call(VA_FRUSTUM, (void*)scene_frustum);
+}
+
+// ---- settings that are not accepted: the size stays the one of the picture --------
+extern "C" { void *g_defaults, *g_save; void defaults(); void save(); }
+extern "C" __attribute__((force_align_arg_pointer)) void __cdecl keep_size(int step) {          // 0: before the defaults, 1: after them, 2: the file is written
+    static int file[3]; int* now = (int*)va(VA_SIZE); if (step == 0) { memcpy(file, now, sizeof file); return; }
+    unsigned char* cards = *(unsigned char**)va(VA_CARDS); int* mode = cards ? *(int**)(cards + 36 * *(int*)va(VA_CARD) + 4) : NULL; if (!mode || mode[1] <= 0 || mode[2] <= 0) return;
+    if ((step == 1 && memcmp(mode + 1, file, sizeof file)) || !memcmp(mode + 1, now, sizeof file)) return;
+    logln("settings not accepted: the game counts with the picture's %d x %d instead of %d x %d", mode[1], mode[2], now[0], now[1]); memcpy(now, mode + 1, sizeof file);
+}
+asm(".globl _defaults\n_defaults:\n"                   // esi: the graphics card
+    "  pushal\n  pushl $0\n  call _keep_size\n  addl $4, %esp\n  popal\n  call *_g_defaults\n  pushal\n  pushl $1\n  call _keep_size\n  addl $4, %esp\n  popal\n  ret\n"
+    ".globl _save\n_save:\n"                           // eax: the file's name
+    "  call *_g_save\n  pushal\n  pushl $2\n  call _keep_size\n  addl $4, %esp\n  popal\n  ret\n");
+static void true_size() {
+    static const unsigned char back[] = { 0x8B,0x48,0x04, 0x8B,0x51,0x04, 0x89,0x15, 0xE8,0x68,0x6D,0x00, 0x8B,0x48,0x04, 0x8B,0x51,0x08, 0x89,0x15, 0xEC,0x68,0x6D,0x00, 0x8B,0x40,0x04, 0x8B,0x48,0x0C };
+    if (!calls_to(VA_CALL_DEFAULTS, VA_DEFAULTS) || !calls_to(VA_CALL_SAVE, VA_SAVE) || memcmp(va(VA_SIZE_BACK), back, sizeof back)) { logln("unexpected bytes at 0x%x (other game build?): with settings it does not accept the game counts with 1280 x 1024", VA_CALL_DEFAULTS); return; }
+    g_defaults = va(VA_DEFAULTS); g_save = va(VA_SAVE); turn_call(VA_CALL_DEFAULTS, (void*)defaults); turn_call(VA_CALL_SAVE, (void*)save);
 }
 
 // Pauses every other thread; busy: one of them is inside the code from lo to hi right now.
@@ -480,7 +509,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
         for (const char* item : ITEMS) if (update_runs(inst, item)) return TRUE;      // the Workshop folder has a newer version
         update_folder(inst, g_dir);
         char log[MAX_PATH + 16]; snprintf(log, sizeof log, "%sfo2_menu.log", g_dir); DeleteFileA(log);
-        guard_buffer(); sharp_bar(); sharp_cars(); true_cars();
+        guard_buffer(); sharp_bar(); sharp_cars(); true_cars(); true_size();
         if (!find_pictures()) logln("no pictures: the menus stay the game's own");
         else if (take_calls()) { g_pictures = true; if (!take_main(tell_scripts, NULL)) logln("menu scripts: another plugin's change is in the way"); }
         CreateThread(NULL, 0, zoom_thread, NULL, 0, NULL);

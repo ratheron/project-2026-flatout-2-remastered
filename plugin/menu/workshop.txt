@@ -36,4 +36,9 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]Made for the Steam version of FlatOut 2. With any other version the plugin stays off.
 [/list]
 
+[h2]Update 1.1.7[/h2]
+[list]
+[*]On some PCs the first start of the game had menus out of shape: narrow text, wide headings and buttons. A German Windows is one example. Now everything has its right shape from the first start, in the menus and in the race display.
+[/list]
+
 How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]

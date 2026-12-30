@@ -39,9 +39,15 @@ model is missing, so this is only on while the archive of 4K Drivers is in the g
   again. Both together make every picture soft. The plugin sets the game's eight uses of 0.5 to 0.
 - Song title box: the game draws `musicbar` one layout unit per pixel (`0x460407`), so a sharper picture would be a bigger box. The plugin
   loads `data/menu/musicbar_4k` instead (`0x460314`) and tells the drawing the original size.
-- When the game rejects `Savegame\device.cfg` (seen on a fresh install) it counts with 1280x1024 but draws at full size: the menu's 3D car
-  (`0x4aca00`) comes out 1.42 times too wide at 16:9, and the menu text too narrow. With settings it accepts, both are right. The plugin
-  widens the view after both places that make it (`0x4aca92`, `0x4cbdfd`). Height and place on the screen stay; 4:3 is left alone.
+- At every start the game checks `Savegame\device.cfg` (`0x44f580`). If it does not accept it, it takes its defaults (`0x450aa0`), 1280x1024
+  among them, and opens its old settings window, whose OK button puts the size of the chosen screen mode back (`0x4506e5`). `fo2_zoom.dll`
+  closes that window unseen. So the picture is as large as the file says, but the game counts with 5:4: headings and cars too wide, the
+  other text too narrow. It also saves 1280x1024, and the next start really has that size. This is the first start on a German Windows:
+  Zoom writes "Primary Sound Driver" into the new file, but the device is called "Primärer Soundtreiber" there. The plugin puts the size back
+  after the defaults (`0x450f37`), so the game saves it too. If the size in the file does not exist on this screen, the game has taken another
+  one: then the plugin gives it that size after the file is written (`0x450fb5`), and the file stays as the game wants it.
+- The menu's 3D car (`0x4aca00`) is made for the size in the settings. If that is not the size of the picture, the plugin widens the view after
+  both places that make it (`0x4aca92`, `0x4cbdfd`). Height and place on the screen stay; 4:3 is left alone.
 - `data/menu/cars/car_N/skinM.dds` are copies of the race's skins, read into 1,398,256 bytes. With 4K Cars in the `filesystem` list the
   garage reads the race's skins instead (`0x4a460c`, `0x4a4711`) and unpacks them in a thread: 0.13 to 0.32 s per car, about 70 MB more in the garage.
 - The dark panel behind the lap number is whole again on wide screens (`panel.h`, shared with `fo2_split.asi`; the second one leaves it): `fo2_zoom.dll`
