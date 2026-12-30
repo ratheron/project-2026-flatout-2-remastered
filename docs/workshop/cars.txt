@@ -28,7 +28,7 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 
 [h2]Good to know[/h2]
 [list]
-[*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which car, and where. A screenshot helps. A comment here is fine too.
+[*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which car, and where. A screenshot helps.
 [*]The pictures were made from the game's own textures with AI image models and checked car by car.
 [*]It only changes how the game looks. Your savegames stay as they are, and you can untick it at any time.
 [*]With [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443]4K Menus[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172]4K Drivers[/url] and their plugin, the cars wear the new paint in the garage and the car shop too. Without it the game shows its own small pictures there.

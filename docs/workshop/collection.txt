@@ -33,6 +33,6 @@ Double-click [b]uninstall.cmd[/b] in the same folders before you unsubscribe.
 [*]FlatOut 2 can use 2 GB of memory. All mods here together stay below that. With other large texture mods on top the game can run out of memory.
 [/list]
 
-If something looks wrong or doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which mod, and where. A screenshot helps. A comment here is fine too.
+If something looks wrong or doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which mod, and where. A screenshot helps.
 
 How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]

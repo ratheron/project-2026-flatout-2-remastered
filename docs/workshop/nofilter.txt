@@ -17,7 +17,7 @@ To get the yellow look back, untick it and save.
 [*]Menus and the race display look the same as before.
 [*]It replaces 18 small colour tables (data/global/filters). There is no plugin, and it costs no frames.
 [*]Your savegames stay as they are.
-[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can. A comment here is fine too.
+[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can.
 [/list]
 
 How it was made, with the code: [url=https://github.com/ratheron/project-2026-flatout-2-remastered]GitHub[/url]

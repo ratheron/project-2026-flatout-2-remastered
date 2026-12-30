@@ -30,7 +30,7 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 
 [h2]Good to know[/h2]
 [list]
-[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and whether you were the host. A comment here is fine too.
+[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and whether you were the host.
 [*]All players need the same tracks and car classes. Other mods can differ.
 [*]AI drivers in LAN games are not tested yet. Set them to 0 there if something goes wrong.
 [*]Made for the Steam version of FlatOut 2. With any other version it does nothing.

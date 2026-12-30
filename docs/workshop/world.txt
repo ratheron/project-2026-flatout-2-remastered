@@ -23,7 +23,7 @@ The tracks themselves are the same: same roads, same obstacles, same shortcuts. 
 
 [h2]Good to know[/h2]
 [list]
-[*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which track, and where. A screenshot helps. A comment here is fine too.
+[*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which track, and where. A screenshot helps.
 [*]The pictures were made from the game's own textures with AI image models, then checked and corrected track by track.
 [*]The plants give your graphics card more to do, most of all in the forest. If a track gets slow for you, you can have fewer of them or none: with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243]Free-Look Camera[/url] or [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030]Split Screen[/url] installed (1.2 or newer), the game has a page for it under Options > Project 2026.
 [*]It only changes how the game looks. Your savegames stay as they are, and you can untick it at any time.

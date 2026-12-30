@@ -33,7 +33,7 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 
 [h2]Good to know[/h2]
 [list]
-[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and in which camera view. A comment here is fine too.
+[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and in which camera view.
 [*]Made for the Steam version of FlatOut 2. With any other version it does nothing.
 [*]Works together with other mods. It changes one line in dxwrapper.ini and no other game file.
 [/list]

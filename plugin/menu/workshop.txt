@@ -28,7 +28,7 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 
 [h2]Good to know[/h2]
 [list]
-[*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which screen, and your resolution. A screenshot helps. A comment here is fine too.
+[*]If something looks wrong, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: which screen, and your resolution. A screenshot helps.
 [*]The pictures and films were made from the game's own with AI image models, then checked in the game.
 [*]The folder [b]source[/b] has the menu graphics in full quality, for people who want to change them. You do not need it to play.
 [*]It changes only how the menus look. Your savegames stay as they are.

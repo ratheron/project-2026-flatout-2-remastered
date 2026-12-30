@@ -39,7 +39,12 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]The game's Party Mode is under Multiplayer > Local too.
 [*]For players on other PCs there is [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3862544616]Online Multiplayer over Steam[/url]. Both work side by side.
 [*]Made for the Steam version of FlatOut 2. With any other version it stays off.
-[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and how many players and controllers you had. A comment here is fine too.
+[*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and how many players and controllers you had.
+[/list]
+
+[h2]Update 1.3.2[/h2]
+[list]
+[*]With three or four players everybody hears their nitro now, and the full engine sound of their car.
 [/list]
 
 [h2]Update 1.3.1[/h2]
