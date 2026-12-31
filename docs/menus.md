@@ -53,6 +53,7 @@ The three event icons in `event_type_icons` (races, derbies, stunts) are new sin
 The five font pictures in the game's `zoom_platform.bfs` need 191 MB on every track, and about three quarters of that is empty. `fonts.py` moves the letters
 together. It copies whole blocks of 4 x 4 pixels, so every letter keeps its bytes, and corrects the places in the `.abc` tables. Eight pixels around every letter
 stay as they were, because the graphics card reads a little past the edge. Result: 108 MB, and about 75 MB less in a race.
+Two of the five differ only in a faint tone; `fo2_menu.asi` lets them share one picture, 17 MB less again.
 
 ```powershell
 . .\scripts\config.ps1

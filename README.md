@@ -17,8 +17,8 @@ them from your own copy of the game.**
 |---|---|---|---|
 | [4K World Textures & Sprites](https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946) | 1.3 | all tracks and arenas, relief, grass and fuller trees, skies, skylines, race display | [docs/world.md](docs/world.md) |
 | [4K Cars](https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848) | 1.1 | every paint job, clean and wrecked, relief, round wheels, sharp reflections | [docs/cars.md](docs/cars.md) |
-| [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.1.1 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
-| [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.1.7 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |
+| [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.1.2 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
+| [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.1.8 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |
 | [Online Multiplayer over Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3862544616) | 1.3.2 | the Online button works again, up to 8 players | [plugin/](plugin/README.md) |
 | [Split Screen for 2 to 4 Players](https://steamcommunity.com/sharedfiles/filedetails/?id=3863174030) | 1.3.4 | races, tournaments, arenas and derbies on one PC | [plugin/](plugin/README.md) |
 | [Free-Look Camera](https://steamcommunity.com/sharedfiles/filedetails/?id=3862394243) | 1.2 | look around the car with the stick or the mouse, freely or where the stick points | [plugin/](plugin/README.md) |
@@ -74,6 +74,7 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 ## Facts for other modders
 
 - The exe is not large address aware: a race has to stay below 2 GB.
+- After a race the shaders still hold its last pictures, 50 to 120 MB, until the next race is drawn. `fo2_menu.asi` lets them go ([plugin/](plugin/README.md#fo2_menu)).
 - A BFS archive must stay below 4 GB, and its size must not be a multiple of 131,072 bytes ("BFS: Fatal read I/O error (38)").
 - The menu reads backgrounds into a buffer of 3.75 MiB; more ends with "BFS: Fatal I/O error (998)". Car pictures in the garage must not be larger than 1024 x 1024; `fo2_menu.asi` goes round both.
 - Alpha is often gloss or a mask, not transparency. Scale colour and alpha apart (texconv `-sepalpha`), or small levels turn black.

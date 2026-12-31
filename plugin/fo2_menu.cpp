@@ -65,6 +65,9 @@
 #include "menuscript.h"
 #include "picture.h"
 #include "panel.h"
+#include "free_held.h"
+#include "one_font.h"
+#include "script_memory.h"
 
 static const char* const ITEMS[] = { "3863758443", "3863782172" };  // Workshop items that bring this plugin: Menu, Drivers
 static const char FOLDER[] = "menu-pictures";
@@ -509,7 +512,7 @@ BOOL WINAPI DllMain(HINSTANCE inst, DWORD reason, LPVOID) {
         for (const char* item : ITEMS) if (update_runs(inst, item)) return TRUE;      // the Workshop folder has a newer version
         update_folder(inst, g_dir);
         char log[MAX_PATH + 16]; snprintf(log, sizeof log, "%sfo2_menu.log", g_dir); DeleteFileA(log);
-        guard_buffer(); sharp_bar(); sharp_cars(); true_cars(); true_size();
+        guard_buffer(); sharp_bar(); sharp_cars(); true_cars(); true_size(); held::start(logln); onefont::start(logln); script_memory::start(logln);
         if (!find_pictures()) logln("no pictures: the menus stay the game's own");
         else if (take_calls()) { g_pictures = true; if (!take_main(tell_scripts, NULL)) logln("menu scripts: another plugin's change is in the way"); }
         CreateThread(NULL, 0, zoom_thread, NULL, 0, NULL);

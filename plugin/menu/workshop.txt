@@ -8,7 +8,7 @@
 [*][b]Films:[/b] the intro, the film behind the main menu, the flag and the four films with the cup you win in the career, all sharper.
 [*][b]No stretching:[/b] every screen gets the part of the picture that fits its shape, and the cars in the garage and the shop have round wheels on wide screens too.
 [*][b]With 4K Cars:[/b] the cars in the garage and the shop wear its sharp paint too.
-[*][b]Less memory:[/b] the game's fonts without the empty space in their pictures. The text looks the same, and every track needs about 75 MB less. Font mods have no effect while this mod is on.
+[*][b]Less memory:[/b] the game's fonts without the empty space in their pictures. The text looks the same, and every track needs about 90 MB less. After several races the game also no longer carries the pictures of the last race into the next one: 60 to 110 MB less with all 4K packages. Font mods have no effect while this mod is on.
 [*]Driver portraits and the choice of your driver are not in this mod. The game shows its own there.
 [/list]
 
@@ -34,6 +34,12 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]It changes only how the menus look. Your savegames stay as they are.
 [*]It works together with other mods. If two mods change the same picture, the one further down in the Mod Manager wins.
 [*]Made for the Steam version of FlatOut 2. With any other version the plugin stays off.
+[/list]
+
+[h2]Update 1.1.8[/h2]
+[list]
+[*]The game needs less memory: about 17 MB less at any time, and 60 to 110 MB less after several races with all 4K packages. So it runs out of memory less often in a long session.
+[*]The menus have more room for mods that add many tracks.
 [/list]
 
 [h2]Update 1.1.7[/h2]

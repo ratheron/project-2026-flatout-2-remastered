@@ -52,6 +52,16 @@ model is missing, so this is only on while the archive of 4K Drivers is in the g
   garage reads the race's skins instead (`0x4a460c`, `0x4a4711`) and unpacks them in a thread: 0.13 to 0.32 s per car, about 70 MB more in the garage.
 - The dark panel behind the lap number is whole again on wide screens (`panel.h`, shared with `fo2_split.asi`; the second one leaves it): `fo2_zoom.dll`
   forgets to keep the width of its body (`fo2_zoom.dll` + `0x6c50`).
+- Pictures of the race before (`free_held.h`): the game gives its pictures back at the end of a race, but each of its 49 shaders (D3DX effects)
+  still holds the last ones that were set, until something else is drawn with it. That is 50 to 120 MB through the menus and the whole next
+  loading, when memory is shortest. When the loading screen opens (`0x57cc6b`), the plugin takes them out of all shaders (the list is at
+  `[0x8da718] + 0x46c`) and clears the game's own note of them (shader `+0x58`), so that the game sets the right ones at the next drawing.
+  Measured with all 4K packages in eight races one after the other: 60 to 75 MB less in the races from the third on, 110 MB less at the peak.
+  Several plugins may bring this file, also in different versions: only the newest copy works.
+- The small letters of the menus and of the race display are two pictures of 17 MB that differ only in a faint green tone. The plugin
+  gives one back and draws the menu's letters with that tone (`one_font.h`). Only with the fonts of 4K Menus.
+- Menu scripts have 3 MB (the number at `0x6500af`); when they are full, the game ends with "Fatal error: Runtime error". Mods with many
+  tracks come near that, so the plugin makes it 8 MB (`script_memory.h`).
 
 ## fo2_reflections
 
