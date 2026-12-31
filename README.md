@@ -88,7 +88,7 @@ If you make them anew, the models give similar pictures, not the same ones, and 
 ## Open
 
 - **Cars:** possible later: rounder car bodies (upgraded meshes), which need new `crash.dat` data.
-- **Online:** test kick and ban, and version 1.3.1, with two real Steam accounts; more than two players over Steam.
+- **Online:** test version 1.3.1 with two real Steam accounts; more than two players over Steam.
 - **Ideas:** the 4 GB patch would double the memory for textures (untested); new light, by tuning sun and bloom or by baking new light maps.
 
 ## Credits and licences
