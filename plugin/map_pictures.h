@@ -68,11 +68,19 @@ end
 
 -- A file may only go when no picture is left that comes from it: the picture would keep pointing to where the file was. The game's own pages
 -- (single race, the arenas on the page here) use some of the same files and keep their pictures while the menu is open.
+-- Every page makes its pictures under new names each time it opens, so only the files that can go are listed here, and names that are gone leave
+-- the list; else it grows with every page until the memory of the scripts (3 MB) is full and the game ends with "Runtime error".
 local users = {}                                   -- file: the names of the pictures that were made from it
 local sub_image = SubImage
 function SubImage(name, file, at, size, kind)
-	users[file] = users[file] or {}
-	users[file][name] = true
+	if string.find(file, '^single_player_track_images%d+%.tga$') then
+		local names = users[file] or {}
+		for other in pairs(names) do
+			if not wm.GetResource(other) then names[other] = nil end
+		end
+		names[name] = true
+		users[file] = names
+	end
 	return sub_image(name, file, at, size, kind)
 end
 local function drop(name, file)
