@@ -20,7 +20,7 @@ if mode == 'build':
         g.write(head); pos = first
         for n, size, zs, off, m in sorted(L, key=lambda x: x[3]):
             assert m == 'zlib'; at = head.find(struct.pack('<III', off, size, zs)); assert at > 0 and head.find(struct.pack('<III', off, size, zs), at + 1) < 0, n
-            if n.lower() in P: s2, z = P[n.lower()]; assert s2 == size, (n, size, s2); g.write(z); k = len(z)
+            if n.lower() in P: size, z = P[n.lower()]; g.write(z); k = len(z)
             else:
                 f.seek(off); k = zs; left = zs
                 while left: b = f.read(min(left, 1 << 22)); g.write(b); left -= len(b)
@@ -28,7 +28,7 @@ if mode == 'build':
         if pos % 131072 == 0: g.write(b'\0' * A)
         g.seek(0); g.write(head)
     print(new, os.path.getsize(new), 'bytes, rest by 131072:', os.path.getsize(new) % 131072)
-M = listing(new); assert [x[:2] for x in L] == [x[:2] for x in M]; a, b = open(old, 'rb'), open(new, 'rb'); diff = []; md = {}
+M = listing(new); assert [x[0] for x in L] == [x[0] for x in M] and all(x[1] == y[1] or x[0].lower() in S for x, y in zip(L, M)); a, b = open(old, 'rb'), open(new, 'rb'); diff = []; md = {}
 for x, y in zip(sorted(L, key=lambda x: x[3]), sorted(M, key=lambda x: x[3])):
     assert x[0] == y[0]; a.seek(x[3]); b.seek(y[3]); p, q = a.read(x[2]), b.read(y[2])
     if p != q: diff.append(x[0])

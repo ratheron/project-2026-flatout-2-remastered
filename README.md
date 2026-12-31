@@ -15,7 +15,7 @@ them from your own copy of the game.**
 
 | Package | Version | What it changes | How it was made |
 |---|---|---|---|
-| [4K World Textures & Sprites](https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946) | 1.3 | all tracks and arenas, relief, grass and fuller trees, skies, skylines, race display | [docs/world.md](docs/world.md) |
+| [4K World Textures & Sprites](https://steamcommunity.com/sharedfiles/filedetails/?id=3863749946) | 1.4 | all tracks and arenas, relief, grass and fuller trees, skies, skylines, race display | [docs/world.md](docs/world.md) |
 | [4K Cars](https://steamcommunity.com/sharedfiles/filedetails/?id=3864569848) | 1.1 | every paint job, clean and wrecked, relief, round wheels, sharp reflections | [docs/cars.md](docs/cars.md) |
 | [4K Drivers](https://steamcommunity.com/sharedfiles/filedetails/?id=3863782172) | 1.1.2 | nine new driver models and all driver pictures | [docs/drivers.md](docs/drivers.md) |
 | [4K Menus](https://steamcommunity.com/sharedfiles/filedetails/?id=3863758443) | 1.1.8 | backgrounds, track pictures, icons and films | [docs/menus.md](docs/menus.md) |

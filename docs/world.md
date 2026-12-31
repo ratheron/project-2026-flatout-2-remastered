@@ -110,6 +110,10 @@ WORLD=<package with the relief> python small.py out-small
 
 `world/splice.py` puts `out` and `out-small` into a new archive.
 
+**The canal once more (1.4).** Four grounds of the canal (walkway, marked tarmac, concrete tiles, dirt) are 2048 instead of 4096 now: `python drop.py <package> <out>`.
+In 48 pairs of pictures from the game, also from the bumper close to the ground, no difference is visible. A race on the canal needs 46 to 65 MB less, the longest
+of our sessions 55 MB less at its peak.
+
 ## 7. Pack
 
 `.\scripts\install.ps1 -Part world` packs the archive and lists it in the game (`-To <folder>` only packs). `world/splice.py` makes a new archive from an old one and only the changed files.
