@@ -111,7 +111,7 @@ WORLD=<package with the relief> python small.py out-small
 `world/splice.py` puts `out` and `out-small` into a new archive.
 
 **The canal once more (1.4).** Four grounds of the canal (walkway, marked tarmac, concrete tiles, dirt) are 2048 instead of 4096 now: `python drop.py <package> <out>`.
-In 48 pairs of pictures from the game, also from the bumper close to the ground, no difference is visible. A race on the canal needs 46 to 65 MB less, the longest
+In pictures from the game, the finest grain of the ground is a little softer from very close (bumper camera, enlarged); cracks, lines and colours are the same. A race on the canal needs 46 to 65 MB less, the longest
 of our sessions 55 MB less at its peak.
 
 ## 7. Pack
