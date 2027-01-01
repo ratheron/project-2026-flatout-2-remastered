@@ -679,6 +679,14 @@ static void own_devices(const unsigned char* host) {
     for (int p = 0; p < g_orderN && p < *(const int*)(host + HOST_VIEWS); p++) if (!((const int*)(game + GAME_TAKEN))[p] && human[p]) *(unsigned char**)(human[p] + HUMAN_DEVICE) = device(g_order[p]);
 }
 static bool g_box;
+// The box is asked for at the end of one picture and drawn at the end of the next. If the last player presses OK in
+// between, the game has already counted on to a player who does not exist, and takes the box away: nothing to draw then.
+static const unsigned VA_HUD = 0x8da5e0, HUD_TURN = 0x24;
+static bool somebodys_turn(const unsigned char* host) {
+    const unsigned char* hud = *(unsigned char* const*)va(VA_HUD); unsigned char* const* human = *(unsigned char* const* const*)(host + HOST_HUMANS);
+    unsigned char* const* end = *(unsigned char* const* const*)(host + HOST_HUMANS + 4); int turn = hud ? *(const int*)(hud + HUD_TURN) : -1;
+    return human && turn >= 0 && turn < end - human && human[turn];
+}
 static void __cdecl start_box() { if (g_orderN) g_box = true; else ((void(__cdecl*)())va(VA_BOX))(); }
 static void __cdecl split_hud() {
     const unsigned char* host = *(unsigned char**)(*(unsigned char**)va(VA_GAME) + GAME_HOST);
@@ -691,8 +699,9 @@ static void __cdecl split_hud() {
     if (host) { own_devices(host); keep_views(host); look_on(host); }
     ((void(__cdecl*)())va(VA_SPLIT_HUD))();
     if (host) draw_notes(host);
-    if (g_box && host) {
-        unsigned char* dev = *(unsigned char**)va(VA_SCREEN); g_box = false;
+    bool box = g_box && host && somebodys_turn(host); g_box = false;
+    if (box) {
+        unsigned char* dev = *(unsigned char**)va(VA_SCREEN);
         int views = *(int*)(host + HOST_VIEWS) < PLAYERS ? *(int*)(host + HOST_VIEWS) : PLAYERS, whole[4] = { 0, 0, *(int*)(dev + DEV_W), *(int*)(dev + DEV_H) }, own[PLAYERS][4];   // the box asks for the view's rectangle
         for (int i = 0; i < views; i++) { int* v = (int*)(host + HOST_VIEW + i * VIEW_SIZE); memcpy(own[i], v, sizeof whole); memcpy(v, whole, sizeof whole); }
         ((void(__thiscall*)(void*, int, int, int, int, int))*(void**)(*(unsigned char**)dev + VT_VIEWPORT))(dev, 0, 0, *(int*)(dev + DEV_W), *(int*)(dev + DEV_H), -1);
