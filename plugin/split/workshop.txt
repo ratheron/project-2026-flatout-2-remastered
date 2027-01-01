@@ -42,6 +42,11 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]If something doesn't work, please report it on [url=https://github.com/ratheron/project-2026-flatout-2-remastered/issues]GitHub[/url], if you can: what happened, and how many players and controllers you had.
 [/list]
 
+[h2]Update 1.3.5[/h2]
+[list]
+[*]Fixes a fault at the start of a race. It could end the game on PCs where the game's crash protection (HandleExceptions in dxwrapper.ini) is switched off. Steam delivers the game with it switched on.
+[/list]
+
 [h2]Update 1.3.4[/h2]
 [list]
 [*]Fixes a rare "Runtime error" crash after opening the track menus very often.
