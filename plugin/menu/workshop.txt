@@ -36,6 +36,11 @@ Double-click [b]uninstall.cmd[/b] before you unsubscribe.
 [*]Made for the Steam version of FlatOut 2. With any other version the plugin stays off.
 [/list]
 
+[h2]Update 1.1.9[/h2]
+[list]
+[*]New picture on the start and loading screen.
+[/list]
+
 [h2]Update 1.1.8[/h2]
 [list]
 [*]The game needs less memory: about 17 MB less at any time, and 60 to 110 MB less after several races with all 4K packages. So it runs out of memory less often in a long session.

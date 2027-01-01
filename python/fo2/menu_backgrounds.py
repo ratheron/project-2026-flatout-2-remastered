@@ -46,6 +46,15 @@ def faded(layer: Image.Image, start: int, full: int) -> Image.Image:
     return Image.fromarray(a)
 
 
+def run_out(layer: Image.Image, start: int, end: int) -> Image.Image:
+    """The layer without its hard lower edge: row start goes on downwards and is gone at row end."""
+    a = np.asarray(layer.convert("RGBA")).copy()
+    a[start:end], a[end:] = a[start], 0
+    t = (np.arange(start, end) - start) / (end - start)
+    a[start:end, :, 3] = np.round(a[start:end, :, 3] * (1 - t * t * (3 - 2 * t))[:, None]).astype(np.uint8)
+    return Image.fromarray(a)
+
+
 def cut(canvas: tuple, aspect: float) -> tuple:
     w, h = canvas
     cw, ch = (round(h * aspect), h) if w / h >= aspect else (w, round(w / aspect))
@@ -92,7 +101,8 @@ def main():
         for x in layers:
             x = {"layer": x} if isinstance(x, str) else x
             layer = load(cfg["layers"].replace("{layer}", x["layer"])).convert("RGBA")
-            art.append((faded(layer, *x["fade_top"]) if "fade_top" in x else layer, x.get("ui_x")))
+            layer = faded(layer, *x["fade_top"]) if "fade_top" in x else layer
+            art.append((run_out(layer, *x["fade_bottom"]) if "fade_bottom" in x else layer, x.get("ui_x")))
         fixed = all(span is None for _, span in art)
 
         def picture(aspect):  # the canvas cut to that shape
